@@ -60,12 +60,12 @@
 
     .tabular { font-variant-numeric: tabular-nums; }
 
-    /* Top Header */
+    /* Top Header (compact on mobile for maximum reading space) */
     .topbar {
       position: sticky;
       top: 0;
       z-index: 50;
-      background: rgba(250, 249, 246, 0.94);
+      background: rgba(250, 249, 246, 0.96);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
@@ -74,59 +74,76 @@
     .topbar-inner {
       max-width: 1180px;
       margin: 0 auto;
-      padding: 12px 16px 10px;
+      padding: 10px 14px 8px;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 8px;
     }
 
     .brand-row {
       display: flex;
-      align-items: baseline;
+      align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
+      gap: 8px;
     }
 
     .brand-title {
-      font-size: 1.08rem;
-      font-weight: 700;
-      letter-spacing: -0.02em;
+      font-size: 1rem;
+      font-weight: 800;
+      letter-spacing: -0.025em;
       color: var(--text);
       margin: 0;
+      white-space: nowrap;
     }
 
-    .trip-meta {
-      font-size: 0.78rem;
+    .trip-pill {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--teal-dark);
+      background: var(--teal-soft);
+      padding: 3px 8px;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+
+    .trip-subbar {
+      font-size: 0.76rem;
       color: var(--text-muted);
-      font-weight: 500;
+      margin-bottom: 12px;
+      padding: 8px 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      line-height: 1.45;
     }
 
     .nav-tabs {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 4px;
       background: var(--surface-alt);
-      padding: 4px;
+      padding: 3px;
       border-radius: 10px;
       border: 1px solid var(--border);
     }
 
     .nav-tab {
       min-height: 36px;
-      padding: 6px 10px;
-      font-size: 0.84rem;
-      font-weight: 600;
+      padding: 6px 6px;
+      font-size: 0.82rem;
+      font-weight: 700;
       color: var(--text-muted);
       border-radius: 7px;
       transition: background 0.15s, color 0.15s, box-shadow 0.15s;
       white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .nav-tab.active {
       background: var(--surface);
       color: var(--text);
-      box-shadow: 0 1px 3px rgba(26, 33, 32, 0.08);
+      box-shadow: 0 1px 3px rgba(26, 33, 32, 0.09);
     }
 
     @media (min-width: 768px) {
@@ -136,85 +153,122 @@
         justify-content: space-between;
         padding: 12px 24px;
       }
-      .brand-row { flex-direction: column; gap: 2px; }
-      .brand-title { font-size: 1.16rem; }
+      .brand-row { gap: 12px; }
+      .brand-title { font-size: 1.15rem; }
       .nav-tabs { width: 390px; }
+      .nav-tab { font-size: 0.85rem; }
     }
 
     /* Main Container */
     .container {
       max-width: 1180px;
       margin: 0 auto;
-      padding: 16px 16px 56px;
+      padding: 12px 14px 56px;
     }
 
     @media (min-width: 768px) {
-      .container { padding: 22px 24px 72px; }
+      .container { padding: 20px 24px 72px; }
     }
 
     .view { display: none; }
     .view.active { display: block; }
 
-    /* Urgent Promo Strip */
-    .alert-strip {
+    /* Urgent Promo Accordion (zero hidden info, preserves mobile above-the-fold) */
+    .alert-drawer {
       background: var(--coral-soft);
       border: 1px solid #ecc9bc;
       border-left: 4px solid var(--coral);
       border-radius: var(--radius-md);
-      padding: 12px 14px;
       margin-bottom: 16px;
-      font-size: 0.84rem;
       color: #5b2615;
     }
 
-    .alert-strip strong { color: #3f170b; }
+    .alert-drawer summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 11px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.82rem;
+      line-height: 1.4;
+      user-select: none;
+    }
+    .alert-drawer summary::-webkit-details-marker { display: none; }
+
+    .alert-summary-text strong { color: #3f170b; }
+
+    .alert-toggle {
+      flex-shrink: 0;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid #e3b9a8;
+      color: #7c3018;
+      white-space: nowrap;
+    }
+
+    .alert-drawer[open] .alert-toggle::after { content: " 접기"; }
+    .alert-drawer:not([open]) .alert-toggle::after { content: " 펼치기"; }
+
+    .alert-body {
+      padding: 0 14px 12px;
+      border-top: 1px solid rgba(194, 89, 52, 0.16);
+      font-size: 0.81rem;
+    }
 
     .alert-list {
-      margin: 6px 0 0;
+      margin: 8px 0 0;
       padding-left: 16px;
       display: grid;
-      gap: 3px;
+      gap: 5px;
     }
 
     /* Section Header */
     .section-head {
       display: flex;
-      align-items: center;
-      justify-content: space-between;
+      flex-direction: column;
       gap: 10px;
-      flex-wrap: wrap;
-      margin-bottom: 12px;
+      margin-bottom: 14px;
+    }
+
+    @media (min-width: 900px) {
+      .section-head {
+        flex-direction: row;
+        align-items: flex-end;
+        justify-content: space-between;
+      }
     }
 
     .section-title {
       margin: 0;
       font-size: 1.02rem;
-      font-weight: 700;
-      letter-spacing: -0.015em;
+      font-weight: 800;
+      letter-spacing: -0.02em;
     }
 
     .section-sub {
-      font-size: 0.8rem;
+      font-size: 0.79rem;
       color: var(--text-muted);
+      margin-top: 2px;
     }
 
-    /* Controls / Sort */
+    /* Controls / Sort (clean wrap, zero mid-word clipping on mobile) */
     .sort-bar {
       display: flex;
+      flex-wrap: wrap;
       gap: 6px;
-      overflow-x: auto;
-      padding-bottom: 4px;
-      -webkit-overflow-scrolling: touch;
-      scrollbar-width: none;
     }
-    .sort-bar::-webkit-scrollbar { display: none; }
 
     .chip {
       flex-shrink: 0;
-      min-height: 34px;
-      padding: 5px 12px;
+      min-height: 32px;
+      padding: 5px 10px;
       border-radius: 999px;
-      font-size: 0.8rem;
+      font-size: 0.77rem;
       font-weight: 600;
       color: var(--text-muted);
       background: var(--surface);
@@ -232,27 +286,28 @@
     /* Overview Grid */
     .overview-grid {
       display: grid;
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
       gap: 12px;
     }
 
     @media (min-width: 680px) {
-      .overview-grid { grid-template-columns: repeat(2, 1fr); }
+      .overview-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
 
     @media (min-width: 1080px) {
-      .overview-grid { grid-template-columns: repeat(2, 1fr); gap: 14px; }
+      .overview-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
     }
 
     .ov-card {
+      min-width: 0;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius-lg);
-      padding: 16px;
+      padding: 15px;
       box-shadow: var(--shadow-sm);
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 11px;
       transition: border-color 0.15s, box-shadow 0.15s;
     }
 
@@ -478,28 +533,33 @@
       .weight-grid { grid-template-columns: repeat(3, 1fr); }
     }
 
-    /* Hotel Selector Strip (Detail View) */
+    /* Hotel Selector Grid (all 8 hotels visible at once on mobile, zero hidden clip) */
     .selector-strip {
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      padding-bottom: 10px;
-      margin-bottom: 14px;
-      -webkit-overflow-scrolling: touch;
-      scrollbar-width: none;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px;
+      margin-bottom: 12px;
     }
-    .selector-strip::-webkit-scrollbar { display: none; }
+
+    @media (min-width: 520px) {
+      .selector-strip { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+
+    @media (min-width: 1024px) {
+      .selector-strip { display: flex; flex-wrap: wrap; gap: 8px; }
+    }
 
     .hotel-pill {
-      flex-shrink: 0;
-      min-height: 44px;
-      padding: 8px 13px;
+      min-width: 0;
+      min-height: 40px;
+      padding: 7px 10px;
       border-radius: 10px;
       background: var(--surface);
       border: 1px solid var(--border);
       display: flex;
       align-items: center;
-      gap: 8px;
+      justify-content: space-between;
+      gap: 6px;
       transition: all 0.14s;
       box-shadow: var(--shadow-sm);
     }
@@ -511,16 +571,26 @@
       border-color: var(--teal);
     }
 
+    .hp-left {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      min-width: 0;
+    }
+
     .hotel-pill .hp-name {
-      font-size: 0.84rem;
+      font-size: 0.8rem;
       font-weight: 700;
       white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .hotel-pill .hp-ovr {
-      font-size: 0.74rem;
+      flex-shrink: 0;
+      font-size: 0.72rem;
       font-weight: 800;
-      padding: 2px 6px;
+      padding: 2px 5px;
       border-radius: 5px;
       background: var(--surface-alt);
       color: var(--text);
@@ -532,6 +602,7 @@
     }
 
     .hotel-pill .hp-dot {
+      flex-shrink: 0;
       width: 6px;
       height: 6px;
       border-radius: 50%;
@@ -539,38 +610,64 @@
     }
     .hotel-pill.active .hp-dot { background: #ffd2c1; }
 
-    /* Detail 2-column Layout */
+    /* Quick jump strip inside Detail view */
+    .jump-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .jump-link {
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 5px 10px;
+      border-radius: 7px;
+    }
+    .jump-link:hover { border-color: var(--teal); color: var(--teal); text-decoration: none; }
+
+    /* Detail 2-column Layout (minmax(0,1fr) prevents CSS grid min-content blowout!) */
     .detail-layout {
       display: grid;
-      grid-template-columns: 1fr;
-      gap: 16px;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 14px;
     }
+
+    .detail-layout > * { min-width: 0; }
 
     @media (min-width: 1024px) {
       .detail-layout {
-        grid-template-columns: 370px 1fr;
+        grid-template-columns: 370px minmax(0, 1fr);
         align-items: start;
         gap: 20px;
       }
       .stat-panel-sticky {
         position: sticky;
-        top: 84px;
+        top: 76px;
       }
     }
 
     .card {
+      min-width: 0;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius-lg);
-      padding: 18px;
+      padding: 15px;
       box-shadow: var(--shadow-sm);
+    }
+
+    @media (min-width: 768px) {
+      .card { padding: 18px; }
     }
 
     .card + .card { margin-top: 14px; }
 
     .card-title {
       margin: 0 0 12px;
-      font-size: 0.96rem;
+      font-size: 0.94rem;
       font-weight: 700;
       letter-spacing: -0.015em;
       display: flex;
@@ -585,41 +682,45 @@
       display: flex;
       align-items: flex-start;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
       padding-bottom: 14px;
       border-bottom: 1px solid var(--border);
     }
 
+    .player-head > div:first-child { min-width: 0; }
+
     .player-title {
       margin: 0;
-      font-size: 1.24rem;
+      font-size: 1.18rem;
       font-weight: 800;
       letter-spacing: -0.025em;
       line-height: 1.25;
+      word-break: keep-all;
     }
 
     .player-en {
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       color: var(--text-subtle);
       margin-top: 2px;
     }
 
     .player-role {
-      font-size: 0.84rem;
+      font-size: 0.82rem;
       color: var(--teal-dark);
       font-weight: 600;
-      margin-top: 6px;
+      margin-top: 5px;
     }
 
     .radar-wrap {
       display: flex;
       justify-content: center;
-      padding: 10px 0 4px;
+      padding: 6px 0 2px;
+      width: 100%;
     }
 
     .radar-svg {
       width: 100%;
-      max-width: 300px;
+      max-width: 330px;
       height: auto;
       display: block;
     }
@@ -690,18 +791,96 @@
 
     .subscore-strip strong { color: var(--text); }
 
-    /* Price Table */
+    /* Price Comparison: Mobile Stacked Cards (< 680px) + Desktop Table (>= 680px) */
+    .price-cards-mobile {
+      display: grid;
+      gap: 10px;
+    }
+
+    .rate-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 12px;
+    }
+
+    .rate-card-room {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 8px;
+      line-height: 1.35;
+    }
+
+    .rate-card-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 8px;
+    }
+
+    .rate-col {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 9px;
+      font-size: 0.74rem;
+      color: var(--text-muted);
+    }
+
+    .rate-col.official {
+      background: var(--teal-soft);
+      border-color: #c2dede;
+    }
+
+    .rate-col-lbl {
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--text-subtle);
+      margin-bottom: 3px;
+    }
+
+    .rate-col.official .rate-col-lbl { color: var(--teal-dark); }
+
+    .rate-col-val {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.3;
+      word-break: break-word;
+    }
+
+    .rate-col.official .rate-col-val { color: var(--teal-dark); font-weight: 800; }
+
+    .rate-card-note {
+      margin-top: 7px;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      line-height: 1.42;
+    }
+
     .table-scroll {
+      display: none;
       overflow-x: auto;
       -webkit-overflow-scrolling: touch;
       margin: 0 -4px;
       padding: 0 4px;
     }
 
+    @media (min-width: 680px) {
+      .price-cards-mobile { display: none; }
+      .table-scroll { display: block; }
+    }
+
+    .sim-table-scroll {
+      display: block;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
     .price-table {
       width: 100%;
       border-collapse: collapse;
-      min-width: 560px;
+      min-width: 540px;
       font-size: 0.82rem;
     }
 
@@ -868,36 +1047,88 @@
     .sum-box.tips h4 { color: #7e530e; }
     .sum-box.notes h4 { color: var(--text); }
 
+    /* Detailed Review Synthesis Block */
+    .consensus-banner {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 13px;
+      margin-bottom: 12px;
+      font-size: 0.83rem;
+      line-height: 1.56;
+      color: var(--text);
+    }
+
+    .consensus-banner strong { color: var(--teal-dark); }
+
+    .topic-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 9px;
+      margin-bottom: 12px;
+    }
+
+    @media (min-width: 680px) {
+      .topic-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    .topic-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+
+    .topic-kicker {
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: var(--teal-dark);
+      margin-bottom: 4px;
+      display: block;
+    }
+
+    .topic-body {
+      margin: 0;
+      font-size: 0.8rem;
+      line-height: 1.52;
+      color: var(--text-muted);
+      word-break: keep-all;
+    }
+
+    .sim-action-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
     /* 2+2 Simulator */
     .preset-bar {
       display: flex;
+      flex-wrap: wrap;
       gap: 6px;
-      overflow-x: auto;
-      padding-bottom: 8px;
       margin-bottom: 14px;
-      -webkit-overflow-scrolling: touch;
-      scrollbar-width: none;
-    }
-    @media (min-width: 768px) {
-      .preset-bar { flex-wrap: wrap; overflow-x: visible; }
     }
 
     .sim-controls {
       display: grid;
-      grid-template-columns: 1fr;
-      gap: 12px;
-      margin-bottom: 16px;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
     }
 
     @media (min-width: 720px) {
-      .sim-controls { grid-template-columns: 1fr 1fr; }
+      .sim-controls { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
     }
 
     .sim-picker {
+      min-width: 0;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius-md);
-      padding: 14px;
+      padding: 13px;
     }
 
     .sim-picker.front { border-top: 3px solid var(--teal); }
@@ -905,7 +1136,7 @@
 
     .sim-picker label {
       display: block;
-      font-size: 0.78rem;
+      font-size: 0.77rem;
       font-weight: 700;
       margin-bottom: 6px;
       color: var(--text-muted);
@@ -913,25 +1144,37 @@
 
     .sim-select {
       width: 100%;
-      min-height: 42px;
-      padding: 8px 12px;
+      height: 42px;
+      padding: 0 10px;
       border: 1px solid var(--border-strong);
       border-radius: 8px;
       background: var(--bg);
       color: var(--text);
       font: inherit;
-      font-size: 0.88rem;
+      font-size: 0.84rem;
       font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .sim-picker-sub {
+      margin-top: 6px;
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      line-height: 1.4;
     }
 
     .sim-grid {
       display: grid;
-      grid-template-columns: 1fr;
-      gap: 16px;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 14px;
     }
 
+    .sim-grid > * { min-width: 0; }
+
     @media (min-width: 960px) {
-      .sim-grid { grid-template-columns: 380px 1fr; align-items: start; }
+      .sim-grid { grid-template-columns: 380px minmax(0, 1fr); align-items: start; gap: 18px; }
     }
 
     .legend-row {
@@ -1030,31 +1273,40 @@
   <header class="topbar">
     <div class="topbar-inner">
       <div class="brand-row">
-        <h1 class="brand-title">괌 2027 가족여행 호텔 비교 리포트</h1>
-        <div class="trip-meta tabular">2027.01.13(수) ~ 01.17(일) / 4박 5일 / 성인 2명, 만 5세 1명 / KE415, KE416</div>
+        <h1 class="brand-title">괌 2027 호텔 비교</h1>
+        <span class="trip-pill tabular">1/13~17 (4박) / 3인</span>
       </div>
       <nav class="nav-tabs" aria-label="화면 전환">
         <button class="nav-tab active" data-view="overview" type="button">한눈에 비교</button>
         <button class="nav-tab" data-view="detail" type="button">호텔 능력치</button>
-        <button class="nav-tab" data-view="simulator" type="button">2+2 시뮬레이터</button>
+        <button class="nav-tab" data-view="simulator" type="button">2+2 조합</button>
       </nav>
     </div>
   </header>
 
   <main class="container">
+    <div class="trip-subbar tabular">
+      일정 확정: <strong>2027.01.13(수) ~ 01.17(일)</strong> / 성인 2명, 만 5세 1명 / 대한항공 KE415, KE416 / 2+2 분할 숙박 검토
+    </div>
+
     <!-- OVERVIEW VIEW -->
     <section id="view-overview" class="view active" aria-label="8개 호텔 한눈에 비교">
-      <div class="alert-strip">
-        <strong>공홈 프로모션 핵심 체크 (2026-12-21 실시간 조회 기준)</strong>
-        <ul class="alert-list">
-          <li><strong>마감 임박 (12/21까지):</strong> 롯데호텔 괌 <strong>주말 타임세일</strong> 타워윙 룸온리 $375.98 / 클럽형(라운지+조식) $479.00 (부킹닷컴 대비 최대 $229 저렴)</li>
-          <li><strong>더 츠바키 타워:</strong> 1/13~15도 공홈 예약 가능! <strong>2주 한정 Flash Sale</strong>로 클럽룸(라운지+까사 오세아노 조식 무료 연장) $949.05</li>
-          <li><strong>PIC 괌:</strong> <strong>MEGA SALE</strong>(한국 출발 항공권 제시 필수) 로얄 골드카드 $780 / 시헤키 클럽 골드 $920 (만 5세 골드카드 무료)</li>
-          <li><strong>호시노 리조나레 괌:</strong> 공홈 예약 시 무료 공항셔틀 + 만 11세 이하 동반침대 조식/워터파크 무료 (타워동 뷰바스+해피아워 $728~)</li>
-          <li><strong>두짓타니 / 두짓비치:</strong> 무료 <strong>Dusit Gold 15% 할인</strong> 상시 적용 (두짓타니 클럽+조식 $908.60, 부킹닷컴 대비 $373 저렴)</li>
-          <li><strong>하얏트 리젠시 괌:</strong> 무료 <strong>World of Hyatt 20% 할인</strong> (오션프론트 $515.04, 리조트 피 $0, 주차 및 엑스트라베드 무료)</li>
-        </ul>
-      </div>
+      <details class="alert-drawer" id="promo-drawer">
+        <summary>
+          <span class="alert-summary-text"><strong>12/21 마감:</strong> 롯데 타워윙 타임세일 $375.98 (클럽 $479) 외 <strong>공홈 프로모션 6건</strong></span>
+          <span class="alert-toggle">전체</span>
+        </summary>
+        <div class="alert-body">
+          <ul class="alert-list">
+            <li><strong>마감 임박 (12/21까지):</strong> 롯데호텔 괌 <strong>주말 타임세일</strong> 타워윙 룸온리 $375.98 / 클럽형(라운지+조식) $479.00 (부킹닷컴 대비 최대 $229 저렴)</li>
+            <li><strong>더 츠바키 타워:</strong> 1/13~15도 공홈 예약 가능! <strong>2주 한정 Flash Sale</strong>로 클럽룸(라운지+까사 오세아노 조식 무료 연장) $949.05</li>
+            <li><strong>PIC 괌:</strong> <strong>MEGA SALE</strong>(한국 출발 항공권 제시 필수) 로얄 골드카드 $780 / 시헤키 클럽 골드 $920 (만 5세 골드카드 무료)</li>
+            <li><strong>호시노 리조나레 괌:</strong> 공홈 예약 시 무료 공항셔틀 + 만 11세 이하 동반침대 조식/워터파크 무료 (타워동 뷰바스+해피아워 $728~)</li>
+            <li><strong>두짓타니 / 두짓비치:</strong> 무료 <strong>Dusit Gold 15% 할인</strong> 상시 적용 (두짓타니 클럽+조식 $908.60, 부킹닷컴 대비 $373 저렴)</li>
+            <li><strong>하얏트 리젠시 괌:</strong> 무료 <strong>World of Hyatt 20% 할인</strong> (오션프론트 $515.04, 리조트 피 $0, 주차 및 엑스트라베드 무료)</li>
+          </ul>
+        </div>
+      </details>
 
       <div class="section-head">
         <div>
@@ -1108,10 +1360,12 @@
         <div class="sim-picker front">
           <label for="sim-front">앞 2박 (2027-01-13 수 ~ 01-15 금)</label>
           <select id="sim-front" class="sim-select"></select>
+          <div class="sim-picker-sub tabular" id="sim-front-sub"></div>
         </div>
         <div class="sim-picker back">
           <label for="sim-back">뒤 2박 (2027-01-15 금 ~ 01-17 일)</label>
           <select id="sim-back" class="sim-select"></select>
+          <div class="sim-picker-sub tabular" id="sim-back-sub"></div>
         </div>
       </div>
 
@@ -1698,14 +1952,73 @@
       h.minBest = Math.min(h.bestPriceA, h.bestPriceB);
     });
 
+    const REVIEW_SYNTHESIS = {
+      tsubaki: {
+        consensus: "2020년 오픈 신축 특유의 청결도와 넓은 객실(58㎡), 까사 오세아노 뷔페, 노키즈존이 아닌 26층 리나라 클럽 라운지 덕분에 만족도가 8개 호텔 중 가장 높습니다. 다만 투몬 중심에서 떨어진 언덕 위치와 자체 슬라이드 부재는 닛코 셔틀 연계 및 렌터카로 보완해야 합니다.",
+        room: "전 객실 오션뷰 발코니, 위생 소독 스티커 부착, 현대적이고 쾌적한 욕실. 객실 내 정수기/전자레인지가 없어 1층 탕비실(객실키 출입)이나 2층 히네카 델리를 이용해야 합니다.",
+        pool: "인피니티풀(08~23시) + 50cm 키즈풀(08~18시), 구명조끼/튜브/카약 무료 대여, 매일 3회 음악분수쇼(19:30 권장). 2026년 9월 투몬 비치 전용 계단이 신설됐고, 1층 등록 후 닛코 72m 슬라이드(~17시)를 무료 셔틀(30분 간격)로 이용할 수 있습니다.",
+        dining: "까사 오세아노 디너(초밥/연어/무제한 생맥주/와인, 수요일 휴무)와 조식 퀄리티 최상위. 단 유아용 빵/한식 구성은 두짓타니가 더 편했다는 비교 후기도 있습니다. 26층 리나라 클럽 라운지는 아이 입장 가능하나 냉방이 매우 강합니다.",
+        kids5: "체크인 시 유아 물놀이 장난감 증정 사례가 많으며, 50cm 키즈풀보다는 구명조끼를 입고 부모와 인피니티풀에서 노는 비율이 높습니다. 라운지용 아이 가디건을 반드시 챙기세요."
+      },
+      dusitthani: {
+        consensus: "더 플라자 쇼핑몰 실내 직결과 투몬 비치 정면 오션뷰, 두짓비치 풀 공유까지 '위치와 밸런스'에서 가장 안정적인 5성급입니다. 반면 샤워실 물 넘침, 건물 그늘로 차가운 본관 수영장 수온, 성수기 키즈클럽 조기 마감, 카펫 바닥이 반복 지적됩니다.",
+        room: "5성급 특유의 고급 인테리어와 방음, 파노라마 오션뷰, 미니바 1회 무료. 다만 바닥이 카펫이고 샤워실 문 하단 고무 패킹이 없어 세면대 쪽(배수구 없음)으로 물이 넘치는 구조와 헐거운 침대가드가 잦은 불만입니다.",
+        pool: "본관 풀은 아담하고 높은 건물 그늘로 수온이 차가워 온수 자쿠지에 사람이 몰립니다. 대신 바로 옆 자매 호텔 두짓비치 수영장(햇볕 잘 들고 키즈 스플래시/슬라이드 보유)을 무료 공유해 보완하는 것이 정석입니다.",
+        dining: "3층 아쿠아 통창 오션뷰 조식(피크 15~20분 대기), 태국식 소이, 해변 선셋 타시 그릴 만족도 우수. 두짓 골드 무료 가입 시 호텔 내 식당/카페 10% 할인. 단 리조트 내 점심 영업은 아쿠아와 타시 그릴 2곳뿐입니다.",
+        kids5: "만 5세 이하 조식 무료이나 두짓 클럽 라운지는 만 12세 미만 18:00 이후 출입 제한입니다. 파이러트 베이 키즈클럽(만 5~12세)은 1월 성수기에 체크인 시점 이미 마감되므로 사전 예약이 필수입니다."
+      },
+      hyatt: {
+        consensus: "열대 정원 속 4개 수영장과 슬라이드 2종, 수심이 길고 얕아 스노클링하기 좋은 투몬 비치 직결, 시내 도보권 덕분에 만 5세 가족 실후기 만족도가 매우 높습니다. 다만 클래식 호텔 특유의 연식과 습기, 욕조 샤워기 부재는 감안해야 합니다.",
+        room: "전 객실 오션뷰이며 리노베이션/클럽 객실은 마루바닥이라 알러지 아이에게 유리합니다. 반면 욕조에 별도 샤워기가 없고 샤워부스 아래 틈새 물 튐, 변기 칸 방음 약함, 높은 습도(제습기 가동 소음)가 반복 언급됩니다.",
+        pool: "3개 연결 풀 + 유아풀 + 슬라이드 2종(~18시 마감). 파란 긴 슬라이드는 가드 상주로 느리고, 회색 짧은 슬라이드는 가드 없이 빠르고 착수 수심이 깊어 부모 대기가 필수입니다. 앞 바다는 모래가 곱지만 산호 조각 때문에 아쿠아슈즈 필수입니다.",
+        dining: "1층 카페 키친 조식은 흰밥, 미역국/된장국, 김치, 비빔밥, 누들 스테이션 등 한식/일식이 탄탄합니다. 12층 리젠시 클럽은 아이 동반 가능하며 해피아워(17~19시)가 무난하지만 3박 이상 연박 시 메뉴가 단조롭습니다.",
+        kids5: "만 12세 이하 투숙 무료, 롤어웨이 엑스트라베드 무료, 실내 키즈 라운지 무료(09~17시), 신장 130cm 미만 구명조끼 필수(무료 대여). 체크인 전 이메일로 제습기/고층/아기침대를 요청해 두세요."
+      },
+      hoshino: {
+        consensus: "괌 유일 파도풀과 360m 유수풀, 30cm 키즈풀을 PIC보다 훨씬 한산하게 누릴 수 있고 별도 키즈 뷔페와 공홈 무료 공항셔틀까지 갖춘 워터파크 강자입니다. 단 투몬 시내에서 6km 떨어진 타무닝 외곽이라 차량 이동이 필수이며, 윙동과 타워동의 객실 격차가 큽니다.",
+        room: "타워동(Deluxe, 45㎡)은 마루바닥 + 오션뷰 뷰바스 + 해피아워(16:30~19:30)로 호평이 뚜렷합니다. 반면 윙동(Premier)은 1992년 구 온워드 건물로 카펫 바닥에 연식감이 느껴지고 주차장까지 동선이 멂니다.",
+        pool: "워터파크(09:30~17:30, 체크아웃 당일도 이용 가능)에 파도풀(1.2m), 360m 유수풀, 30cm 유아풀, 온수 자쿠지, 만타 슬라이드까지 완비. 슬라이드 대기가 거의 없어 20번 연속 탔다는 후기가 나올 정도로 여유롭습니다.",
+        dining: "2026년 여름 CHOCHO로 리뉴얼된 조식당에 어린이 전용 키즈 뷔페(KIDS BUFFET ENTRANCE)가 별도 운영됩니다. 성인 메뉴는 일식 비중이 높아 양식 위주 선호 시 호불호가 있으며, 공홈 예약 시 동반 만 11세 이하 조식 무료입니다.",
+        kids5: "도보 5~9분 페이레스 마트, 무료 GPO 셔틀(14인 선착순)을 활용하기 좋습니다. 15% 할인/얼리체크인 플랜은 환불 불가이므로 일정 확정 후 타워동(Deluxe) 예약을 권장합니다."
+      },
+      crowne: {
+        consensus: "2022년 대규모 리노베이션으로 마루바닥과 깔끔한 신상급 룸 컨디션(부킹닷컴 8.8점), 투몬 비치 직결, 재미있는 슬라이드 2개를 합리적 가격에 누릴 수 있습니다. 다만 매우 높은 침대 높이, 다소 아담한 기본 객실(8평), 시내 도보 1.5km 거리, 보호자 동반 필수 키즈클럽이 약점입니다.",
+        room: "리모델링 완료된 마루바닥과 쾌적한 욕실, 탁 트인 오션뷰 발코니가 강점입니다. 단 기본룸이 약 27㎡(8평)로 좁고 수압 약함, 발코니 건조대 부재, 그리고 호텔 중 최고 수준의 매우 높은 침대(헐거운 가드)가 핵심 주의점입니다.",
+        pool: "성인 인피니티풀(09~21시) + 워터슬라이드 2개(초록 개방형, 노랑 원통 고속형)가 있는 키즈풀(09~19시). 잔디밭 너머 바로 투몬 비치와 연결되고 구명조끼/아쿠아슈즈 무료 대여 가능하나 온수 자쿠지는 없습니다.",
+        dining: "더 테라스 조식(성인 $35, 만 4~11세 $17.5+10%)은 흰죽/김/계란 등 기본기는 갖췄지만 가짓수가 심플하고 피크 타임 좌석 대기가 발생합니다. 공홈 Family Getaway 패키지 이용 시 만 4~11세 조식 무료입니다.",
+        kids5: "실내 키즈클럽(09~18시)은 깔끔하고 무료이나 반드시 보호자 동반이 필요합니다(드롭오프 불가). 투몬 중심 이동은 호텔 앞 무료 돈키호테/수요일 야시장 셔틀을 활용하세요."
+      },
+      pic: {
+        consensus: "만 5~6세 아이의 순수 재미와 체력 소모, 친절한 클럽메이트, 시헤키 키즈클럽 드롭오프(부모 자유시간)에서는 대체 불가 1위입니다. 반면 로얄타워조차 피해 가기 어려운 화장실 노후화와 꿉꿉한 습기, 비즈니스호텔급 조식, 산호초 해변이 가장 뚜렷한 감점 요인입니다.",
+        room: "로얄타워가 오세아나보다 넓고 뷰가 좋지만, 물놀이객 출입이 잦아 양쪽 모두 화장실 줄눈 변색과 어두운 조명, 습기 꿉꿉함이 공통으로 지적됩니다. 체크인 시 제습기, 건조대, 침대 붙이기 요청이 필수입니다.",
+        pool: "파도풀, 유수풀, 카약, 20cm 유아풀, 해양스포츠 등 70여 종 액티비티 압도적 1위(체크아웃 후에도 팔찌 받아 당일 이용 가능). 단 수족관 스윔스루 스노클링은 키 120cm 이상+수영 가능자 제한이며 앞 해변은 산호초로 아쿠아슈즈 필수입니다.",
+        dining: "성인 골드카드 시 만 2~11세 무료라 가성비가 높습니다. 스카이라이트 조식은 아쉽고 리필이 느리지만 한식이 있어 아이 식사 해결은 쉬우며, 비스트로와 석식 무제한 주류, 외부 제휴 식사 쿠폰으로 보완하는 패턴이 많습니다.",
+        kids5: "시헤키 키즈클럽(만 4~12세, 골드카드 무료)은 당일 현장 선착순 등록만 가능합니다(09:00 오픈, 08:50에도 10팀 대기). 한국 출발 항공권 제시 조건의 공홈 MEGA SALE 가격이 부킹닷컴 대비 압도적으로 저렴합니다."
+      },
+      dusitbeach: {
+        consensus: "투몬 정중앙 ABC마트/상가 실내 직결 입지와 마루바닥 객실, 두짓타니 수영장 무료 공유 혜택을 두짓타니보다 $230~$300 저렴하게 누리는 실속형 선택지입니다. 반면 구 아웃리거 건물 특성상 설비 고장과 하수구 냄새 등 객실 컨디션 복불복이 가장 큰 리스크입니다.",
+        room: "두짓타니와 달리 마루바닥이라 맨발로 다니는 아이에게 좋고 복도에 정수기/전자레인지가 있어 편리합니다. 하지만 침대 삐그덕, 샤워기/조명/블라인드 파손, 카드키 오류, 하수구 냄새 등 노후/관리 편차 후기가 뚜렷합니다.",
+        pool: "입구 앞 얕은 키즈 스플래시 풀과 속도 빠른 슬라이드(착수 수심 깊어 부모 동반 필수), 메인풀 수심 약 121cm로 키 140cm 미만 구명조끼 의무 착용. 팔찌를 차면 두짓타니 수영장도 자유롭게 교차 이용합니다.",
+        dining: "팜카페 조식은 뷰는 좋으나 맛과 가짓수가 평범하다는 평이 많습니다. 대신 조식을 중식으로 변경할 수 있어 아이 낮잠 일정에 유연하며, 걸어 나가면 투몬 중심 맛집과 ABC마트가 바로 연결됩니다.",
+        kids5: "실내 키즈카페가 없고 해변 선베드/파라솔($25)은 유료이며 바닥 돌 때문에 아쿠아슈즈가 필요합니다. 두짓 클럽 라운지는 만 12세 미만 18:00 이후 입장 제한을 꼭 기억하세요."
+      },
+      lotte: {
+        consensus: "한국인 직원 상주와 한식 비중 높은 라세느 조식, 얕고 투명한 프라이빗 비치, 그리고 오늘(12/21) 마감되는 타임세일 기준 타워윙 클럽룸($479)의 압도적 가성비가 강점입니다. 단 아일랜드윙 노후화, 소형 키즈풀 수질/미끄럼틀 노후, 요일별 BBQ 디너, 2일 1회 청소가 명확한 주의점입니다.",
+        room: "타워윙(마루바닥, 신관, 수영장 직결)과 아일랜드윙(구관, 화장실 노후화 뚜렷, 수영장 동선 긺)의 체감 격차가 큽니다. 특히 타워윙 3층 브레드이발소 풀사이드 클럽룸은 3층 라운지와 같은 층이라 유아 동선이 최상입니다.",
+        pool: "타워윙 2층 인피니티풀(튜브 반입 금지 구간 있음)과 소형 키즈풀이 있으나 키즈존은 물 순환이 약해 벌레/이물질 지적과 미끄럼틀 노후 후기가 있습니다. 대신 오솔길로 연결된 프라이빗 비치는 얕고 투명해 아이 모래놀이와 스노클링 평이 좋습니다.",
+        dining: "라세느 조식은 김치/미역국/제육볶음 등 한식과 유아 식기가 잘 되어 있습니다. 반면 라세느 디너는 금/토만 일반 뷔페, 화/목/일은 바베큐 뷔페로 운영되며 퀄리티 불만 후기가 있습니다. 야간 문라이즈 주류 이벤트는 만 21세 이상 전용입니다.",
+        kids5: "Go Green 정책으로 2일 1회 청소 기본. 아일랜드윙과 타워윙 가격 차이가 약 $39뿐이므로 반드시 타워윙 이상을 고르세요. 라세느 조식은 만 5세부터 어린이 요금($18.7)이 부과됩니다."
+      }
+    };
+
     const PRESETS = [
       { label: "아내 희망 1: 하얏트 + 두짓타니", front: "hyatt", back: "dusitthani" },
       { label: "아내 희망 2: 롯데 + 두짓타니", front: "lotte", back: "dusitthani" },
-      { label: "경험 1순위: PIC + 츠바키", front: "pic", back: "tsubaki" },
+      { label: "경험 1위: PIC + 츠바키", front: "pic", back: "tsubaki" },
       { label: "한적 워터파크: 호시노 + 츠바키", front: "hoshino", back: "tsubaki" },
       { label: "신축 쾌적: 크라운 + 두짓타니", front: "crowne", back: "dusitthani" },
-      { label: "극강 하이엔드: 두짓타니 + 츠바키", front: "dusitthani", back: "tsubaki" },
-      { label: "실속 가성비: 두짓비치 + 츠바키", front: "dusitbeach", back: "tsubaki" }
+      { label: "하이엔드: 두짓타니 + 츠바키", front: "dusitthani", back: "tsubaki" },
+      { label: "가성비: 두짓비치 + 츠바키", front: "dusitbeach", back: "tsubaki" }
     ];
 
     let state = {
@@ -1741,10 +2054,11 @@
     }
 
     function makeRadarSVG(primaryStats, secondaryStats) {
-      const size = 340;
-      const cx = size / 2;
-      const cy = size / 2;
-      const r = 98;
+      const w = 360;
+      const h = 304;
+      const cx = w / 2;
+      const cy = h / 2;
+      const r = 92;
       const levels = [25, 50, 75, 100];
 
       function point(idx, val) {
@@ -1768,10 +2082,10 @@
       AXES.forEach((ax, i) => {
         const [x, y] = point(i, 100);
         spokes += `<line x1="${cx}" y1="${cy}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="#e5e0d6" stroke-width="1" />`;
-        const [lx, ly] = point(i, 124);
+        const [lx, ly] = point(i, 122);
         const anchor = Math.abs(lx - cx) < 10 ? "middle" : (lx > cx ? "start" : "end");
         const scoreText = secondaryStats ? "" : ` ${primaryStats[ax.key]}`;
-        labels += `<text x="${lx.toFixed(1)}" y="${(ly + 4).toFixed(1)}" text-anchor="${anchor}" font-size="11.5" font-weight="700" fill="#1a2120">${ax.short}<tspan fill="#0e6b6e" font-weight="800">${scoreText}</tspan></text>`;
+        labels += `<text x="${lx.toFixed(1)}" y="${(ly + 4).toFixed(1)}" text-anchor="${anchor}" font-size="12" font-weight="700" fill="#1a2120">${ax.short}<tspan fill="#0e6b6e" font-weight="800">${scoreText}</tspan></text>`;
       });
 
       let secondPoly = "";
@@ -1793,7 +2107,7 @@
         }).join("")}
       `;
 
-      return `<svg class="radar-svg" viewBox="0 0 ${size} ${size}" role="img" aria-label="6축 능력치 레이더 차트">${grid}${spokes}${secondPoly}${firstPoly}${labels}</svg>`;
+      return `<svg class="radar-svg" viewBox="0 0 ${w} ${h}" role="img" aria-label="6축 능력치 레이더 차트">${grid}${spokes}${secondPoly}${firstPoly}${labels}</svg>`;
     }
 
     function switchView(v) {
@@ -1884,12 +2198,28 @@
       });
     }
 
+    function shortHotelName(h) {
+      const map = {
+        tsubaki: "츠바키",
+        dusitthani: "두짓타니",
+        hyatt: "하얏트",
+        hoshino: "호시노",
+        crowne: "크라운",
+        pic: "PIC 괌",
+        dusitbeach: "두짓비치",
+        lotte: "롯데호텔"
+      };
+      return map[h.id] || h.name;
+    }
+
     function renderSelector() {
       const strip = document.getElementById("hotel-selector");
       strip.innerHTML = HOTELS.map(h => `
         <button class="hotel-pill ${h.id === state.selectedHotel ? "active" : ""}" type="button" role="tab" aria-selected="${h.id === state.selectedHotel}" data-pick="${h.id}">
-          ${h.focus ? `<span class="hp-dot" title="관심 후보"></span>` : ""}
-          <span class="hp-name">${esc(h.name.replace(" 리조트 괌", "").replace(" 괌 리조트", "").replace(" 리조트", "").replace(" 괌", ""))}</span>
+          <span class="hp-left">
+            ${h.focus ? `<span class="hp-dot" title="관심 후보"></span>` : ""}
+            <span class="hp-name">${esc(shortHotelName(h))}</span>
+          </span>
           <span class="hp-ovr tabular">${h.ovr}</span>
         </button>
       `).join("");
@@ -1906,6 +2236,7 @@
     function renderDetail() {
       renderSelector();
       const h = HOTELS.find(x => x.id === state.selectedHotel) || HOTELS[0];
+      const syn = REVIEW_SYNTHESIS[h.id];
       const tc = tierClass(h.ovr);
       const filteredQuotes = state.quoteFilter === "전체"
         ? h.quotes
@@ -1913,6 +2244,12 @@
 
       const container = document.getElementById("detail-content");
       container.innerHTML = `
+        <div class="jump-bar" aria-label="섹션 바로가기">
+          <a class="jump-link" href="#sec-prices">가격/프로모션</a>
+          <a class="jump-link" href="#sec-summary">전체 후기 서머리</a>
+          <a class="jump-link" href="#sec-quotes">실제 원문 (${h.quotes.length}건)</a>
+        </div>
+
         <div class="detail-layout">
           <div class="stat-panel-sticky">
             <div class="card">
@@ -1957,15 +2294,44 @@
                 <span><strong>Booking.com ${h.bookingScore.toFixed(1)}</strong> (${h.bookingReviews}건)</span>
                 <span>${esc(h.bookingSub)}</span>
               </div>
+
+              <div class="sim-action-row">
+                <button class="btn-ghost" type="button" data-sim-slot="front">앞 2박으로 비교</button>
+                <button class="btn-ghost" type="button" data-sim-slot="back">뒤 2박으로 비교</button>
+              </div>
             </div>
           </div>
 
           <div>
-            <div class="card">
+            <div class="card" id="sec-prices" style="scroll-margin-top:96px">
               <h3 class="card-title">
-                <span>1/13~15 및 1/15~17 가격 비교 (2박 총액, 세금 포함 USD)</span>
+                <span>1/13~15 및 1/15~17 가격 비교 (2박 세금 포함)</span>
                 <span class="badge badge-promo">${esc(h.promoTag)}</span>
               </h3>
+
+              <!-- Mobile stacked cards (< 680px) -->
+              <div class="price-cards-mobile tabular">
+                ${h.priceRows.map(r => `
+                  <div class="rate-card">
+                    <div class="rate-card-room">${esc(r.room)}</div>
+                    <div class="rate-card-grid">
+                      <div class="rate-col">
+                        <div class="rate-col-lbl">부킹닷컴 (앞 / 뒤)</div>
+                        <div class="rate-col-val">${esc(r.bookingA)}</div>
+                        <div class="price-sub">뒤: ${esc(r.bookingB)}</div>
+                      </div>
+                      <div class="rate-col official">
+                        <div class="rate-col-lbl">공홈 최적 (앞 / 뒤)</div>
+                        <div class="rate-col-val">${esc(r.officialA)}</div>
+                        <div class="price-sub">뒤: ${esc(r.officialB)}</div>
+                      </div>
+                    </div>
+                    <div class="rate-card-note">${esc(r.note)}</div>
+                  </div>
+                `).join("")}
+              </div>
+
+              <!-- Desktop table (>= 680px) -->
               <div class="table-scroll">
                 <table class="price-table tabular">
                   <thead>
@@ -2002,10 +2368,60 @@
               </div>
             </div>
 
-            <div class="card">
+            <div class="card" id="sec-summary" style="scroll-margin-top:96px">
               <h3 class="card-title">
-                <span>실제 후기 원문 인용 (${h.quotes.length}건 검증)</span>
-                <span class="section-sub">네이버 블로그 및 부킹닷컴 원문</span>
+                <span>전체 후기 정밀 서머리</span>
+                <span class="section-sub">네이버 블로그 및 부킹닷컴 종합 분석</span>
+              </h3>
+
+              <div class="consensus-banner">
+                <strong>핵심 총평:</strong> ${esc(syn.consensus)}
+              </div>
+
+              <div class="topic-grid">
+                <div class="topic-box">
+                  <span class="topic-kicker">객실 및 컨디션</span>
+                  <p class="topic-body">${esc(syn.room)}</p>
+                </div>
+                <div class="topic-box">
+                  <span class="topic-kicker">수영장, 슬라이드 및 해변</span>
+                  <p class="topic-body">${esc(syn.pool)}</p>
+                </div>
+                <div class="topic-box">
+                  <span class="topic-kicker">조식, 식사 및 클럽 라운지</span>
+                  <p class="topic-body">${esc(syn.dining)}</p>
+                </div>
+                <div class="topic-box">
+                  <span class="topic-kicker">만 5세 가족 핵심 포인트</span>
+                  <p class="topic-body">${esc(syn.kids5)}</p>
+                </div>
+              </div>
+
+              <div class="summary-grid">
+                <div class="sum-box pros">
+                  <h4>후기 공통 장점</h4>
+                  <ul class="clean-list">${h.pros.map(i => `<li>${esc(i)}</li>`).join("")}</ul>
+                </div>
+                <div class="sum-box cons">
+                  <h4>반복 지적 단점 및 주의사항</h4>
+                  <ul class="clean-list">${h.cons.map(i => `<li>${esc(i)}</li>`).join("")}</ul>
+                </div>
+                <div class="sum-box tips">
+                  <h4>만 5세 가족 실전 팁</h4>
+                  <ul class="clean-list">${h.tips.map(i => `<li>${esc(i)}</li>`).join("")}</ul>
+                </div>
+                <div class="sum-box notes">
+                  <h4>비고 및 추천 객실</h4>
+                  <p style="margin:0;font-size:0.82rem;line-height:1.58">${esc(h.notes)}</p>
+                  <p style="margin:8px 0 0;font-size:0.78rem;color:var(--text-muted)"><strong>추천 객실:</strong> ${esc(h.recLabel)} (${fmtUsd(h.recPriceA)})</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="card" id="sec-quotes" style="scroll-margin-top:96px">
+              <h3 class="card-title">
+                <span>근거가 된 실제 투숙객 원문 인용 (${h.quotes.length}건)</span>
+                <span class="section-sub">가공 없는 원문 발췌 + 출처 링크</span>
               </h3>
               <div class="quote-filters" role="group" aria-label="인용구 필터">
                 ${["전체", "장점", "단점/주의", "만 5세 팁"].map(tag => `
@@ -2032,29 +2448,6 @@
                 }).join("")}
               </div>
             </div>
-
-            <div class="card">
-              <h3 class="card-title">후기 기반 종합 평가 및 만 5세 실전 팁</h3>
-              <div class="summary-grid">
-                <div class="sum-box pros">
-                  <h4>장점</h4>
-                  <ul class="clean-list">${h.pros.map(i => `<li>${esc(i)}</li>`).join("")}</ul>
-                </div>
-                <div class="sum-box cons">
-                  <h4>단점 및 주의사항</h4>
-                  <ul class="clean-list">${h.cons.map(i => `<li>${esc(i)}</li>`).join("")}</ul>
-                </div>
-                <div class="sum-box tips">
-                  <h4>만 5세 가족 실전 팁</h4>
-                  <ul class="clean-list">${h.tips.map(i => `<li>${esc(i)}</li>`).join("")}</ul>
-                </div>
-                <div class="sum-box notes">
-                  <h4>비고 및 추천 판단</h4>
-                  <p style="margin:0;font-size:0.83rem;line-height:1.58">${esc(h.notes)}</p>
-                  <p style="margin:8px 0 0;font-size:0.78rem;color:var(--text-muted)"><strong>추천 객실:</strong> ${esc(h.recLabel)} (${fmtUsd(h.recPriceA)})</p>
-                </div>
-              </div>
-            </div>
           </div>
         </div>
       `;
@@ -2063,6 +2456,15 @@
         btn.addEventListener("click", () => {
           state.quoteFilter = btn.dataset.qfilter;
           renderDetail();
+        });
+      });
+
+      container.querySelectorAll("[data-sim-slot]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          if (btn.dataset.simSlot === "front") state.simFront = h.id;
+          else state.simBack = h.id;
+          renderSimulator();
+          switchView("simulator");
         });
       });
     }
@@ -2082,13 +2484,18 @@
         });
       });
 
-      const opts = HOTELS.map(h => `<option value="${h.id}">${esc(h.name)} (OVR ${h.ovr} / 공홈 ${fmtUsd(h.bestPriceA)}~)</option>`).join("");
+      const opts = HOTELS.map(h => `<option value="${h.id}">${esc(shortHotelName(h))} (OVR ${h.ovr} / ${fmtUsd(h.bestPriceA)}~)</option>`).join("");
       const selF = document.getElementById("sim-front");
       const selB = document.getElementById("sim-back");
       selF.innerHTML = opts;
       selB.innerHTML = opts;
       selF.value = state.simFront;
       selB.value = state.simBack;
+
+      const a = HOTELS.find(h => h.id === state.simFront) || HOTELS[0];
+      const b = HOTELS.find(h => h.id === state.simBack) || HOTELS[1];
+      document.getElementById("sim-front-sub").textContent = `추천: ${a.recLabel} (${fmtUsd(a.recPriceA)})`;
+      document.getElementById("sim-back-sub").textContent = `추천: ${b.recLabel} (${fmtUsd(b.recPriceB)})`;
     }
 
     function renderSimulator() {
@@ -2149,7 +2556,7 @@
             </ul>
           </div>
 
-          <div class="table-scroll">
+          <div class="sim-table-scroll">
             <table class="diff-table tabular">
               <thead>
                 <tr>
@@ -2197,6 +2604,12 @@
       state.simBack = e.target.value;
       renderSimulator();
     });
+
+    // Auto-open promo drawer on desktop, keep compact on mobile
+    const promoDrawer = document.getElementById("promo-drawer");
+    if (promoDrawer && window.innerWidth >= 900) {
+      promoDrawer.setAttribute("open", "");
+    }
 
     // Initial render
     renderOverview();
