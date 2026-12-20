@@ -1,0 +1,2205 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>괌 2027 가족여행 호텔 비교 리포트</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <style>
+    :root {
+      --bg: #faf9f6;
+      --surface: #ffffff;
+      --surface-alt: #f3f1eb;
+      --border: #e5e0d6;
+      --border-strong: #d3cdc0;
+      --text: #1a2120;
+      --text-muted: #5a6260;
+      --text-subtle: #78807d;
+      --teal: #0e6b6e;
+      --teal-soft: #e6f2f2;
+      --teal-dark: #094f51;
+      --coral: #c25934;
+      --coral-soft: #faeae4;
+      --green: #2c7a57;
+      --green-soft: #e6f3ec;
+      --amber: #a87018;
+      --amber-soft: #f9f0df;
+      --clay: #a44a3f;
+      --clay-soft: #f8e8e6;
+      --shadow-sm: 0 1px 2px rgba(26, 33, 32, 0.04);
+      --shadow-md: 0 6px 20px rgba(26, 33, 32, 0.06);
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+      line-height: 1.58;
+      -webkit-font-smoothing: antialiased;
+      font-feature-settings: "tnum" 1;
+    }
+
+    a { color: var(--teal); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    button {
+      font: inherit;
+      color: inherit;
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    .tabular { font-variant-numeric: tabular-nums; }
+
+    /* Top Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(250, 249, 246, 0.94);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 12px 16px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand-title {
+      font-size: 1.08rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      margin: 0;
+    }
+
+    .trip-meta {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .nav-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px;
+      background: var(--surface-alt);
+      padding: 4px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    .nav-tab {
+      min-height: 36px;
+      padding: 6px 10px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      border-radius: 7px;
+      transition: background 0.15s, color 0.15s, box-shadow 0.15s;
+      white-space: nowrap;
+    }
+
+    .nav-tab.active {
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: 0 1px 3px rgba(26, 33, 32, 0.08);
+    }
+
+    @media (min-width: 768px) {
+      .topbar-inner {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        padding: 12px 24px;
+      }
+      .brand-row { flex-direction: column; gap: 2px; }
+      .brand-title { font-size: 1.16rem; }
+      .nav-tabs { width: 390px; }
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 16px 16px 56px;
+    }
+
+    @media (min-width: 768px) {
+      .container { padding: 22px 24px 72px; }
+    }
+
+    .view { display: none; }
+    .view.active { display: block; }
+
+    /* Urgent Promo Strip */
+    .alert-strip {
+      background: var(--coral-soft);
+      border: 1px solid #ecc9bc;
+      border-left: 4px solid var(--coral);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      margin-bottom: 16px;
+      font-size: 0.84rem;
+      color: #5b2615;
+    }
+
+    .alert-strip strong { color: #3f170b; }
+
+    .alert-list {
+      margin: 6px 0 0;
+      padding-left: 16px;
+      display: grid;
+      gap: 3px;
+    }
+
+    /* Section Header */
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: 1.02rem;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+    }
+
+    .section-sub {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    /* Controls / Sort */
+    .sort-bar {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .sort-bar::-webkit-scrollbar { display: none; }
+
+    .chip {
+      flex-shrink: 0;
+      min-height: 34px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      transition: all 0.14s;
+    }
+
+    .chip:hover { border-color: var(--border-strong); color: var(--text); }
+    .chip.active {
+      background: var(--text);
+      color: #ffffff;
+      border-color: var(--text);
+    }
+
+    /* Overview Grid */
+    .overview-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 680px) {
+      .overview-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (min-width: 1080px) {
+      .overview-grid { grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    }
+
+    .ov-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    .ov-card:hover {
+      border-color: var(--border-strong);
+      box-shadow: var(--shadow-md);
+    }
+
+    .ov-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .ov-name-wrap { min-width: 0; }
+
+    .ov-badges {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 4px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 7px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      border-radius: 5px;
+      letter-spacing: -0.01em;
+    }
+
+    .badge-focus { background: var(--coral-soft); color: var(--coral); }
+    .badge-area { background: var(--surface-alt); color: var(--text-muted); }
+    .badge-promo { background: var(--teal-soft); color: var(--teal-dark); }
+    .badge-urgent { background: var(--coral); color: #fff; }
+    .badge-booking { background: #eaf0f8; color: #1c447c; }
+
+    .ov-name {
+      margin: 0;
+      font-size: 1.06rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .ov-archetype {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .ovr-badge {
+      flex-shrink: 0;
+      width: 54px;
+      height: 54px;
+      border-radius: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid transparent;
+    }
+
+    .ovr-badge .ovr-num {
+      font-size: 1.38rem;
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: -0.03em;
+    }
+
+    .ovr-badge .ovr-lbl {
+      font-size: 0.62rem;
+      font-weight: 700;
+      margin-top: 2px;
+      opacity: 0.85;
+    }
+
+    .tier-s { background: var(--teal-soft); color: var(--teal-dark); border-color: #bddbdb; }
+    .tier-a { background: var(--green-soft); color: #1f5c41; border-color: #bfdccc; }
+    .tier-b { background: var(--amber-soft); color: #7e530e; border-color: #e9d4ad; }
+    .tier-c { background: var(--clay-soft); color: #7e372e; border-color: #e6c2bd; }
+
+    /* Compact 6-stat mini grid inside overview card */
+    .mini-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+
+    .mini-stat {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 8px;
+    }
+
+    .mini-stat-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .mini-stat-val {
+      font-weight: 700;
+      color: var(--text);
+      font-size: 0.78rem;
+    }
+
+    .mini-bar-bg {
+      height: 4px;
+      background: var(--border);
+      border-radius: 2px;
+      overflow: hidden;
+    }
+
+    .mini-bar-fill {
+      height: 100%;
+      border-radius: 2px;
+    }
+
+    /* Price summary box inside overview card */
+    .ov-price-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+
+    .ov-price-cell {
+      font-size: 0.77rem;
+      color: var(--text-muted);
+    }
+
+    .ov-price-cell strong {
+      display: block;
+      font-size: 0.94rem;
+      color: var(--text);
+      font-weight: 700;
+      margin-top: 1px;
+    }
+
+    .ov-price-cell .sub {
+      display: block;
+      font-size: 0.71rem;
+      color: var(--text-subtle);
+      margin-top: 1px;
+    }
+
+    .ov-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: auto;
+    }
+
+    .ov-promo-note {
+      font-size: 0.75rem;
+      color: var(--teal-dark);
+      font-weight: 600;
+      line-height: 1.35;
+    }
+
+    .btn-primary {
+      flex-shrink: 0;
+      min-height: 36px;
+      padding: 7px 14px;
+      border-radius: 8px;
+      background: var(--text);
+      color: #fff;
+      font-size: 0.8rem;
+      font-weight: 600;
+      transition: background 0.14s;
+    }
+    .btn-primary:hover { background: var(--teal-dark); }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      min-height: 34px;
+      padding: 5px 11px;
+      border-radius: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+    .btn-ghost:hover { border-color: var(--teal); color: var(--teal); text-decoration: none; }
+
+    /* Methodology Box */
+    .method-box {
+      margin-top: 20px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .method-box h3 {
+      margin: 0 0 8px;
+      font-size: 0.88rem;
+      color: var(--text);
+    }
+
+    .weight-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px 14px;
+    }
+
+    @media (min-width: 768px) {
+      .weight-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    /* Hotel Selector Strip (Detail View) */
+    .selector-strip {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .selector-strip::-webkit-scrollbar { display: none; }
+
+    .hotel-pill {
+      flex-shrink: 0;
+      min-height: 44px;
+      padding: 8px 13px;
+      border-radius: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.14s;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .hotel-pill:hover { border-color: var(--border-strong); }
+    .hotel-pill.active {
+      background: var(--teal);
+      color: #ffffff;
+      border-color: var(--teal);
+    }
+
+    .hotel-pill .hp-name {
+      font-size: 0.84rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .hotel-pill .hp-ovr {
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 2px 6px;
+      border-radius: 5px;
+      background: var(--surface-alt);
+      color: var(--text);
+    }
+
+    .hotel-pill.active .hp-ovr {
+      background: rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+    }
+
+    .hotel-pill .hp-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--coral);
+    }
+    .hotel-pill.active .hp-dot { background: #ffd2c1; }
+
+    /* Detail 2-column Layout */
+    .detail-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    @media (min-width: 1024px) {
+      .detail-layout {
+        grid-template-columns: 370px 1fr;
+        align-items: start;
+        gap: 20px;
+      }
+      .stat-panel-sticky {
+        position: sticky;
+        top: 84px;
+      }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .card + .card { margin-top: 14px; }
+
+    .card-title {
+      margin: 0 0 12px;
+      font-size: 0.96rem;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Player Stat Card Header */
+    .player-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .player-title {
+      margin: 0;
+      font-size: 1.24rem;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.25;
+    }
+
+    .player-en {
+      font-size: 0.78rem;
+      color: var(--text-subtle);
+      margin-top: 2px;
+    }
+
+    .player-role {
+      font-size: 0.84rem;
+      color: var(--teal-dark);
+      font-weight: 600;
+      margin-top: 6px;
+    }
+
+    .radar-wrap {
+      display: flex;
+      justify-content: center;
+      padding: 10px 0 4px;
+    }
+
+    .radar-svg {
+      width: 100%;
+      max-width: 300px;
+      height: auto;
+      display: block;
+    }
+
+    /* Stat Bars */
+    .stat-list {
+      display: grid;
+      gap: 11px;
+      margin-top: 8px;
+    }
+
+    .stat-item-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .stat-label {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .stat-weight {
+      font-size: 0.72rem;
+      color: var(--text-subtle);
+      font-weight: 500;
+      margin-left: 4px;
+    }
+
+    .stat-score {
+      font-size: 0.92rem;
+      font-weight: 800;
+    }
+
+    .stat-bar-bg {
+      height: 8px;
+      background: var(--surface-alt);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .stat-bar-fill {
+      height: 100%;
+      border-radius: 4px;
+      transition: width 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .stat-note {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-top: 3px;
+      line-height: 1.4;
+    }
+
+    .subscore-strip {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 12px;
+    }
+
+    .subscore-strip strong { color: var(--text); }
+
+    /* Price Table */
+    .table-scroll {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      margin: 0 -4px;
+      padding: 0 4px;
+    }
+
+    .price-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 560px;
+      font-size: 0.82rem;
+    }
+
+    .price-table th {
+      text-align: left;
+      padding: 9px 10px;
+      background: var(--surface-alt);
+      color: var(--text-muted);
+      font-weight: 700;
+      font-size: 0.75rem;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    .price-table td {
+      padding: 10px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    .price-table tr:last-child td { border-bottom: none; }
+
+    .price-highlight {
+      color: var(--teal-dark);
+      font-weight: 800;
+    }
+
+    .price-sub {
+      display: block;
+      font-size: 0.72rem;
+      color: var(--text-subtle);
+      margin-top: 2px;
+    }
+
+    .promo-box {
+      margin-top: 12px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      font-size: 0.81rem;
+    }
+
+    .promo-box h4 {
+      margin: 0 0 6px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .clean-list {
+      margin: 0;
+      padding-left: 16px;
+      display: grid;
+      gap: 5px;
+      font-size: 0.82rem;
+    }
+
+    .link-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    /* Quote Cards */
+    .quote-filters {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .quote-grid {
+      display: grid;
+      gap: 10px;
+    }
+
+    .quote-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--teal);
+      border-radius: 10px;
+      padding: 13px 14px;
+    }
+
+    .quote-card.tag-con { border-left-color: var(--coral); }
+    .quote-card.tag-tip { border-left-color: var(--amber); }
+
+    .quote-meta-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+      flex-wrap: wrap;
+    }
+
+    .qtag {
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 4px;
+    }
+    .qtag-pro { background: var(--teal-soft); color: var(--teal-dark); }
+    .qtag-con { background: var(--coral-soft); color: #943d20; }
+    .qtag-tip { background: var(--amber-soft); color: #7e530e; }
+
+    .quote-date {
+      font-size: 0.73rem;
+      color: var(--text-subtle);
+    }
+
+    .quote-text {
+      margin: 0;
+      font-size: 0.86rem;
+      line-height: 1.62;
+      color: var(--text);
+      word-break: keep-all;
+    }
+
+    .quote-source {
+      margin-top: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      flex-wrap: wrap;
+    }
+
+    .quote-source a {
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    /* Pros / Cons / Tips Grid */
+    .summary-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 680px) {
+      .summary-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    .sum-box {
+      border-radius: var(--radius-md);
+      padding: 13px 14px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+    }
+
+    .sum-box h4 {
+      margin: 0 0 8px;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    .sum-box.pros h4 { color: var(--teal-dark); }
+    .sum-box.cons h4 { color: #943d20; }
+    .sum-box.tips h4 { color: #7e530e; }
+    .sum-box.notes h4 { color: var(--text); }
+
+    /* 2+2 Simulator */
+    .preset-bar {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      margin-bottom: 14px;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .preset-bar::-webkit-scrollbar { display: none; }
+
+    .sim-controls {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    @media (min-width: 720px) {
+      .sim-controls { grid-template-columns: 1fr 1fr; }
+    }
+
+    .sim-picker {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px;
+    }
+
+    .sim-picker.front { border-top: 3px solid var(--teal); }
+    .sim-picker.back { border-top: 3px solid var(--coral); }
+
+    .sim-picker label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: var(--text-muted);
+    }
+
+    .sim-select {
+      width: 100%;
+      min-height: 42px;
+      padding: 8px 12px;
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      background: var(--bg);
+      color: var(--text);
+      font: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    .sim-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    @media (min-width: 960px) {
+      .sim-grid { grid-template-columns: 380px 1fr; align-items: start; }
+    }
+
+    .legend-row {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      margin-top: 4px;
+      flex-wrap: wrap;
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .swatch {
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+    }
+
+    .sim-total-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    @media (min-width: 560px) {
+      .sim-total-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    .total-box {
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+    }
+
+    .total-box.best {
+      background: var(--teal-soft);
+      border-color: #bddbdb;
+    }
+
+    .total-box .t-lbl {
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .total-box .t-val {
+      font-size: 1.5rem;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      margin-top: 2px;
+      color: var(--text);
+    }
+
+    .total-box.best .t-val { color: var(--teal-dark); }
+
+    .total-box .t-sub {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+
+    .diff-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.82rem;
+    }
+
+    .diff-table th, .diff-table td {
+      padding: 8px 6px;
+      border-bottom: 1px solid var(--border);
+      text-align: center;
+    }
+
+    .diff-table th:first-child, .diff-table td:first-child { text-align: left; }
+    .diff-table tr:last-child td { border-bottom: none; }
+
+    .footer-note {
+      margin-top: 28px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      font-size: 0.75rem;
+      color: var(--text-subtle);
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-row">
+        <h1 class="brand-title">괌 2027 가족여행 호텔 비교 리포트</h1>
+        <div class="trip-meta tabular">2027.01.13(수) ~ 01.17(일) / 4박 5일 / 성인 2명, 만 5세 1명 / KE415, KE416</div>
+      </div>
+      <nav class="nav-tabs" aria-label="화면 전환">
+        <button class="nav-tab active" data-view="overview" type="button">한눈에 비교</button>
+        <button class="nav-tab" data-view="detail" type="button">호텔 능력치</button>
+        <button class="nav-tab" data-view="simulator" type="button">2+2 시뮬레이터</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- OVERVIEW VIEW -->
+    <section id="view-overview" class="view active" aria-label="8개 호텔 한눈에 비교">
+      <div class="alert-strip">
+        <strong>공홈 프로모션 핵심 체크 (2026-12-21 실시간 조회 기준)</strong>
+        <ul class="alert-list">
+          <li><strong>마감 임박 (12/21까지):</strong> 롯데호텔 괌 <strong>주말 타임세일</strong> 타워윙 룸온리 $375.98 / 클럽형(라운지+조식) $479.00 (부킹닷컴 대비 최대 $229 저렴)</li>
+          <li><strong>더 츠바키 타워:</strong> 1/13~15도 공홈 예약 가능! <strong>2주 한정 Flash Sale</strong>로 클럽룸(라운지+까사 오세아노 조식 무료 연장) $949.05</li>
+          <li><strong>PIC 괌:</strong> <strong>MEGA SALE</strong>(한국 출발 항공권 제시 필수) 로얄 골드카드 $780 / 시헤키 클럽 골드 $920 (만 5세 골드카드 무료)</li>
+          <li><strong>호시노 리조나레 괌:</strong> 공홈 예약 시 무료 공항셔틀 + 만 11세 이하 동반침대 조식/워터파크 무료 (타워동 뷰바스+해피아워 $728~)</li>
+          <li><strong>두짓타니 / 두짓비치:</strong> 무료 <strong>Dusit Gold 15% 할인</strong> 상시 적용 (두짓타니 클럽+조식 $908.60, 부킹닷컴 대비 $373 저렴)</li>
+          <li><strong>하얏트 리젠시 괌:</strong> 무료 <strong>World of Hyatt 20% 할인</strong> (오션프론트 $515.04, 리조트 피 $0, 주차 및 엑스트라베드 무료)</li>
+        </ul>
+      </div>
+
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">전체 8개 후보 호텔 (6축 능력치 요약)</h2>
+          <div class="section-sub">관심 후보 3곳(두짓타니, 롯데, 하얏트)을 포함해 기존 리스트 전체 8곳을 동일 기준으로 비교합니다.</div>
+        </div>
+        <div class="sort-bar" id="sort-bar" role="group" aria-label="정렬 기준">
+          <button class="chip active" data-sort="ovr" type="button">OVR 순</button>
+          <button class="chip" data-sort="price" type="button">공홈 최저가 순</button>
+          <button class="chip" data-sort="kids" type="button">유아 친화 순</button>
+          <button class="chip" data-sort="facility" type="button">시설 컨디션 순</button>
+          <button class="chip" data-sort="pool" type="button">수영장/액티비티 순</button>
+          <button class="chip" data-sort="dining" type="button">식사/조식 순</button>
+          <button class="chip" data-sort="location" type="button">위치/외식 순</button>
+        </div>
+      </div>
+
+      <div class="overview-grid" id="overview-grid"></div>
+
+      <div class="method-box">
+        <h3>6축 평가 기준 및 가중치 (0~100점)</h3>
+        <div class="weight-grid">
+          <div><strong>유아 친화도 (22%):</strong> 수심, 키즈클럽, 대여품, 아동 무료</div>
+          <div><strong>시설 및 컨디션 (20%):</strong> 신축감, 청결도, 마루/카펫, 습기 리스크</div>
+          <div><strong>수영장 및 액티비티 (20%):</strong> 워터파크, 슬라이드, 비치 직결</div>
+          <div><strong>식사 및 조식 (14%):</strong> 조식/뷔페 맛, 한식, 클럽 라운지</div>
+          <div><strong>위치 및 외식 편의 (12%):</strong> 시내 도보권, 쇼핑, 셔틀/주차</div>
+          <div><strong>휴양 및 부모 만족 (12%):</strong> 오션뷰, 선셋, 여유로움, 2+2 시너지</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DETAIL VIEW -->
+    <section id="view-detail" class="view" aria-label="호텔 상세 능력치 및 실제 후기">
+      <div class="selector-strip" id="hotel-selector" role="tablist" aria-label="호텔 선택"></div>
+      <div id="detail-content"></div>
+    </section>
+
+    <!-- 2+2 SIMULATOR VIEW -->
+    <section id="view-simulator" class="view" aria-label="2+2 분할 숙박 시뮬레이터">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">2+2 분할 숙박 조합 시뮬레이터</h2>
+          <div class="section-sub">앞 2박(1/13~15)과 뒤 2박(1/15~17)을 자유롭게 조합해 능력치 밸런스와 4박 예산을 확인합니다.</div>
+        </div>
+      </div>
+
+      <div class="preset-bar" id="preset-bar" aria-label="추천 조합 프리셋"></div>
+
+      <div class="sim-controls">
+        <div class="sim-picker front">
+          <label for="sim-front">앞 2박 (2027-01-13 수 ~ 01-15 금)</label>
+          <select id="sim-front" class="sim-select"></select>
+        </div>
+        <div class="sim-picker back">
+          <label for="sim-back">뒤 2박 (2027-01-15 금 ~ 01-17 일)</label>
+          <select id="sim-back" class="sim-select"></select>
+        </div>
+      </div>
+
+      <div class="sim-grid" id="sim-output"></div>
+    </section>
+
+    <div class="footer-note">
+      모든 가격과 프로모션은 2026-12-21 KST 기준 조회 자료(성인 2명, 만 5세 1명, 객실 1개, 세금 포함 USD)이며 실시간 변동될 수 있습니다. 실제 후기 인용구는 네이버 블로그 및 부킹닷컴 공개 원문에서 발췌했습니다.
+    </div>
+  </main>
+
+  <script>
+    const AXES = [
+      { key: "kids", label: "유아 친화도", short: "유아", weight: 22 },
+      { key: "facility", label: "시설 및 컨디션", short: "시설", weight: 20 },
+      { key: "pool", label: "수영장 및 액티비티", short: "수영장", weight: 20 },
+      { key: "dining", label: "식사 및 조식", short: "식사", weight: 14 },
+      { key: "location", label: "위치 및 외식 편의", short: "위치", weight: 12 },
+      { key: "relax", label: "휴양 및 부모 만족", short: "휴양", weight: 12 }
+    ];
+
+    const HOTELS = [
+      {
+        id: "tsubaki",
+        name: "더 츠바키 타워",
+        en: "The Tsubaki Tower",
+        area: "건비치 언덕",
+        focus: false,
+        archetype: "최신 신축 하이엔드 미식 리조트",
+        bookingScore: 9.1,
+        bookingReviews: 219,
+        bookingSub: "청결 9.4+ / 시설 9.3+ / 위치 8.8~9.0",
+        bestPriceA: 732.60,
+        bestPriceB: 732.60,
+        bookingPriceA: 840,
+        bookingPriceB: 840,
+        recPriceA: 949.05,
+        recPriceB: 949.05,
+        recLabel: "카멜리아 클럽 (라운지+까사 조식)",
+        promoTag: "Flash Sale 25% / 클럽 조식 무료",
+        urgent: false,
+        officialUrl: "https://thetsubakitower.co.kr/",
+        bookingUrl: "https://www.booking.com/hotel/gu/the-tsubaki-tower.html",
+        stats: { kids: 84, facility: 97, pool: 84, dining: 94, location: 78, relax: 96 },
+        statNotes: {
+          kids: "50cm 키즈풀, 구명조끼/튜브 무료 대여, 클럽 라운지 아이 입장 가능",
+          facility: "2020년 오픈 최상급 신축, 58㎡ 넓은 기본 객실, 청결도 압도적 1위",
+          pool: "자체 슬라이드는 없으나 닛코 72m 슬라이드 무료 셔틀 연계 + 야간 분수쇼",
+          dining: "까사 오세아노 뷔페 만족도 최상위, 클럽 예약 시 조식 무료 연장",
+          location: "투몬 중심 외곽 언덕이라 도보 외식 불편, 렌터카/셔틀 권장",
+          relax: "조용한 분위기, 전 객실 오션뷰 발코니, 26층 라운지 선셋 최상"
+        },
+        priceRows: [
+          { room: "Camellia Room (58㎡, 룸온리)", bookingA: "$840", bookingB: "$840", officialA: "$732.60", officialB: "$732.60", note: "공홈 2주 한정 Flash Sale (25% 할인)" },
+          { room: "Camellia Room (58㎡, 조식 2인)", bookingA: "별도 확인", bookingB: "별도 확인", officialA: "$896.97", officialB: "$896.97", note: "아동 조식은 현장 추가 가능성 확인" },
+          { room: "Camellia Club (18~26층, 라운지+조식)", bookingA: "별도 확인", bookingB: "별도 확인", officialA: "$949.05", officialB: "$949.05", note: "리나라 라운지 + 까사 오세아노 조식 무료 연장(~2027-03-31)" },
+          { room: "Camellia Family (70㎡, 룸온리)", bookingA: "별도 확인", bookingB: "별도 확인", officialA: "$1,032.30", officialB: "$1,032.30", note: "더블1 + 싱글2, 최대 5인" }
+        ],
+        promos: [
+          "1/13~15도 공홈 및 부킹닷컴 모두 예약 가능하며 요금이 동일합니다 (기존 매진 정보 정정).",
+          "공홈 2주 한정 Flash Sale(약 25% 할인)이 얼리버드(60일 전 예약 조건)보다 저렴합니다.",
+          "클럽룸/스위트 투숙객 까사 오세아노 무료 조식 프로모션이 2027년 3월 31일까지 연장되었습니다.",
+          "취소 규정: 공홈 체크인 8일 전까지 무료 취소 (7~1일 전 1박 위약금, 체크인 현장 결제, 11% 세금 포함)."
+        ],
+        pros: [
+          "괌 전체에서 가장 깨끗하고 넓은 최신 5성급 신축 객실(기본 45㎡ + 발코니 13㎡).",
+          "26층 리나라 클럽 라운지가 노키즈존이 아니어서 만 5세 아이와 전 시간대 입장 가능.",
+          "자매 호텔 닛코 괌 72m 슬라이드와 수영장을 손목밴드 등록 후 무료 교차 이용.",
+          "매일 저녁 음악분수쇼(19:30 / 21:00 / 22:30)와 2026년 9월 신설된 투몬 비치 전용 계단."
+        ],
+        cons: [
+          "투몬 시내 중심과 떨어져 있고 언덕 위치라 도보 외식, 편의점 이용이 불편함.",
+          "26층 클럽 라운지 냉방이 매우 강해 아이용 가디건이나 외투 필수.",
+          "자체 수영장에는 슬라이드가 없어 닛코 셔틀 연계가 사실상 필요함.",
+          "객실 내 정수기와 전자레인지가 없어 1층 탕비실이나 2층 로비 이용 필요."
+        ],
+        tips: [
+          "부킹닷컴 기본룸($840)보다 공홈 Flash Sale 클럽룸($949.05)이 $109 차이로 라운지+조식까지 포함돼 훨씬 유리합니다.",
+          "어린아이는 야간 음악분수쇼 19:30 1회차 관람이 체력적으로 좋습니다.",
+          "닛코 72m 슬라이드는 17:00 마감이며 셔틀은 30분 간격 운행(약 2~3분 소요)합니다."
+        ],
+        notes: "2+2 구성의 뒤 2박(휴양+미식 피날레)으로 가장 완성도가 높습니다. 렌터카를 이용하면 외곽 위치 단점이 거의 사라집니다.",
+        quotes: [
+          { tag: "장점", text: "객실에 들어서자마자 가장 마음에 들었던 건 역시 깔끔한 내부. 괌에서 비교적 최근에 지어진 호텔답게 시설이 현대적이고 관리 상태도 좋아 보였다.", source: "네이버 블로그 gsydat", date: "2026-10-16", url: "https://m.blog.naver.com/gsydat/224444204201" },
+          { tag: "장점", text: "보통 호텔 라운지는 노키즈존으로 운영이 되어 늘 라운지 이용 가능한 패키지는 예약을 못했었거든요. 근데, #괌츠바키호텔 은 아이도 라운지 입장이 가능해서 너무 좋았어요!", source: "네이버 블로그 밀동이네", date: "2026-06-02", url: "https://m.blog.naver.com/audrey0210/224304226026" },
+          { tag: "장점", text: "Friendly, exceptional staff, very helpful. Beautiful view of the ocean. Decent parking. Close enough to Tumon by car or bus, but far enough away not to deal with the hustle and bustle of crowds.", source: "부킹닷컴 Alexander (Guam)", date: "2026-12 열람", url: "https://www.booking.com/hotel/gu/the-tsubaki-tower.html" },
+          { tag: "단점/주의", text: "반면 츠바키타워는 시내에서 조금 떨어져 있다. 조용하고 여유로운 분위기는 좋지만, 밖으로 자주 나갈 계획이라면 조금 불편할 수 있다.", source: "네이버 블로그 gsydat", date: "2026-10-16", url: "https://m.blog.naver.com/gsydat/224444204201" },
+          { tag: "단점/주의", text: "라운지의 단점이 딱 하나 있다면, 에어컨 바람이 너무 세서 추웠어요. 아이가 걸칠 수 있는 가디건이나 외투는 꼭 챙겨 가셔야해요.", source: "네이버 블로그 밀동이네", date: "2026-06-02", url: "https://m.blog.naver.com/audrey0210/224304226026" },
+          { tag: "만 5세 팁", text: "키즈 풀은 인티니티 풀 옆쪽으로 위치하고 수심은 50cm 입니다. 아이들은 꽤 있었지만 키즈풀을 이용하는 모습은 거의 보지 못한 것 같습니다ㅎㅎ 대부분 구명조끼나 암튜브를 착용하고 부모님과 함께 인피니티풀에서 같이 놀더라고요.", source: "네이버 블로그 위니마니 셀로그", date: "2026-12-03", url: "https://m.blog.naver.com/winimani_log/224502760958" },
+          { tag: "만 5세 팁", text: "츠바키 그라운드 층(1층) 에 위치한 풀 안내데스크에 등록 후 손목밴드 받아서 착용필수! 괌에서 최장 슬라이드고 나름 스릴있고 재밌어서 저는 5번은 연속으로 탔어요!", source: "네이버 블로그 예니패밀리", date: "2025-08-14", url: "https://m.blog.naver.com/yenyfamily/223970241968" }
+        ]
+      },
+      {
+        id: "dusitthani",
+        name: "두짓타니 괌 리조트",
+        en: "Dusit Thani Guam Resort",
+        area: "투몬 중심가",
+        focus: true,
+        archetype: "위치 최강 올라운더 5성급",
+        bookingScore: 8.3,
+        bookingReviews: 319,
+        bookingSub: "위치 9.4 / 직원 8.8 / 편안함 8.7 / 청결 8.5 / 가성비 7.8",
+        bestPriceA: 628.38,
+        bestPriceB: 628.38,
+        bookingPriceA: 545,
+        bookingPriceB: 701,
+        recPriceA: 721.78,
+        recPriceB: 721.78,
+        recLabel: "프리미어 오션프론트 (조식 포함 Saver)",
+        promoTag: "Dusit Gold 무료 15% 할인",
+        urgent: false,
+        officialUrl: "https://www.dusit.com/dusitthani-guamresort/specialoffers/",
+        bookingUrl: "https://www.booking.com/hotel/gu/dusit-thani-guam-resort.html",
+        stats: { kids: 80, facility: 85, pool: 80, dining: 88, location: 98, relax: 88 },
+        statNotes: {
+          kids: "만 5세 이하 조식 무료, 두짓비치 풀 공유, 단 라운지 18시 이후 아동 제한",
+          facility: "전 객실 럭셔리 오션뷰, 다만 카펫 바닥 및 샤워실 문 하단 물 넘침 지적",
+          pool: "본관 풀은 그늘로 수온 차가움, 두짓비치 키즈풀/슬라이드 교차 이용 필수",
+          dining: "아쿠아 조식, 소이(태국식), 타시 그릴 등 내부 맛집 우수, 점심 선택지 제한",
+          location: "더 플라자 쇼핑몰 실내 직결, T갤러리아 및 투몬 맛집 도보 컷 1위",
+          relax: "파노라마 정면 오션뷰와 고급스러운 로비 분위기, 성수기 체크인 혼잡 유의"
+        },
+        priceRows: [
+          { room: "Deluxe Oceanfront (43㎡, 6~16층)", bookingA: "$545 선결제 / $701", bookingB: "$701 (조식 $866)", officialA: "미노출", officialB: "미노출", note: "Stay A만 부킹 파트너 선결제 특가" },
+          { room: "Premier Oceanfront (43㎡, 17~23층)", bookingA: "$594 선결제 / $839", bookingB: "$839 (조식 $1,022)", officialA: "$628.38", officialB: "$628.38", note: "공홈 Dusit Gold 15% Saver (조식 포함 $721.78)" },
+          { room: "Club Oceanfront (라운지+미니바 1회)", bookingA: "$1,099 (조식 $1,282)", bookingB: "$1,099 (조식 $1,282)", officialA: "$815.18", officialB: "$815.18", note: "공홈 Dusit Gold 조식 포함 $908.60 (최대 $373 절약)" }
+        ],
+        promos: [
+          "Dusit Gold 무료 가입 시 Saver 및 Flexible 요금 추가 15% 할인 + 호텔 내 식당/카페 10% 할인.",
+          "공홈 취소 규정: 선결제 없음, 체크인 3일 전 18:00까지 무료 취소 (위약금 1박, 세금 11% 포함).",
+          "Kids Breakfast On Us (~2027-04-30): 조식 포함 예약 시 만 6~11세 무료 (만 5세 이하 기존 무료).",
+          "미해당: 심야 도착 1박 무료(4박 이상), Karera 패키지(3박 이상), USD 10 스파 바우처(2026-12-31 종료)."
+        ],
+        pros: [
+          "더 플라자 쇼핑몰 실내 통로 직결, T갤러리아 및 인기 맛집 도보 접근성 압도적 1위.",
+          "자매 호텔 두짓비치 리조트 수영장(키즈풀, 슬라이드)과 무료 교차 이용 가능.",
+          "아쿠아 뷔페, 소이(태국식), 타시 그릴 등 호텔 내 식사와 외부 맛집 탐방 모두 만족.",
+          "공홈 Dusit Gold 15% 할인이 부킹닷컴보다 클럽룸 기준 최대 $373 저렴함."
+        ],
+        cons: [
+          "샤워실 문 하단 고무 마감이 없어 배수구 없는 세면대 쪽으로 물이 넘치는 구조.",
+          "건물 그늘로 인해 두짓타니 본관 수영장 수온이 차게 느껴져 온수 자쿠지에 인파 집중.",
+          "호텔 내 점심 영업 식당이 아쿠아와 타시 그릴 2곳뿐이라 선택지 제한적.",
+          "트윈 베드가 높아 아이 낙상 우려가 있으며 요청 침대가드가 다소 헐거움."
+        ],
+        tips: [
+          "파이러트 베이 키즈클럽(만 5~12세, 반일 $45/전일 $85)은 1월 성수기에 조기 마감되므로 사전 예약 필수.",
+          "두짓 클럽 라운지는 만 12세 미만 아동이 18:00까지만 입장 가능합니다(18~19시 성인 전용).",
+          "물놀이는 햇볕이 잘 드는 두짓비치 풀과 번갈아 이용하고, 체크인 시 두짓 골드 식당 10% 할인을 챙기세요."
+        ],
+        notes: "렌터카 유무와 무관하게 실패 없는 중심가 5성급입니다. 공홈 프리미어/클럽 Saver 예약이 부킹닷컴 대비 압도적으로 유리합니다.",
+        quotes: [
+          { tag: "장점", text: "두짓타니의 최대 장점은 역시 위치죠! 리조트가 쇼핑몰(더 플라자)과 바로 연결되어 있어서 아이들 데리고 밥 먹으러 식당에 가거나 쇼핑하기가 정말 편했어요.", source: "네이버 블로그 모먼트리", date: "2026-12-01", url: "https://m.blog.naver.com/dsmom98/224499033922" },
+          { tag: "장점", text: "두짓골드 가입하면 내부 식당, 카페 다 10프로 할인받을 수 있다! 이거 완전 큰 장점 중 하나였다.", source: "네이버 블로그 행복이 넘쳐나는 공간", date: "2025-01-07", url: "https://m.blog.naver.com/bliss_log/223717735808" },
+          { tag: "단점/주의", text: "욕실이 꽤 넓은 편이긴 한데, 샤워실과 세면대 사이 문 아래 고무 마감이 없어 샤워할 때 물이 고스란히 세면대 쪽으로 넘어간다...;;;; 그런데 세면대 쪽에는 배수구가 없어서 물바다가 됨....;;;", source: "네이버 블로그 또또맘의 소비백서", date: "2025-08-05", url: "https://m.blog.naver.com/ddoddo0407-/223960372527" },
+          { tag: "단점/주의", text: "점심에 리조트 내 레스토랑을 이용하고 싶었는데, 점심 영업을 하지 않더라고요. 점심영업은 수영장 옆에 있는 타시그릴과 조식당인 아쿠아 두 곳만 운영을 하더라구요. 리조트 내 점심은 선택지가 제한적이라 조금 불편했어요.", source: "네이버 블로그 꽁띠드 쏘니아", date: "2026-06-08", url: "https://m.blog.naver.com/comiyoun/224309467618" },
+          { tag: "만 5세 팁", text: "침대도 큰침대 두개! 문제는 조금 높아서 아이들 낙상우려 ㅠ 하여 바로 침대가드 요청했더니 가져다주시더라구요. 요렇게 침대에 베이비가드 설치 가능한데 문제는 겁나 헐거워서 이거 해도 저희 첫째는 계속 떨어지더라구요.", source: "네이버 블로그 갓생육아 갓생여행", date: "2025-12-21", url: "https://m.blog.naver.com/rinonmam/224117048511" },
+          { tag: "만 5세 팁", text: "두짓타니 수영장은 높은 리조트 건물에 가려져 그늘이 지는 편이라, 수영장 곳곳에 따뜻한 물이 나오는 자쿠지(온수풀) 쪽에 사람들이 많이 모여 있더라고요.", source: "네이버 블로그 모먼트리", date: "2026-12-01", url: "https://m.blog.naver.com/dsmom98/224499033922" }
+        ]
+      },
+      {
+        id: "hyatt",
+        name: "하얏트 리젠시 괌",
+        en: "Hyatt Regency Guam",
+        area: "투몬 중심 해변",
+        focus: true,
+        archetype: "정원형 풀과 해변 스노클링 강자",
+        bookingScore: 8.2,
+        bookingReviews: 253,
+        bookingSub: "위치 9.2 (가족 9.5) / 직원 8.8 / 시설 8.4 / 청결 8.4",
+        bestPriceA: 497.28,
+        bestPriceB: 515.04,
+        bookingPriceA: 579,
+        bookingPriceB: 579,
+        recPriceA: 657.12,
+        recPriceB: 657.12,
+        recLabel: "디럭스 키즈프렌들리 (63㎡, 놀이공간)",
+        promoTag: "World of Hyatt 20% 할인",
+        urgent: false,
+        officialUrl: "https://www.hyatt.com/hyatt-regency/en-US/guamh-hyatt-regency-guam",
+        bookingUrl: "https://www.booking.com/hotel/gu/hyatt-regency-guam.html",
+        stats: { kids: 86, facility: 74, pool: 87, dining: 82, location: 93, relax: 84 },
+        statNotes: {
+          kids: "만 12세 이하 무료, 롤어웨이 베드 무료, 실내 키즈 라운지 무료, 얕은 비치",
+          facility: "리노베이션 클럽룸은 마루바닥이나 가구/타일 연식 및 습기, 욕조 샤워기 부재",
+          pool: "열대 정원 4개 풀 + 워터슬라이드 2종 + 투몬 비치 직결 스노클링",
+          dining: "카페 키친 한식/일식 조식 우수, 리젠시 클럽 3박 이상 시 메뉴 단조로움",
+          location: "투몬 비치 직결 및 시내 도보 5~10분, 셀프 주차 무료",
+          relax: "울창한 야자수 정원 뷰와 여유로운 리조트 감성, 친절한 직원 응대"
+        },
+        priceRows: [
+          { room: "Ocean View (44㎡, Stay A 최저)", bookingA: "$622 (현장) / $750 (조식)", bookingB: "$750 (조식)", officialA: "$497.28", officialB: "$621.60 (정가)", note: "공홈 Members Save More 20% (Stay B 미오픈)" },
+          { room: "Ocean Front (44㎡)", bookingA: "$579 (사전) / $773 (조식)", bookingB: "$579 (사전) / $773 (조식)", officialA: "$515.04", officialB: "$515.04", note: "공홈 20% 할인, 3일 전 23:59 무료취소" },
+          { room: "Ocean Front Deluxe (51㎡ 리노베이션)", bookingA: "$659 (사전)", bookingB: "$659 (사전)", officialA: "$586.08", officialB: "$586.08", note: "공홈 20% 할인 (정가 $732.60)" },
+          { room: "Deluxe Kids Friendly (63㎡)", bookingA: "$739 (사전)", bookingB: "$739 (사전)", officialA: "$657.12", officialB: "$657.12", note: "추가 싱글베드+놀이공간+웰컴 쿠키" },
+          { room: "Regency Club Access (44㎡)", bookingA: "$819 (사전)", bookingB: "$820 (사전)", officialA: "$728.16", officialB: "$730.38", note: "공홈 20% 할인, 컨티넨탈 조식+이브닝 칵테일" }
+        ],
+        promos: [
+          "World of Hyatt 무료 가입 시 Members Save More 20% 할인 (예약 시 1박 보증금, 체크인 3일 전 23:59까지 무료취소).",
+          "리조트 피 $0, 셀프 주차 무료, 롤어웨이 엑스트라베드 무료, 만 12세 이하 동반 투숙 무료.",
+          "일회용 생수 미제공(정수 스테이션 이용). Fall Into Winter 코드(78448)는 1/13~17 미오픈 확인."
+        ],
+        pros: [
+          "투몬 비치 중에서도 얕은 구간이 길고 모래가 고워 만 5세 바다놀이 및 스노클링 최상.",
+          "울창한 열대 정원 속 4개 수영장과 워터슬라이드 2개(파란색 긴/회색 짧은) 구성.",
+          "리노베이션/클럽 객실은 마루바닥이라 알러지나 맨발 활동 아이에게 쾌적함.",
+          "두짓타니와 가까워 2+2 이동 시 짐 옮기는 스트레스가 거의 없음."
+        ],
+        cons: [
+          "욕조와 샤워실이 분리되어 있고 욕조에 샤워기가 없어 아이 탕목욕 후 이동해서 헹궈야 함.",
+          "샤워부스 아래 틈새로 물이 튀며, 객실 습도가 높아 제습기 가동 소음이 발생할 수 있음.",
+          "가구 톤, 욕실 타일, 마감재 등에서 오래된 클래식 호텔 연식이 느껴짐.",
+          "부킹닷컴 요약상 하우스키핑 지연과 과도한 에어컨 냉방 지적 존재."
+        ],
+        tips: [
+          "파란색 긴 슬라이드는 가드 상주(느림), 회색 짧은 슬라이드는 가드 없고 수심이 깊어 부모 대기 필수.",
+          "신장 130cm 미만 구명조끼 필수(리조트 센터 무료 대여), 해변 산호 조각 때문에 아쿠아슈즈 필수.",
+          "이메일(guam.regency@hyatt.com)로 제습기, 고층, 아기침대를 사전 요청해 두면 편합니다."
+        ],
+        notes: "아내분 희망 조합 중 만 5세 물놀이(슬라이드+투몬 비치 직결) 면에서 롯데보다 확실히 안전하고 만족도가 높습니다.",
+        quotes: [
+          { tag: "장점", text: "하얏트 앞 바다는 아이들과 놀기에 정말 좋은 편이었어요. 멀리 걸어 들어가도 생각보다 얕은 구간이 길게 이어지고 물도 맑아서 스노클링하기에도 괜찮았습니다.", source: "네이버 블로그 ESTJ 워킹맘의 육아, 여행", date: "2026-07-26", url: "https://m.blog.naver.com/with_nunnu/224354202525" },
+          { tag: "장점", text: "하얏트는 바닥에 카펫이 아니라 알러지에 취약한 나에게 넘나 고마운 곳. 수영장도 넓고 꽤 놀기 좋다. 투몬비치 중에서도 고운 모래가 있어 아이들 놀기에 딱인 비치 이용이 자유롭고 시내 걸어다니기도 딱 좋다.", source: "네이버 블로그 개포동 열정 맘", date: "2026-02-14", url: "https://m.blog.naver.com/stellatwins/224184048114" },
+          { tag: "단점/주의", text: "다만 샤워부스 아래쪽에 약간 틈이 있어서 샤워 후에는 물이 바닥으로 많이 튀는 편이었어요. 그래서 샤워 후에는 수건을 바닥에 깔아두고 사용했는데, 이렇게만 해도 미끄럽지 않게 충분히 커버 가능했습니다.", source: "네이버 블로그 여행, 그리고 백희", date: "2026-03-24", url: "https://m.blog.naver.com/beckywin/224227472939" },
+          { tag: "단점/주의", text: "욕조와 샤워실이 분리되어 있었다. 그래서 욕조에는 샤워기가 따로 없었는데 아이들을 탕목욕시키고 욕조에서 바로 헹궈서 나가면 좋을텐데 샤워기가 없어서 샤워실로 이동하여 헹군 후 마무리를 해야한다는 점!", source: "네이버 블로그 Happy in your smiLe :)", date: "2026-12-04", url: "https://m.blog.naver.com/16273452619/224503373252" },
+          { tag: "단점/주의", text: "가구 톤이나 욕실 타일, 마감재 등에서 '아, 여기가 오래된 호텔이구나' 싶어요. 특히 괌 특유의 습한 날씨와 카펫 바닥이 만나 룸에 처음 들어갔을 때 살짝 꿉꿉한 냄새가 올라옵니다.", source: "네이버 블로그 2트래블 (참고: 리노베이션 객실은 마루)", date: "2026-12-09", url: "https://m.blog.naver.com/niceday_2/224510174634" },
+          { tag: "만 5세 팁", text: "메인풀 왼쪽에 있는 파란색 슬라이드(왼쪽사진)는 안전 가드가 지키고 있어서 앉아서 내려와야 하고 좀 느리게 내려오더라구요. 메인풀에서 왼쪽으로 좀 더 가면 있는 작은 회색 슬라이드(오른쪽사진)은 짧아서 그런지 안전 가드는 따로 없었어요.", source: "네이버 블로그 여행, 그리고 백희", date: "2026-02-22", url: "https://m.blog.naver.com/beckywin/224191230816" }
+        ]
+      },
+      {
+        id: "hoshino",
+        name: "호시노 리조나레 괌",
+        en: "Hoshino Resorts RISONARE Guam",
+        area: "타무닝 (아가냐 베이)",
+        focus: false,
+        archetype: "한산한 대형 워터파크 가족형",
+        bookingScore: 7.7,
+        bookingReviews: 153,
+        bookingSub: "직원 8.9 / 위치 7.9 / 청결 7.8 / 시설 7.6",
+        bestPriceA: 592,
+        bestPriceB: 592,
+        bookingPriceA: 713,
+        bookingPriceB: 713,
+        recPriceA: 728,
+        recPriceB: 728,
+        recLabel: "타워 디럭스 오션프론트 (뷰바스+해피아워+조식)",
+        promoTag: "공홈 무료 공항셔틀 + 아동 조식 무료",
+        urgent: false,
+        officialUrl: "https://hoshinoresorts.com/en/hotels/risonareguam/",
+        bookingUrl: "https://www.booking.com/hotel/gu/risonare-guam.html",
+        stats: { kids: 91, facility: 78, pool: 96, dining: 80, location: 64, relax: 82 },
+        statNotes: {
+          kids: "30cm 키즈풀, 별도 어린이 뷔페, 공홈 예약 시 만 11세 이하 조식/워터파크 무료",
+          facility: "타워동(마루+뷰바스) 우수하나 윙동은 1992년 구 온워드 카펫/연식 뚜렷",
+          pool: "괌 유일 파도풀, 360m 유수풀, 만타 슬라이드 (PIC 대비 대기 거의 없음)",
+          dining: "2026년 CHOCHO 리뉴얼, 일식 비중 높고 키즈 뷔페 강점, 타워동 해피아워",
+          location: "투몬 시내 6km 외곽(차량 10~15분), 주변 번화가 없음, GPO 무료 셔틀",
+          relax: "한적한 워터파크와 타워동 오션뷰 욕조(뷰바스) 만족도 높음"
+        },
+        priceRows: [
+          { room: "Premier (윙동 44㎡, 카펫)", bookingA: "$713 (룸온리)", bookingB: "$713 (룸온리)", officialA: "$592~$708", officialB: "$592~$708", note: "공홈 얼리체크인(환불불가) $592 / 15% 할인 $600 / 정가 $708 (조식3인+셔틀)" },
+          { room: "Premier Ocean Front (윙동 44㎡)", bookingA: "별도 확인", bookingB: "별도 확인", officialA: "$660~$804", officialB: "$660~$804", note: "해피아워 미포함, 공홈 조식 포함" },
+          { room: "Deluxe Ocean Front (타워동 45㎡)", bookingA: "별도 확인", bookingB: "별도 확인", officialA: "$728~$900", officialB: "$728~$900", note: "마루바닥+뷰바스+해피아워(16:30~19:30)+조식3인" },
+          { room: "Executive Ocean Front (타워동 45㎡)", bookingA: "별도 확인", bookingB: "별도 확인", officialA: "매진", officialB: "$844~$1,068", note: "2018 리노베이션, Stay B 잔여 1실" }
+        ],
+        promos: [
+          "공홈 예약 전용 15종 무료 혜택: 무료 공항 셔틀(야간편 포함), GPO 셔틀, 워터파크/튜브/구명조끼 무료.",
+          "공홈 명시: 만 11세 이하 동반 침대 투숙 시 워터파크 입장 및 매일 조식 무료 (현장 추가 시 만 5~11세 $20~$22).",
+          "얼리체크인 플랜($592/$728)은 15:05 도착 KE415 항공편 조건에 해당하나 선결제 환불 불가입니다.",
+          "2026년 11월 비치클럽 신규 오픈, 세금 별도 추가 없음(Consumption tax 0% incl.)."
+        ],
+        pros: [
+          "괌 유일 파도풀, 360m 유수풀, 수심 30cm 키즈풀, 온수 자쿠지까지 워터파크 완성도 최상.",
+          "PIC 대비 슬라이드 대기 줄이 적어 연속 탑승이 가능하고 한적하게 물놀이 가능.",
+          "어린이 전용 키즈 조식 뷔페 공간(KIDS BUFFET ENTRANCE)이 별도로 운영됨.",
+          "공홈 가격이 부킹닷컴 룸온리($713)보다 저렴하면서도 조식 3인과 공항 셔틀까지 포함됨."
+        ],
+        cons: [
+          "투몬 시내에서 약 6km 떨어진 타무닝 외곽이라 렌터카나 셔틀 없이 이동이 불편함.",
+          "주변에 번화가와 도보 식당이 거의 없어 저녁 외식 시 차량 이동 필요(페이레스 마트 도보권).",
+          "윙동(Premier)은 1992년식 건물로 카펫 바닥이며 주차장까지 동선이 다소 멂."
+        ],
+        tips: [
+          "카펫이나 꿉꿉함에 예민하다면 반드시 마루바닥+뷰바스+해피아워가 있는 타워동(Deluxe)을 선택하세요.",
+          "체크아웃 당일에도 워터파크 폐장(17:30)까지 계속 이용 가능합니다.",
+          "정가($708/$900)는 21~4일 전 10% 위약금, 15% 할인/얼리체크인은 환불 불가이므로 일정 확정 후 예약 권장."
+        ],
+        notes: "PIC의 북적임과 객실 노후가 부담스러울 때 선택하는 최고의 워터파크 대안입니다. 공홈 예약 이점이 매우 큽니다.",
+        quotes: [
+          { tag: "장점", text: "호시노리조트는 워터파크가 가장 큰 장점이에요. 360m 유수풀, 파도 풀, 수심 30cm 키즈풀, 여러 슬라이드가 있어 아이들마다 놀 거리가 달라요. 놀다 추워지면 따뜻한 자쿠지도 있어서 몸 녹이고 다시 놀 수 있어서 좋더라고요.", source: "네이버 블로그 꿀꿀어흥 추억기록", date: "2026-12-18", url: "https://m.blog.naver.com/tjsdk8252/224522069806" },
+          { tag: "장점", text: "슬라이드는 몇 번을 탔는지 모를 정도. 20번은 탄거 같다. 타는 사람이 별로 없어서 계속 탔다 ^^", source: "네이버 블로그 언제나 스마일 Bon2280!", date: "2026-12-05", url: "https://m.blog.naver.com/bon2280/224505484070" },
+          { tag: "단점/주의", text: "단점은 위치. 투몬 시내까지 6km 정도 거리라 외부 쇼핑 나갈 때에는 렌트나 셔틀이 필수이다. 건물 연식도 조금 있는 편.", source: "네이버 블로그 뽀금이네", date: "2026-12-19", url: "https://m.blog.naver.com/bbogmm/224522478419" },
+          { tag: "단점/주의", text: "체크인시 시스템 문제인지 조회 지연 윙동에서 주차장까지 꽤 먼 거리 심심하고 조용한 주변이 조금 아쉬웠어요. 그래서 밤에는 주변 식당 탐색이나 픽업가능한 저녁 투어를 이용했어요.", source: "네이버 블로그 당신의 여행을 부드럽게", date: "2026-12-17", url: "https://m.blog.naver.com/travel_oil/224515375596" },
+          { tag: "단점/주의", text: "주변에 식당이나 번화가가 없어서 처음에는 불편했는데 나중에 다른 숙소로 옮기고 보니 어차피 랜트해서 다니는거 숙소 앞 식당들 비싸고 웨이팅 길고 맛도 좋진 않아서 지나고보니 차라리 근처에 뭐가 없어서 여기저기 다니게 된 게 좋았던거 같음. 워터파크, 수영장, 과하지도 부족하지도 않은 조식 다 괜찮았음", source: "부킹닷컴 Pawpaw (South Korea)", date: "2026-12 열람", url: "https://www.booking.com/hotel/gu/risonare-guam.html" },
+          { tag: "만 5세 팁", text: "한 가지 예약 전 꼭 참고하셔야 할 팁이 있다면 바닥 재질이에요. 제가 머문 윙동은 객실 바닥이 카펫으로 되어 있답니다. 평소 카펫 바닥에 예민하시거나 아이가 있어서 쾌적한 마루 바닥을 선호하시는 분들이라면 윙동 대신 타워동 객실을 선택하시는 것을 추천해 드려요.", source: "네이버 블로그 고미나라왕국", date: "2026-12-12", url: "https://m.blog.naver.com/biggominara/224511519797" },
+          { tag: "만 5세 팁", text: "아침에 아이들과 함께 조식을 먹으러 내려갔는데 호시노 리조나레 괌 리조트에는 아이들을 위한 키즈 부페가 별도의 공간에 마련되어 있더라구요! 어린이들은 KIDS BUFFET ENTRANCE 안내표지가 있는 곳으로 가면 어린이 전용 뷔페를 이용할 수 있어요.", source: "네이버 블로그 틈나면 여행갈 생각", date: "2026-11-16", url: "https://m.blog.naver.com/ejkim1991/224479762801" }
+        ]
+      },
+      {
+        id: "crowne",
+        name: "크라운 플라자 리조트 괌",
+        en: "Crowne Plaza Resort Guam",
+        area: "투몬 남단 해변",
+        focus: false,
+        archetype: "가성비 최상 리모델링 신상급",
+        bookingScore: 8.8,
+        bookingReviews: 478,
+        bookingSub: "위치 9.2 / 직원 9.2 / 청결 9.1 / 편안함 9.0 / 시설 8.8 / 와이파이 9.6",
+        bestPriceA: 372,
+        bestPriceB: 410,
+        bookingPriceA: 458,
+        bookingPriceB: 506,
+        recPriceA: 451.55,
+        recPriceB: 489.52,
+        recLabel: "프리미엄 오션뷰 (IHG Early 10% 할인)",
+        promoTag: "IHG 회원 10% / Family Getaway",
+        urgent: false,
+        officialUrl: "https://www.ihg.com/crowneplaza/hotels/us/en/tamuning/gumcr/hoteldetail",
+        bookingUrl: "https://www.booking.com/hotel/gu/crowne-plaza-resort-guam.html",
+        stats: { kids: 76, facility: 91, pool: 80, dining: 75, location: 76, relax: 87 },
+        statNotes: {
+          kids: "만 5세 추가요금 무료, 슬라이드 2개 우수, 단 키즈클럽 보호자 동반 필수 및 높은 침대",
+          facility: "2022년 대규모 리모델링 완료, 마루바닥 쾌적, 단 기본룸 27㎡(약 8평)로 다소 아담",
+          pool: "인피니티 풀+키즈풀 슬라이드 2개+투몬 비치 직결 (온수 자쿠지 없음)",
+          dining: "더 테라스 조식은 심플하고 피크타임 대기 가능, Family Getaway 시 아동 무료",
+          location: "투몬 남쪽 끝이라 중심가 도보 1.5km(아이 동반 다소 멂), 무료 돈키/야시장 셔틀",
+          relax: "부킹닷컴 8.8 고평점, 서양인 비중 높아 한적하고 이국적인 선셋 휴양"
+        },
+        priceRows: [
+          { room: "Standard Mountain View (27㎡)", bookingA: "$458 (무료취소)", bookingB: "$506 (무료취소)", officialA: "~$372 / Flex ~$412", officialB: "~$410 / Flex ~$456", note: "IHG 무료 회원 10% 할인 (Early는 환불불가)" },
+          { room: "Premium Ocean View (32㎡)", bookingA: "별도 확인", bookingB: "별도 확인", officialA: "$451.55 / Flex $492.51", officialB: "$489.52 / Flex ~$536", note: "조식2인 포함 Early: A $531.47 / B ~$570" },
+          { room: "Family Getaway (오션뷰, 아동조식무료)", bookingA: "미제공", bookingB: "미제공", officialA: "$612.72", officialB: "$654.90", note: "성인 2 + 만 4~11세 조식 무료 + 젤라또 (환불불가)" },
+          { room: "Premium Oceanfront (32㎡)", bookingA: "별도 확인", bookingB: "별도 확인", officialA: "$511.49 / Flex $552.45", officialB: "$549.46 / Flex ~$596", note: "조식 포함 Early: A $591.41 / B ~$630" },
+          { room: "Junior Suite (54~55㎡, 클럽 라운지 2인)", bookingA: "별도 확인", bookingB: "별도 확인", officialA: "$731.27", officialB: "$769.24", note: "IHG 회원 Book Early 기준, 오션프론트" }
+        ],
+        promos: [
+          "IHG One Rewards 무료 회원 10% 할인 (Best Flexible은 보증금 없음, 체크인 3일 전 18:00 무료취소).",
+          "Family Getaway 패키지(2박 이상, 환불불가): 성인 2 + 만 4~11세 아동 조식 무료 + 로비 바 젤라또 1회.",
+          "리조트 피 $0, 셀프 주차 무료, 와이파이 무료, 만 5세 추가 인원 요금 $0 (만 12세부터 부과).",
+          "IHG Q1 2027 글로벌 프로모션: 2027-01-01~03-31 두 번째 투숙부터 2배 포인트."
+        ],
+        pros: [
+          "부킹닷컴 8.8점(리뷰 478건)의 높은 만족도, 리모델링된 깔끔한 마루바닥 객실.",
+          "성인도 재밌는 키즈풀 워터슬라이드 2개와 잔디밭 너머 투몬 비치 직결 동선.",
+          "번화가와 살짝 떨어져 한적하고 이국적인 선셋 뷰와 여유로운 분위기.",
+          "공홈 IHG 회원가가 매우 합리적이며 리조트 피 $0, 무료 주차 제공."
+        ],
+        cons: [
+          "침대가 매우 높아 아이 낙상 위험이 크고 요청 가드도 견고하지 못하다는 후기 주의.",
+          "기본 객실이 약 8평(27㎡)으로 다소 좁고 발코니 빨래건조대가 없음.",
+          "투몬 중심가까지 약 1.5km 거리라 만 5세 아이와 한낮 도보 이동은 힘듦.",
+          "실내 키즈클럽(09:00~18:00)은 보호자 동반 필수(보육 드롭오프 불가), 온수 자쿠지 없음."
+        ],
+        tips: [
+          "3인 가족이면 기본룸(27㎡) 대신 32㎡ 이상 Premium Ocean View 또는 52㎡ 키즈 테마룸을 추천합니다.",
+          "호텔 앞 무료 돈키호테/수요일 차모로 야시장 셔틀과 레드셔틀버스를 활용하면 시내 이동이 편합니다.",
+          "침대 낙상 대비용으로 체크인 시 침대 붙이기 가능 여부 확인 또는 바닥 쿠션 활용을 권장합니다."
+        ],
+        notes: "노후화된 괌 호텔 중 쾌적한 룸 컨디션과 합리적 가격을 모두 잡는 알짜 리조트입니다. 두짓타니와 묶으면 시내 접근성도 보완됩니다.",
+        quotes: [
+          { tag: "장점", text: "키즈풀에 있는 워터슬라이드 2개가 성인이 타도 될 만큼 재미있기도 하고, 리모델링이 완료돼서 전체적으로 낙후된 괌 호텔 중에서 룸 컨디션이 좋습니다.", source: "네이버 블로그 라쿠", date: "2026-10-10", url: "https://m.blog.naver.com/racu90/224436730841" },
+          { tag: "장점", text: "발코니 문을 열면 바로 앞이 바다고 아래로 인피니티 풀이 내려다보여요. 뷰는 말할 것도 없이 최고였어요.", source: "네이버 블로그 아이랑 함께하는 (나나로로)", date: "2026-12-18", url: "https://m.blog.naver.com/nanaroro_/224520142066" },
+          { tag: "단점/주의", text: "단점은 첫째로 위치. 힐튼만큼은 아니지만, 투몬 남쪽 끝에 있어서 시내 중심가와는 좀 떨어져 있다. 시내까지 1.5km 정도 거리라 어른 걸음으로는 괜찮지만 어린아이랑 걸어 다니기엔 살짝 멀다. 다음으로는 객실 크기가 약 8평으로 좁다는 점도 단점.", source: "네이버 블로그 뽀금이네", date: "2026-12-14", url: "https://m.blog.naver.com/bbogmm/224515590791" },
+          { tag: "단점/주의", text: "조식 메뉴는 다양하지는 않지만 간단하게 아침 먹기에는 괜찮았던 거 같아요 자리가 많지 않아 조금 늦게 내려가면 기다려야 했었어요", source: "네이버 블로그 코코맘보", date: "2026-11-11", url: "https://m.blog.naver.com/220625/224472942624" },
+          { tag: "만 5세 팁", text: "키즈클럽 (실내 놀이터) 운영시간: 09:00~18:00 보호자 동반 필수 미끄럼틀, 볼풀, 장난감 코너와 아기 전용 공간이 마련되어 있어요.", source: "네이버 블로그 수디SUDI", date: "2026-12-09", url: "https://m.blog.naver.com/e_dong2916/224510499751" },
+          { tag: "만 5세 팁", text: "괌 크라운플라자 진짜 전-부 만족스러웠는데 가장 큰 단점..! 침대가 너어어어무 높아요.. 호텔 다니면서 이렇게 높은 침대는 처음 봤어요.. 가드는 무조건 필수...! 사실 가드도 견고하지 못해서 한침대에서 애들 둘 껴안고 불안불안하게 잠들었어요.. 밑에 쿠션 다 깔아두고ㅠㅠ", source: "네이버 블로그 수디SUDI", date: "2026-12-09", url: "https://m.blog.naver.com/e_dong2916/224510499751" }
+        ]
+      },
+      {
+        id: "pic",
+        name: "PIC 괌",
+        en: "Pacific Islands Club Guam",
+        area: "투몬 남단",
+        focus: false,
+        archetype: "만 5세 액티비티 워터파크 끝판왕",
+        bookingScore: 7.0,
+        bookingReviews: 228,
+        bookingSub: "해변 접근성 8.6 / 워터파크 특화 / 노후 감점",
+        bestPriceA: 336,
+        bestPriceB: 336,
+        bookingPriceA: 598,
+        bookingPriceB: 598,
+        recPriceA: 780,
+        recPriceB: 780,
+        recLabel: "로얄 디럭스 MEGA GOLD (전식사+만5세무료)",
+        promoTag: "MEGA SALE (항공권 제시 필수)",
+        urgent: false,
+        officialUrl: "https://www.picresorts.com/guam",
+        bookingUrl: "https://www.booking.com/hotel/gu/pacific-islands-club-guam.html",
+        stats: { kids: 96, facility: 63, pool: 98, dining: 70, location: 80, relax: 70 },
+        statNotes: {
+          kids: "유치원생 만족도 1위, 시헤키 키즈클럽(만 4~12세 드롭오프), 만 5세 골드패스 무료",
+          facility: "로얄타워조차 화장실 노후화와 모래/습기로 인한 꿉꿉함이 가장 큰 약점",
+          pool: "파도풀, 유수풀, 카약, 수족관, 해양스포츠 등 70여 종 액티비티 압도적 1위",
+          dining: "스카이라이트 조식은 비즈니스호텔급 아쉬움, 석식 및 외부 제휴 쿠폰으로 보완",
+          location: "투몬 남단 해변 위치, 무료 돈키호테 셔틀 운행, 도보 번화가는 다소 거리",
+          relax: "활기차고 북적이는 키즈 천국 분위기, 부모 휴식은 키즈클럽 드롭오프 시 확보"
+        },
+        priceRows: [
+          { room: "Oceana Superior (브론즈/룸온리)", bookingA: "$598", bookingB: "$598", officialA: "$296", officialB: "$296", note: "공홈 MEGA BRONZE (정가 $689, 항공권 제시)" },
+          { room: "Royal Deluxe (브론즈/룸온리)", bookingA: "별도 확인", bookingB: "별도 확인", officialA: "$336", officialB: "$336", note: "공홈 MEGA BRONZE (부킹 구관보다 $262 저렴)" },
+          { room: "Royal Deluxe (실버/조식)", bookingA: "별도 확인", bookingB: "별도 확인", officialA: "$494", officialB: "$494", note: "공홈 MEGA SILVER (정가 $913)" },
+          { room: "Royal Deluxe (골드/전식사+서커스)", bookingA: "별도 확인", bookingB: "별도 확인", officialA: "$780", officialB: "$780", note: "공홈 MEGA GOLD (정가 $1,209, 만 5세 무료)" },
+          { room: "Siheky Room / Royal Club (골드)", bookingA: "별도 확인", bookingB: "별도 확인", officialA: "$920", officialB: "$920", note: "공홈 MEGA GOLD (정가 $1,298~$1,343, 라운지 포함)" }
+        ],
+        promos: [
+          "MEGA SALE (투숙 2026-08-28 ~ 2027-04-30): 체크인 시 한국/일본 출발 항공권 제시 필수.",
+          "성인 골드패스 구매 시 만 2~11세 아동 최대 2명 무료 제공 (만 5세 추가금 $0).",
+          "골드패스 2박 기준 서커스 1회, 차모로 야시장 쿠폰, 외부 레스토랑(돈키/투몬) 1회 식사 쿠폰 포함.",
+          "취소 규정: 예약 시 1박 보증금, 체크인 3일(72시간) 전까지 무료 취소 (DBB 3박/미드나잇 4박 미해당)."
+        ],
+        pros: [
+          "만 5~6세 아이가 하루 종일 지루할 틈 없는 괌 최대 규모 워터파크와 친절한 클럽메이트.",
+          "시헤키 키즈클럽(만 4~12세) 드롭오프 프로그램으로 부모도 자유시간 확보 가능.",
+          "공홈 MEGA SALE 이용 시 로얄 골드카드도 $780로 가성비가 압도적으로 높아짐.",
+          "체크아웃 후에도 프런트 전용 팔찌를 받으면 당일 워터파크 계속 이용 가능."
+        ],
+        cons: [
+          "로얄타워와 오세아나 모두 화장실 노후화(어두운 조명, 줄눈 변색)와 습기 꿉꿉함이 공통 단점.",
+          "스카이라이트 조식은 비즈니스호텔 수준으로 메뉴가 약하고 리필이 느림.",
+          "스윔스루 아쿠아리움 스노클링은 키 120cm 이상 및 수영 가능자 제한으로 만 5세 미달 가능.",
+          "앞 해변은 산호초가 많아 맨발 보행 위험 (아쿠아슈즈 필수)."
+        ],
+        tips: [
+          "시헤키 키즈클럽은 당일 선착순 현장 등록만 가능합니다(09:00 오픈, 08:50에도 약 10팀 대기).",
+          "분리불안이 있는 만 5세는 첫날 오후반으로 짧게 적응시켜 보세요.",
+          "체크인 시 제습기, 건조대, 헐리웃베드(침대 붙이기)를 요청하면 습기/수영복 관리가 편해집니다."
+        ],
+        notes: "외식을 병행하실 계획이면 MEGA BRONZE($336)나 SILVER($494)도 매우 합리적이며, 2+2의 앞 2박으로 츠바키와 조합하면 대비 효과가 극대화됩니다.",
+        quotes: [
+          { tag: "장점", text: "인공 수족관에서 열대어들과 함께 스노클링을 즐길 수 있는 포인트부터 파도풀, 유수풀, 카약 키즈풀까지 아이들이 환장(?) 할 만한 요소들이 리조트 안에 가득합니다. 매일 출근 도장을 찍어도 시간이 모자랄 지경이었어요.", source: "네이버 블로그 현대차김정운카마스터", date: "2026-08-29", url: "https://m.blog.naver.com/xgenia22/224393910957" },
+          { tag: "장점", text: "애는 무조건 즐겁다. 유치원 초저 아이정도 눈높이에 딱인 곳이다. 클럽메이트들도 다정해서 우리애는 괌 사람들은 다 친절하다고 너무 좋은 곳이고 함 ㅋㅋ", source: "네이버 블로그 코끼리고래", date: "2025-09-20", url: "https://m.blog.naver.com/melonwin/224015166893" },
+          { tag: "단점/주의", text: "특히 화장실 컨디션이 가장 아쉬웠습니다. PIC 리조트가 워터파크와 해변 바로 앞에 위치해 있어서 수영하고 모래가 묻은 상태로 드나드는 손님들이 많다 보니, 화장실 공간이 전체적으로 꿉꿉하고 낡은 느낌을 지울 수 없더라고요.", source: "네이버 블로그 현대차김정운카마스터", date: "2026-08-29", url: "https://m.blog.naver.com/xgenia22/224393910957" },
+          { tag: "단점/주의", text: "조식이 생각보다 약해서 (비즈니스호텔 정도) 중식은 아예 외부에 먹거나 시헤키 스낵바를 이용했어요. 석식은 라멘과 해산물, 삼겹살과 비프스테이크가 나와, 무제한 맥주와 와인과 곁들일 수 있어 괜찮았습니다.", source: "네이버 블로그 현대차김정운카마스터", date: "2026-08-29", url: "https://m.blog.naver.com/xgenia22/224393910957" },
+          { tag: "만 5세 팁", text: "아침 9시 오픈인데 8시 50분쯤 도착했더니 이미 10팀 정도 서 있었어요. PIC 공식 사이트 기준으로 키즈클럽은 만 4~12세 대상이고 당일 선착순 등록만 가능해요.", source: "네이버 블로그 김비교", date: "2026-03-19", url: "https://m.blog.naver.com/amicainparis/224221642991" },
+          { tag: "만 5세 팁", text: "해변 스노클링의 경우, 첫 번째 숙소였던 리프호텔 앞은 고운 모래해변이었지만, PIC 앞 해변은 산호초가 많아 맨발로 다니기엔 무리가 있었습니다. 아쿠아 슈즈는 필수입니다!", source: "네이버 블로그 가이드 쿠니", date: "2026-04-20", url: "https://m.blog.naver.com/tip_remember/224258282264" },
+          { tag: "만 5세 팁", text: "스윔스루는 키 120cm 이상, 수영할 줄 알아야 해서 저희 아들은 아직입니다. 다음엔 꼭.", source: "네이버 블로그 오늘도 유주라이크", date: "2026-12", url: "https://m.blog.naver.com/yujulike100/224517908066" }
+        ]
+      },
+      {
+        id: "dusitbeach",
+        name: "두짓 비치 리조트 괌",
+        en: "Dusit Beach Resort Guam",
+        area: "투몬 정중앙",
+        focus: false,
+        archetype: "중심가 위치 가성비 + 풀 셰어",
+        bookingScore: 8.1,
+        bookingReviews: 504,
+        bookingSub: "위치 9.2 / 청결 8.4 / 시설 8.2 (리뷰 최다)",
+        bestPriceA: 339.66,
+        bestPriceB: 390.60,
+        bookingPriceA: 340,
+        bookingPriceB: 504,
+        recPriceA: 458.54,
+        recPriceB: 458.54,
+        recLabel: "디럭스 오션뷰 (Dusit Gold 조식 포함)",
+        promoTag: "Dusit Gold 무료 15% 할인",
+        urgent: false,
+        officialUrl: "https://www.dusit.com/dusitbeach-resortguam/specialoffers/",
+        bookingUrl: "https://www.booking.com/hotel/gu/dusit-beach-resort-guam.html",
+        stats: { kids: 76, facility: 68, pool: 83, dining: 72, location: 97, relax: 73 },
+        statNotes: {
+          kids: "얕은 스플래시 풀, 만 5세 조식 무료, 단 실내 키즈카페 없음 및 18시 이후 라운지 제한",
+          facility: "두짓타니와 달리 마루바닥 장점, 단 구 아웃리거 건물로 설비 고장/냄새 복불복",
+          pool: "두짓타니 수영장 교차 이용, 슬라이드 빠르고 메인풀 수심 121cm로 부모 동반 필수",
+          dining: "팜카페 조식 맛은 평범하나 중식으로 변경 가능(낮잠 일정에 유리)",
+          location: "두짓 플레이스 및 ABC마트 실내 직결, JP 수퍼스토어 건너편 최강 입지",
+          relax: "활기찬 캐주얼 분위기, 해변 선베드 별도 유료($25 파라솔 등)"
+        },
+        priceRows: [
+          { room: "Superior 2 Queen (36㎡)", bookingA: "$340", bookingB: "매진", officialA: "$339.66 (1실)", officialB: "매진", note: "Stay A만 잔여 1실, Dusit Gold Saver" },
+          { room: "Deluxe Oceanview (36㎡)", bookingA: "별도 확인", bookingB: "$504 (Secret Deal)", officialA: "$390.60", officialB: "$390.60", note: "공홈 Dusit Gold 15% (조식 포함 $458.54)" },
+          { room: "Club Oceanview (36㎡, 라운지)", bookingA: "별도 확인", bookingB: "별도 확인", officialA: "$577.42", officialB: "$577.42", note: "공홈 Dusit Gold (조식 포함 $645.36)" },
+          { room: "Club Oceanfront King (41~43㎡)", bookingA: "별도 확인", bookingB: "별도 확인", officialA: "$730.26", officialB: "$730.26", note: "공홈 Dusit Gold (조식 포함 $798.20)" }
+        ],
+        promos: [
+          "Dusit Gold 무료 가입 시 Saver/Flexible 15% 할인, 공홈 선결제 없음(3일 전 18시 무료취소).",
+          "Kids Breakfast On Us (~2027-04-30): 조식 포함 예약 시 만 6~11세 무료 (만 5세 이하 무료).",
+          "주의: 두짓 클럽 라운지 만 12세 미만은 18:00 이후 입장 제한 (16:30~18:00만 가능)."
+        ],
+        pros: [
+          "투몬 중심가 입지(ABC마트, 상가 실내 직결)에 가격은 두짓타니보다 $230~$300 저렴함.",
+          "객실이 마루바닥이라 카펫인 두짓타니보다 맨발로 다니는 아이에게 편함.",
+          "팔찌 착용 시 두짓타니 수영장을 자유롭게 오가며 두 리조트 풀을 모두 이용.",
+          "팜카페 조식을 중식으로 변경할 수 있어 아이 낮잠/느긋한 아침 일정에 유용."
+        ],
+        cons: [
+          "구 아웃리거 건물 특성상 설비 고장(조명, 샤워기, 카드키, 하수구 냄새) 복불복 후기 존재.",
+          "실내 키즈카페/놀이방이 없고 룸서비스 음식 및 넷플릭스/유튜브 미지원.",
+          "해변 선베드와 파라솔($25)이 별도 유료이며 바닥에 돌이 많아 아쿠아슈즈 필수.",
+          "두짓비치 슬라이드는 속도가 빠르고 수심이 깊어 부모가 함께 타거나 받아줘야 함."
+        ],
+        tips: [
+          "키 140cm 미만 아동은 구명조끼 착용이 필수입니다(무료 대여, 최소 약 36개월/13kg).",
+          "복도에 정수기, 얼음, 전자레인지가 있어 아이 간편식 관리가 편합니다.",
+          "Stay B는 공홈 디럭스 오션뷰($390.60)가 부킹닷컴($504)보다 $113 저렴합니다."
+        ],
+        notes: "잠은 실속 있게 자고 위치와 두짓타니 수영장 공유 혜택을 누리면서 외부 투어/미식에 예산을 쏟기 좋은 선택지입니다.",
+        quotes: [
+          { tag: "장점", text: "무엇보다 객실 바닥이 두짓타니는 카펫 두짓비치는 마루?라 맨발로 돌아다니는 우리 아이에게 더 좋았고? 그리고 두짓타니와 두짓비치는 두짓계열 자매 호텔로 서로 수영장 셰어 가능", source: "네이버 블로그 yolomom0821", date: "2026-11-17", url: "https://m.blog.naver.com/yolomom0821/224481210406" },
+          { tag: "장점", text: "투몬 중심가라 걸어서 주요 맛집을 모두 갈 수 있고, 비가 와도 이동이 부담 없어요. 호텔 로비가 상가 및 ABC 마트와 바로 연결되어 있어 용품이나 간식 등 사기 정말 편했습니다.", source: "네이버 블로그 휴맘", date: "2026-10-15", url: "https://m.blog.naver.com/ryne_e/224441886115" },
+          { tag: "단점/주의", text: "도착 하자마자 객실 예약 제대로 확인 안됌, 입실 하자마자 침대가 삐그덕거려서 수리 요청, 그리고 침대 옆 조명 부서지기 직전, 블라인드 파손, 샤워기 갑자기 고장, 카드키 작동 안됌, 와이파이 안돼서 수리 요청,.. 하수구 냄새...", source: "네이버 블로그 휴맘", date: "2026-10-15", url: "https://m.blog.naver.com/ryne_e/224441886115" },
+          { tag: "단점/주의", text: "참고로 수영장 선베드는 무료였지만, 해변 쪽 선베드는 별도 요금이 챠지되는 듯 했다. 해변 바닥에 돌처럼 생긴 것들이 꽤 있어서 아쿠아슈즈는 필수!", source: "네이버 블로그 숮", date: "2026-12-09", url: "https://m.blog.naver.com/sooji412/224509553730" },
+          { tag: "만 5세 팁", text: "메인 풀은 오전 7시~오후7시 룸 넘버 말하고 팔찌 착용후 > 타월/ 구명조끼 요청 선베드 무료 * 주의사항 * 키 140cm 미만 아동은 구명조끼 착용 필수", source: "네이버 블로그 하랑아라맘", date: "2025-08-13", url: "https://m.blog.naver.com/ruddudrjs/223968772336" },
+          { tag: "만 5세 팁", text: "다만.. 슬라이드가 많이 빠르고 물도 깊어서 챠밍이처럼 어린아이는 부모랑 같이 타야했는데 헣ㅎㅎ.. 재미있었는지 또! 또! 또 탈래! 슬라이드 무한반복으로 떨어지는 체력은 아빠엄마의 몫..ㅋㅋ", source: "네이버 블로그 숮", date: "2026-12-09", url: "https://m.blog.naver.com/sooji412/224509553730" }
+        ]
+      },
+      {
+        id: "lotte",
+        name: "롯데호텔 괌",
+        en: "Lotte Hotel Guam",
+        area: "투몬 북단",
+        focus: true,
+        archetype: "한식 조식과 가성비 타워윙 클럽",
+        bookingScore: 7.5,
+        bookingReviews: 230,
+        bookingSub: "위치 8.5 / 직원 8.2 / 청결 7.8 / 시설 7.6 / 가성비 7.3",
+        bestPriceA: 337.36,
+        bestPriceB: 339.92,
+        bookingPriceA: 471,
+        bookingPriceB: 475,
+        recPriceA: 479.00,
+        recPriceB: 481.56,
+        recLabel: "타워윙 오션프론트 클럽 (타임세일, 라운지+조식)",
+        promoTag: "주말 타임세일 12/21 마감 임박",
+        urgent: true,
+        officialUrl: "https://www.lottehotel.com/guam-hotel/ko",
+        bookingUrl: "https://www.booking.com/hotel/gu/lotte-guam.html",
+        stats: { kids: 79, facility: 73, pool: 72, dining: 81, location: 82, relax: 78 },
+        statNotes: {
+          kids: "타워윙 3층 브레드이발소 클럽룸, 클럽라운지 만 0~11세 허용, 단 키즈풀 소형/수질 주의",
+          facility: "타워윙(마루바닥, 신관) vs 아일랜드윙(구관 화장실 노후) 편차 매우 큼",
+          pool: "수영장 규모 아담하고 미끄럼틀 노후, 대신 얕고 투명한 프라이빗 비치 스노클링 강점",
+          dining: "라세느 한식 조식 만족도 높음, 단 화/목/일 디너는 바베큐 뷔페로 퀄리티 주의",
+          location: "투몬 북단(도보 10~15분 언덕), 한국인 직원 상주로 비상 소통 최상, 맛집 제휴 할인",
+          relax: "탁 트인 파노라믹 오션뷰 및 문라이즈 스플래시(21+ 무료 주류 타임)"
+        },
+        priceRows: [
+          { room: "아일랜드윙 Partial Ocean Deluxe (55㎡)", bookingA: "$471", bookingB: "$475", officialA: "$337.36", officialB: "$339.92", note: "공홈 타임세일 (구관 노후화 주의, 타워윙 추천)" },
+          { room: "타워윙 Ocean Front Deluxe (45㎡, 룸온리)", bookingA: "$471", bookingB: "$475", officialA: "$375.98", officialB: "$378.56", note: "공홈 주말 타임세일 (~12/21, 부킹 대비 $95 절약)" },
+          { room: "타워윙 Ocean Front Deluxe (무료 조식2인)", bookingA: "$715", bookingB: "$719", officialA: "$486.20", officialB: "$489.52", note: "공홈 무료 조식 패키지 (부킹 대비 $229 절약)" },
+          { room: "타워윙 Ocean Front Club (라운지+조식)", bookingA: "$669", bookingB: "$673", officialA: "$479.00", officialB: "$481.56", note: "공홈 클럽형 타임세일 (부킹 대비 $190 절약)" },
+          { room: "타워윙 브레드이발소 풀사이드 클럽 (2실)", bookingA: "$705", bookingB: "$708", officialA: "$504.74", officialB: "$507.32", note: "3층 라운지 동일 층, 유아 어메니티/패밀리 침대" }
+        ],
+        promos: [
+          "주말 타임세일 (예약 2026-12-18 ~ 12-21 마감 임박): 2박 이상 룸온리 최대 42%, 클럽/조식 최대 40% 할인.",
+          "롯데호텔 리워즈 무료 회원 추가 할인(약 8~13%). 취소는 비수기 기준 체크인 4일 전까지 무료(11% 세금 포함).",
+          "문라이즈 스플래시(21+): 타워윙 2층 야간 수영장 20:30~22:00 성인 전용 무제한 맥주/칵테일 무료.",
+          "걸어서 맛집 지도 제휴: 객실 키 제시 시 JP 수퍼스토어, TGI 프라이데이스 15%, 네네치킨, 공연 할인."
+        ],
+        pros: [
+          "공홈 타임세일 적용 시 8개 호텔 중 타워윙 클럽룸($479) 가성비가 압도적 1위.",
+          "타워윙 3층 브레드이발소 풀사이드 클럽룸은 라운지와 같은 층이라 유아 동선이 최적.",
+          "라세느 한식 조식(김치, 미역국, 제육볶음 등)과 한국인 직원 상주로 소통이 가장 편함.",
+          "파도가 잔잔하고 얕고 투명한 프라이빗 비치에서 모래놀이 및 물고기 스노클링 가능."
+        ],
+        cons: [
+          "아일랜드윙(구관)은 화장실 노후화가 뚜렷하고 수영장까지 이동 동선이 길고 불편함.",
+          "키즈풀은 수심이 얕고 규모가 작으며 미끄럼틀 노후 및 물 순환 부족(이물질/벌레) 후기.",
+          "Go Green 정책으로 2일 1회 청소 기본(아일랜드윙 바퀴벌레/청소 불만 사례 있음).",
+          "라세느 디너는 금/토만 일반 뷔페, 화/목/일은 BBQ 뷔페로 퀄리티가 아쉽다는 후기."
+        ],
+        tips: [
+          "아일랜드윙과 타워윙 가격 차이가 약 $39뿐이므로 반드시 타워윙(또는 3층 브레드이발소 클럽)을 선택하세요.",
+          "만 5세 라세느 조식은 어린이 요금($18.7) 부과 대상입니다(만 0~4세 무료).",
+          "물놀이 후 에어컨 강한 로비/복도를 지나므로 여분 타월이나 가운을 챙겨두면 좋습니다."
+        ],
+        notes: "오늘(12/21) 마감되는 주말 타임세일을 잡는다면 가장 부담 없는 비용으로 타워윙 클럽 라운지까지 경험할 수 있습니다.",
+        quotes: [
+          { tag: "장점", text: "더 클럽라운지는 3층에 위치해있고 룸도 3층이라 아이들과 애프터눈 티, 해피아워 먹으러 이동하기에 최적의 동선이에요", source: "네이버 블로그 남매 육아 일상", date: "2026-03-12", url: "https://m.blog.naver.com/ssong262/224214418345" },
+          { tag: "장점", text: "바닷물 얕고 투명, 어린아이도 놀기 좋음 파라솔/의자 완비, 조형물 많아 포토존 가득 커플룩 맞춰 사진 남기기도 딱! 스노클링도 제대로 가능! 산호 많은 곳(바닥이 어두운 곳)엔 물고기 왕창", source: "네이버 블로그 골드하트의 이코노미 포스트", date: "2026-01-22", url: "https://m.blog.naver.com/roy0709/224156421569" },
+          { tag: "단점/주의", text: "깔끔하고 넓긴했으나 세월의 흔적을 지울 수는 없는 화장실을 보고 남편이 방 옮기자 했습니다 하하 사진보다 실제로 볼때 더 노후화되고 깨끗하지 않아보임ㅠ", source: "네이버 블로그 괜찮은 하루", date: "2025-09-11", url: "https://m.blog.naver.com/jina1587/224004105344" },
+          { tag: "단점/주의", text: "그러나••• 공연도 없고 뷔페가아닌 무슨 바베큐뷔페?! 퀄도 떨어지고 맛도 없었다 ㅠㅠ", source: "네이버 블로그 윤코기", date: "2026-06-17", url: "https://m.blog.naver.com/kogiyun/224319002009" },
+          { tag: "만 5세 팁", text: "롯데호텔 건물과 가까운 쪽에 위치한 수영장은 아이들도 들어갈 수 있을 정도의 수심이 낮은 키즈 풀이에요 :) 작은 미끄럼틀도 있는데 상태가 좋진 않아서 아이들도 많이 타진 않더라구요ㅋㅋㅋㅋㅋ", source: "네이버 블로그 seeleelog", date: "2026-04-29", url: "https://m.blog.naver.com/seelee7830/224269774335" },
+          { tag: "만 5세 팁", text: "수영장 키즈존! 아이들 놀기에 물이 얕아서 좋았어요 단점은 키즈존쪽 물이 순환되는게 아니다보니 벌레들도 떠다니고 물이 조금 지저분했어요", source: "네이버 블로그 남매 육아 일상", date: "2026-03-12", url: "https://m.blog.naver.com/ssong262/224214418345" }
+        ]
+      }
+    ];
+
+    // Calculate exact weighted OVR
+    HOTELS.forEach(h => {
+      const score = AXES.reduce((sum, ax) => sum + h.stats[ax.key] * (ax.weight / 100), 0);
+      h.ovr = Math.round(score);
+      h.minBest = Math.min(h.bestPriceA, h.bestPriceB);
+    });
+
+    const PRESETS = [
+      { label: "아내 희망 1: 하얏트 + 두짓타니", front: "hyatt", back: "dusitthani" },
+      { label: "아내 희망 2: 롯데 + 두짓타니", front: "lotte", back: "dusitthani" },
+      { label: "경험 1순위: PIC + 츠바키", front: "pic", back: "tsubaki" },
+      { label: "한적 워터파크: 호시노 + 츠바키", front: "hoshino", back: "tsubaki" },
+      { label: "신축 쾌적: 크라운 + 두짓타니", front: "crowne", back: "dusitthani" },
+      { label: "극강 하이엔드: 두짓타니 + 츠바키", front: "dusitthani", back: "tsubaki" },
+      { label: "실속 가성비: 두짓비치 + 츠바키", front: "dusitbeach", back: "tsubaki" }
+    ];
+
+    let state = {
+      view: "overview",
+      sortBy: "ovr",
+      selectedHotel: "dusitthani",
+      quoteFilter: "전체",
+      simFront: "hyatt",
+      simBack: "dusitthani"
+    };
+
+    function tierClass(v) {
+      if (v >= 90) return "tier-s";
+      if (v >= 80) return "tier-a";
+      if (v >= 70) return "tier-b";
+      return "tier-c";
+    }
+
+    function barColor(v) {
+      if (v >= 90) return "#0e6b6e";
+      if (v >= 80) return "#2c7a57";
+      if (v >= 70) return "#b07b20";
+      return "#a44a3f";
+    }
+
+    function fmtUsd(n) {
+      if (Number.isInteger(n)) return "$" + n.toLocaleString("en-US");
+      return "$" + n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
+    function esc(s) {
+      return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+
+    function makeRadarSVG(primaryStats, secondaryStats) {
+      const size = 300;
+      const cx = size / 2;
+      const cy = size / 2;
+      const r = 98;
+      const levels = [25, 50, 75, 100];
+
+      function point(idx, val) {
+        const angle = (-Math.PI / 2) + (idx * 2 * Math.PI / AXES.length);
+        const rad = (val / 100) * r;
+        return [cx + rad * Math.cos(angle), cy + rad * Math.sin(angle)];
+      }
+
+      function poly(statsObj) {
+        return AXES.map((ax, i) => point(i, statsObj[ax.key]).map(n => n.toFixed(1)).join(",")).join(" ");
+      }
+
+      let grid = "";
+      levels.forEach(lv => {
+        const pts = AXES.map((_, i) => point(i, lv).map(n => n.toFixed(1)).join(",")).join(" ");
+        grid += `<polygon points="${pts}" fill="none" stroke="${lv === 100 ? '#d3cdc0' : '#e5e0d6'}" stroke-width="1" />`;
+      });
+
+      let spokes = "";
+      let labels = "";
+      AXES.forEach((ax, i) => {
+        const [x, y] = point(i, 100);
+        spokes += `<line x1="${cx}" y1="${cy}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="#e5e0d6" stroke-width="1" />`;
+        const [lx, ly] = point(i, 124);
+        const anchor = Math.abs(lx - cx) < 10 ? "middle" : (lx > cx ? "start" : "end");
+        const scoreText = secondaryStats ? "" : ` ${primaryStats[ax.key]}`;
+        labels += `<text x="${lx.toFixed(1)}" y="${(ly + 4).toFixed(1)}" text-anchor="${anchor}" font-size="11.5" font-weight="700" fill="#1a2120">${ax.short}<tspan fill="#0e6b6e" font-weight="800">${scoreText}</tspan></text>`;
+      });
+
+      let secondPoly = "";
+      if (secondaryStats) {
+        secondPoly = `
+          <polygon points="${poly(secondaryStats)}" fill="rgba(194, 89, 52, 0.18)" stroke="#c25934" stroke-width="2.2" stroke-linejoin="round" />
+          ${AXES.map((ax, i) => {
+            const [px, py] = point(i, secondaryStats[ax.key]);
+            return `<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="3.4" fill="#c25934" stroke="#fff" stroke-width="1.2" />`;
+          }).join("")}
+        `;
+      }
+
+      const firstPoly = `
+        <polygon points="${poly(primaryStats)}" fill="rgba(14, 107, 110, 0.2)" stroke="#0e6b6e" stroke-width="2.4" stroke-linejoin="round" />
+        ${AXES.map((ax, i) => {
+          const [px, py] = point(i, primaryStats[ax.key]);
+          return `<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="3.8" fill="#0e6b6e" stroke="#fff" stroke-width="1.4" />`;
+        }).join("")}
+      `;
+
+      return `<svg class="radar-svg" viewBox="0 0 ${size} ${size}" role="img" aria-label="6축 능력치 레이더 차트">${grid}${spokes}${secondPoly}${firstPoly}${labels}</svg>`;
+    }
+
+    function switchView(v) {
+      state.view = v;
+      document.querySelectorAll(".nav-tab").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.view === v);
+      });
+      document.querySelectorAll(".view").forEach(sec => {
+        sec.classList.toggle("active", sec.id === "view-" + v);
+      });
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function renderOverview() {
+      const sorted = [...HOTELS].sort((a, b) => {
+        if (state.sortBy === "ovr") return b.ovr - a.ovr || b.bookingScore - a.bookingScore;
+        if (state.sortBy === "price") return a.minBest - b.minBest;
+        return b.stats[state.sortBy] - a.stats[state.sortBy];
+      });
+
+      const grid = document.getElementById("overview-grid");
+      grid.innerHTML = sorted.map(h => {
+        const tc = tierClass(h.ovr);
+        return `
+          <article class="ov-card">
+            <div class="ov-top">
+              <div class="ov-name-wrap">
+                <div class="ov-badges">
+                  ${h.focus ? `<span class="badge badge-focus">관심 후보</span>` : ""}
+                  <span class="badge badge-area">${esc(h.area)}</span>
+                  <span class="badge badge-booking tabular">Booking ${h.bookingScore.toFixed(1)}</span>
+                  ${h.urgent ? `<span class="badge badge-urgent">12/21 마감</span>` : ""}
+                </div>
+                <h3 class="ov-name">${esc(h.name)}</h3>
+                <div class="ov-archetype">${esc(h.archetype)}</div>
+              </div>
+              <div class="ovr-badge ${tc} tabular">
+                <span class="ovr-num">${h.ovr}</span>
+                <span class="ovr-lbl">OVR</span>
+              </div>
+            </div>
+
+            <div class="mini-stats">
+              ${AXES.map(ax => {
+                const val = h.stats[ax.key];
+                return `
+                  <div class="mini-stat">
+                    <div class="mini-stat-top">
+                      <span>${ax.short}</span>
+                      <span class="mini-stat-val tabular">${val}</span>
+                    </div>
+                    <div class="mini-bar-bg">
+                      <div class="mini-bar-fill" style="width:${val}%;background:${barColor(val)}"></div>
+                    </div>
+                  </div>
+                `;
+              }).join("")}
+            </div>
+
+            <div class="ov-price-row tabular">
+              <div class="ov-price-cell">
+                공홈 최저가 (2박, 세금포함)
+                <strong>${fmtUsd(h.bestPriceA)} / ${fmtUsd(h.bestPriceB)}</strong>
+                <span class="sub">앞 2박 / 뒤 2박 기준</span>
+              </div>
+              <div class="ov-price-cell">
+                부킹닷컴 Genius 최저가
+                <strong>${fmtUsd(h.bookingPriceA)} / ${fmtUsd(h.bookingPriceB)}</strong>
+                <span class="sub">추천: ${fmtUsd(h.recPriceA)} (${esc(h.recLabel.split(" ")[0])})</span>
+              </div>
+            </div>
+
+            <div class="ov-foot">
+              <div class="ov-promo-note">${esc(h.promoTag)}</div>
+              <button class="btn-primary" type="button" data-open-hotel="${h.id}">상세 보기</button>
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      grid.querySelectorAll("[data-open-hotel]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.selectedHotel = btn.dataset.openHotel;
+          state.quoteFilter = "전체";
+          renderDetail();
+          switchView("detail");
+        });
+      });
+    }
+
+    function renderSelector() {
+      const strip = document.getElementById("hotel-selector");
+      strip.innerHTML = HOTELS.map(h => `
+        <button class="hotel-pill ${h.id === state.selectedHotel ? "active" : ""}" type="button" role="tab" aria-selected="${h.id === state.selectedHotel}" data-pick="${h.id}">
+          ${h.focus ? `<span class="hp-dot" title="관심 후보"></span>` : ""}
+          <span class="hp-name">${esc(h.name.replace(" 리조트 괌", "").replace(" 괌 리조트", "").replace(" 리조트", "").replace(" 괌", ""))}</span>
+          <span class="hp-ovr tabular">${h.ovr}</span>
+        </button>
+      `).join("");
+
+      strip.querySelectorAll("[data-pick]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.selectedHotel = btn.dataset.pick;
+          state.quoteFilter = "전체";
+          renderDetail();
+        });
+      });
+    }
+
+    function renderDetail() {
+      renderSelector();
+      const h = HOTELS.find(x => x.id === state.selectedHotel) || HOTELS[0];
+      const tc = tierClass(h.ovr);
+      const filteredQuotes = state.quoteFilter === "전체"
+        ? h.quotes
+        : h.quotes.filter(q => q.tag === state.quoteFilter);
+
+      const container = document.getElementById("detail-content");
+      container.innerHTML = `
+        <div class="detail-layout">
+          <div class="stat-panel-sticky">
+            <div class="card">
+              <div class="player-head">
+                <div>
+                  <div class="ov-badges">
+                    ${h.focus ? `<span class="badge badge-focus">관심 후보</span>` : ""}
+                    <span class="badge badge-area">${esc(h.area)}</span>
+                    ${h.urgent ? `<span class="badge badge-urgent">타임세일 12/21 마감</span>` : ""}
+                  </div>
+                  <h2 class="player-title">${esc(h.name)}</h2>
+                  <div class="player-en">${esc(h.en)}</div>
+                  <div class="player-role">${esc(h.archetype)}</div>
+                </div>
+                <div class="ovr-badge ${tc} tabular">
+                  <span class="ovr-num">${h.ovr}</span>
+                  <span class="ovr-lbl">OVR</span>
+                </div>
+              </div>
+
+              <div class="radar-wrap">${makeRadarSVG(h.stats, null)}</div>
+
+              <div class="stat-list">
+                ${AXES.map(ax => {
+                  const val = h.stats[ax.key];
+                  return `
+                    <div>
+                      <div class="stat-item-top">
+                        <span class="stat-label">${ax.label}<span class="stat-weight">${ax.weight}%</span></span>
+                        <span class="stat-score tabular" style="color:${barColor(val)}">${val}</span>
+                      </div>
+                      <div class="stat-bar-bg">
+                        <div class="stat-bar-fill" style="width:${val}%;background:${barColor(val)}"></div>
+                      </div>
+                      <div class="stat-note">${esc(h.statNotes[ax.key])}</div>
+                    </div>
+                  `;
+                }).join("")}
+              </div>
+
+              <div class="subscore-strip tabular">
+                <span><strong>Booking.com ${h.bookingScore.toFixed(1)}</strong> (${h.bookingReviews}건)</span>
+                <span>${esc(h.bookingSub)}</span>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <div class="card">
+              <h3 class="card-title">
+                <span>1/13~15 및 1/15~17 가격 비교 (2박 총액, 세금 포함 USD)</span>
+                <span class="badge badge-promo">${esc(h.promoTag)}</span>
+              </h3>
+              <div class="table-scroll">
+                <table class="price-table tabular">
+                  <thead>
+                    <tr>
+                      <th>객실 및 조건</th>
+                      <th>부킹닷컴 (앞 / 뒤)</th>
+                      <th>공홈 최적 (앞 / 뒤)</th>
+                      <th>핵심 비고</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    ${h.priceRows.map(r => `
+                      <tr>
+                        <td><strong>${esc(r.room)}</strong></td>
+                        <td>${esc(r.bookingA)}<span class="price-sub">뒤: ${esc(r.bookingB)}</span></td>
+                        <td><span class="price-highlight">${esc(r.officialA)}</span><span class="price-sub">뒤: ${esc(r.officialB)}</span></td>
+                        <td>${esc(r.note)}</td>
+                      </tr>
+                    `).join("")}
+                  </tbody>
+                </table>
+              </div>
+
+              <div class="promo-box">
+                <h4>공홈 프로모션 및 취소/아동 정책 체크</h4>
+                <ul class="clean-list">
+                  ${h.promos.map(p => `<li>${esc(p)}</li>`).join("")}
+                </ul>
+              </div>
+
+              <div class="link-row">
+                <a class="btn-ghost" href="${h.officialUrl}" target="_blank" rel="noopener noreferrer">공식 홈페이지 바로가기 ↗</a>
+                <a class="btn-ghost" href="${h.bookingUrl}" target="_blank" rel="noopener noreferrer">부킹닷컴 페이지 ↗</a>
+              </div>
+            </div>
+
+            <div class="card">
+              <h3 class="card-title">
+                <span>실제 후기 원문 인용 (${h.quotes.length}건 검증)</span>
+                <span class="section-sub">네이버 블로그 및 부킹닷컴 원문</span>
+              </h3>
+              <div class="quote-filters" role="group" aria-label="인용구 필터">
+                ${["전체", "장점", "단점/주의", "만 5세 팁"].map(tag => `
+                  <button class="chip ${state.quoteFilter === tag ? "active" : ""}" type="button" data-qfilter="${tag}">${tag}</button>
+                `).join("")}
+              </div>
+              <div class="quote-grid">
+                ${filteredQuotes.map(q => {
+                  const cls = q.tag === "단점/주의" ? "tag-con" : (q.tag === "만 5세 팁" ? "tag-tip" : "");
+                  const tcls = q.tag === "단점/주의" ? "qtag-con" : (q.tag === "만 5세 팁" ? "qtag-tip" : "qtag-pro");
+                  return `
+                    <blockquote class="quote-card ${cls}" style="margin:0">
+                      <div class="quote-meta-top">
+                        <span class="qtag ${tcls}">${esc(q.tag)}</span>
+                        <span class="quote-date tabular">${esc(q.date)}</span>
+                      </div>
+                      <p class="quote-text">"${esc(q.text)}"</p>
+                      <div class="quote-source">
+                        <span>출처: ${esc(q.source)}</span>
+                        <a href="${q.url}" target="_blank" rel="noopener noreferrer">원문 보기 ↗</a>
+                      </div>
+                    </blockquote>
+                  `;
+                }).join("")}
+              </div>
+            </div>
+
+            <div class="card">
+              <h3 class="card-title">후기 기반 종합 평가 및 만 5세 실전 팁</h3>
+              <div class="summary-grid">
+                <div class="sum-box pros">
+                  <h4>장점</h4>
+                  <ul class="clean-list">${h.pros.map(i => `<li>${esc(i)}</li>`).join("")}</ul>
+                </div>
+                <div class="sum-box cons">
+                  <h4>단점 및 주의사항</h4>
+                  <ul class="clean-list">${h.cons.map(i => `<li>${esc(i)}</li>`).join("")}</ul>
+                </div>
+                <div class="sum-box tips">
+                  <h4>만 5세 가족 실전 팁</h4>
+                  <ul class="clean-list">${h.tips.map(i => `<li>${esc(i)}</li>`).join("")}</ul>
+                </div>
+                <div class="sum-box notes">
+                  <h4>비고 및 추천 판단</h4>
+                  <p style="margin:0;font-size:0.83rem;line-height:1.58">${esc(h.notes)}</p>
+                  <p style="margin:8px 0 0;font-size:0.78rem;color:var(--text-muted)"><strong>추천 객실:</strong> ${esc(h.recLabel)} (${fmtUsd(h.recPriceA)})</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+
+      container.querySelectorAll("[data-qfilter]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.quoteFilter = btn.dataset.qfilter;
+          renderDetail();
+        });
+      });
+    }
+
+    function renderSimControls() {
+      const presetBar = document.getElementById("preset-bar");
+      presetBar.innerHTML = PRESETS.map((p, idx) => `
+        <button class="chip ${state.simFront === p.front && state.simBack === p.back ? "active" : ""}" type="button" data-preset="${idx}">${esc(p.label)}</button>
+      `).join("");
+
+      presetBar.querySelectorAll("[data-preset]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const p = PRESETS[Number(btn.dataset.preset)];
+          state.simFront = p.front;
+          state.simBack = p.back;
+          renderSimulator();
+        });
+      });
+
+      const opts = HOTELS.map(h => `<option value="${h.id}">${esc(h.name)} (OVR ${h.ovr} / 공홈 ${fmtUsd(h.bestPriceA)}~)</option>`).join("");
+      const selF = document.getElementById("sim-front");
+      const selB = document.getElementById("sim-back");
+      selF.innerHTML = opts;
+      selB.innerHTML = opts;
+      selF.value = state.simFront;
+      selB.value = state.simBack;
+    }
+
+    function renderSimulator() {
+      renderSimControls();
+      const a = HOTELS.find(h => h.id === state.simFront) || HOTELS[0];
+      const b = HOTELS.find(h => h.id === state.simBack) || HOTELS[1];
+
+      const offMinTotal = a.bestPriceA + b.bestPriceB;
+      const offRecTotal = a.recPriceA + b.recPriceB;
+      const bkgTotal = a.bookingPriceA + b.bookingPriceB;
+      const avgOvr = Math.round((a.ovr + b.ovr) / 2);
+
+      const bestStats = {};
+      AXES.forEach(ax => {
+        bestStats[ax.key] = Math.max(a.stats[ax.key], b.stats[ax.key]);
+      });
+
+      const weaknesses = AXES.filter(ax => bestStats[ax.key] < 80).map(ax => ax.label);
+      const strengths = AXES.filter(ax => bestStats[ax.key] >= 90).map(ax => ax.label);
+
+      const out = document.getElementById("sim-output");
+      out.innerHTML = `
+        <div class="card">
+          <h3 class="card-title">
+            <span>능력치 오버레이</span>
+            <span class="badge badge-promo tabular">평균 OVR ${avgOvr}</span>
+          </h3>
+          <div class="radar-wrap">${makeRadarSVG(a.stats, b.stats)}</div>
+          <div class="legend-row">
+            <span class="legend-item"><span class="swatch" style="background:var(--teal)"></span>앞 2박: ${esc(a.name)}</span>
+            <span class="legend-item"><span class="swatch" style="background:var(--coral)"></span>뒤 2박: ${esc(b.name)}</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 class="card-title">4박 예상 총액 및 시너지 분석</h3>
+          <div class="sim-total-grid tabular">
+            <div class="total-box best">
+              <div class="t-lbl">공홈 최저가 4박 합계 (세금 포함)</div>
+              <div class="t-val">${fmtUsd(offMinTotal)}</div>
+              <div class="t-sub">${fmtUsd(a.bestPriceA)} + ${fmtUsd(b.bestPriceB)} (부킹닷컴 ${fmtUsd(bkgTotal)})</div>
+            </div>
+            <div class="total-box">
+              <div class="t-lbl">추천 객실(조식/클럽 포함) 4박 합계</div>
+              <div class="t-val">${fmtUsd(offRecTotal)}</div>
+              <div class="t-sub">${esc(a.recLabel.split(" ")[0])} ${fmtUsd(a.recPriceA)} + ${esc(b.recLabel.split(" ")[0])} ${fmtUsd(b.recPriceB)}</div>
+            </div>
+          </div>
+
+          <div class="promo-box" style="margin-top:0;margin-bottom:14px">
+            <h4>조합 진단</h4>
+            <ul class="clean-list">
+              <li><strong>최대 강점 (90+):</strong> ${strengths.length ? esc(strengths.join(", ")) : "전반적 균형형 (특출난 90+ 항목 없음)"}</li>
+              <li><strong>보완 필요 (80 미만):</strong> ${weaknesses.length ? esc(weaknesses.join(", ")) : "큰 사각지대 없는 균형 조합"}</li>
+              ${a.id === b.id ? `<li>동일 호텔 4박 연박 선택 상태입니다. 2+2 분할을 원하시면 다른 호텔을 골라보세요.</li>` : ""}
+              ${(a.id === "pic" || b.id === "pic") ? `<li>PIC는 한국 출발 항공권 제시 조건인 MEGA SALE 적용 시 가성비가 가장 높습니다.</li>` : ""}
+              ${(a.id === "lotte" || b.id === "lotte") ? `<li>롯데 주말 타임세일(2026-12-21 마감) 여부와 타워윙 선택 여부를 꼭 확인하세요.</li>` : ""}
+            </ul>
+          </div>
+
+          <div class="table-scroll">
+            <table class="diff-table tabular">
+              <thead>
+                <tr>
+                  <th>평가 축</th>
+                  <th style="color:var(--teal-dark)">${esc(a.name.split(" ")[0])}</th>
+                  <th style="color:var(--coral)">${esc(b.name.split(" ")[0])}</th>
+                  <th>조합 최고치</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${AXES.map(ax => `
+                  <tr>
+                    <td><strong>${ax.label}</strong></td>
+                    <td>${a.stats[ax.key]}</td>
+                    <td>${b.stats[ax.key]}</td>
+                    <td><strong style="color:${barColor(bestStats[ax.key])}">${bestStats[ax.key]}</strong></td>
+                  </tr>
+                `).join("")}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    // Bind events
+    document.querySelectorAll(".nav-tab").forEach(btn => {
+      btn.addEventListener("click", () => switchView(btn.dataset.view));
+    });
+
+    document.getElementById("sort-bar").querySelectorAll("[data-sort]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.sortBy = btn.dataset.sort;
+        document.getElementById("sort-bar").querySelectorAll("[data-sort]").forEach(b => b.classList.toggle("active", b === btn));
+        renderOverview();
+      });
+    });
+
+    document.getElementById("sim-front").addEventListener("change", e => {
+      state.simFront = e.target.value;
+      renderSimulator();
+    });
+
+    document.getElementById("sim-back").addEventListener("change", e => {
+      state.simBack = e.target.value;
+      renderSimulator();
+    });
+
+    // Initial render
+    renderOverview();
+    renderDetail();
+    renderSimulator();
+  </script>
+</body>
+</html>
