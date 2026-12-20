@@ -236,30 +236,74 @@
 
     .ctx-icon-btn svg { width: 14px; height: 14px; display: block; }
 
-    .ctx-select {
+    /* Unified Pixel-Perfect Select Box (native picker + crisp single chevron, zero browser misalignment) */
+    .select-box {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
       flex: 1;
       min-width: 0;
       height: 32px;
-      padding: 0 26px 0 10px;
+      padding: 0 9px;
       border: 1px solid var(--line-strong);
       border-radius: 7px;
-      background-color: var(--surface);
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2352525b' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
-      background-repeat: no-repeat;
-      background-position: right 8px center;
+      background: var(--surface);
       color: var(--ink);
-      font: inherit;
-      font-size: 0.81rem;
-      font-weight: 600;
-      line-height: 1.2;
-      appearance: none;
-      -webkit-appearance: none;
-      text-overflow: ellipsis;
-      overflow: hidden;
-      white-space: nowrap;
+      transition: border-color 0.14s;
     }
 
-    .ctx-select:focus { outline: none; border-color: var(--ink); }
+    .select-box:focus-within { border-color: var(--ink); }
+    .select-box.subtle { background: var(--bg-subtle); }
+    .select-box.lg { height: 40px; padding: 0 12px; border-radius: 8px; }
+
+    .select-box-left {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+      flex: 1;
+      pointer-events: none;
+    }
+
+    .select-box-val {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      line-height: 1.2;
+    }
+
+    .select-box.lg .select-box-val { font-size: 0.85rem; }
+
+    .select-box-chev {
+      flex-shrink: 0;
+      width: 12px;
+      height: 12px;
+      color: var(--ink-3);
+      pointer-events: none;
+    }
+
+    .select-native {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      cursor: pointer;
+      font-size: 16px;
+      margin: 0;
+    }
+
+    .slot-dot {
+      flex-shrink: 0;
+      width: 6px;
+      height: 6px;
+      border-radius: 2px;
+    }
 
     .ctx-sim-row {
       display: flex;
@@ -267,62 +311,18 @@
       gap: 6px;
     }
 
-    .ctx-sim-slot {
-      flex: 1;
-      min-width: 0;
-      position: relative;
-      display: flex;
-      align-items: center;
-    }
-
-    .ctx-sim-slot .slot-dot {
-      position: absolute;
-      left: 9px;
-      width: 6px;
-      height: 6px;
-      border-radius: 2px;
-      pointer-events: none;
-    }
-
-    .ctx-sim-slot .ctx-select {
-      width: 100%;
-      padding-left: 20px;
-      padding-right: 22px;
-      font-size: 0.78rem;
-    }
-
-    .ctx-preset-wrap {
-      position: relative;
+    .ctx-preset-box {
       flex: 0 0 64px;
-      height: 32px;
-    }
-
-    .ctx-preset-btn-lbl {
-      display: flex;
-      align-items: center;
       justify-content: center;
-      gap: 3px;
-      width: 100%;
-      height: 100%;
-      border: 1px solid var(--line-strong);
-      border-radius: 7px;
-      background: var(--bg-subtle);
-      color: var(--ink);
-      font-size: 0.76rem;
-      font-weight: 600;
-      pointer-events: none;
+      padding: 0 8px;
     }
 
-    .ctx-preset-btn-lbl svg { width: 11px; height: 11px; }
-
-    .ctx-preset-select {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      opacity: 0;
-      cursor: pointer;
+    .ctx-preset-box .select-box-left {
+      flex: 0 1 auto;
+      justify-content: center;
     }
+
+    .ctx-preset-box .select-box-val { font-size: 0.76rem; }
 
     .ctx-sim-total {
       display: none;
@@ -335,16 +335,13 @@
     }
 
     @media (min-width: 768px) {
-      .ctx-sim-slot .ctx-select { font-size: 0.82rem; padding-left: 22px; padding-right: 26px; }
-      .ctx-preset-wrap { flex: 0 0 216px; }
-      .ctx-preset-btn-lbl { display: none; }
-      .ctx-preset-select {
-        position: static;
-        opacity: 1;
-        padding: 0 26px 0 10px;
-        font-size: 0.8rem;
-        background-color: var(--bg-subtle);
+      .ctx-preset-box {
+        flex: 0 0 220px;
+        justify-content: space-between;
+        padding: 0 10px;
       }
+      .ctx-preset-box .select-box-left { flex: 1; justify-content: flex-start; }
+      .ctx-preset-box .select-box-val { font-size: 0.8rem; }
       .ctx-sim-total { display: inline-block; }
     }
 
@@ -1489,7 +1486,11 @@
         <button class="ctx-icon-btn" id="ctx-prev-hotel" type="button" aria-label="이전 호텔">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
         </button>
-        <select class="ctx-select tabular" id="ctx-hotel-select" aria-label="호텔 전환"></select>
+        <div class="select-box">
+          <span class="select-box-left"><span class="select-box-val tabular" id="ctx-hotel-label"></span></span>
+          <svg class="select-box-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+          <select class="select-native" id="ctx-hotel-select" aria-label="호텔 전환"></select>
+        </div>
         <button class="ctx-icon-btn" id="ctx-next-hotel" type="button" aria-label="다음 호텔">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
         </button>
@@ -1504,20 +1505,29 @@
   <!-- Scroll-persistent 2+2 combination switcher (Tab 3) -->
   <div class="context-bar" id="ctx-sim" aria-label="스크롤 중 조합 전환" aria-hidden="true">
     <div class="context-bar-inner ctx-sim-row">
-      <div class="ctx-sim-slot">
-        <span class="slot-dot" style="background:var(--accent)" aria-hidden="true"></span>
-        <select class="ctx-select tabular" id="ctx-sim-front" aria-label="앞 2박 호텔 선택"></select>
+      <div class="select-box">
+        <span class="select-box-left">
+          <span class="slot-dot" style="background:var(--accent)" aria-hidden="true"></span>
+          <span class="select-box-val tabular" id="ctx-sim-front-label"></span>
+        </span>
+        <svg class="select-box-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+        <select class="select-native" id="ctx-sim-front" aria-label="앞 2박 호텔 선택"></select>
       </div>
       <button class="ctx-icon-btn" id="ctx-sim-swap" type="button" aria-label="앞 2박과 뒤 2박 바꾸기" title="앞/뒤 순서 바꾸기">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
       </button>
-      <div class="ctx-sim-slot">
-        <span class="slot-dot" style="background:var(--accent-b)" aria-hidden="true"></span>
-        <select class="ctx-select tabular" id="ctx-sim-back" aria-label="뒤 2박 호텔 선택"></select>
+      <div class="select-box">
+        <span class="select-box-left">
+          <span class="slot-dot" style="background:var(--accent-b)" aria-hidden="true"></span>
+          <span class="select-box-val tabular" id="ctx-sim-back-label"></span>
+        </span>
+        <svg class="select-box-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+        <select class="select-native" id="ctx-sim-back" aria-label="뒤 2박 호텔 선택"></select>
       </div>
-      <div class="ctx-preset-wrap">
-        <span class="ctx-preset-btn-lbl" aria-hidden="true">추천<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>
-        <select class="ctx-select ctx-preset-select" id="ctx-sim-preset" aria-label="추천 조합 선택"></select>
+      <div class="select-box subtle ctx-preset-box">
+        <span class="select-box-left"><span class="select-box-val" id="ctx-sim-preset-label">추천</span></span>
+        <svg class="select-box-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+        <select class="select-native" id="ctx-sim-preset" aria-label="추천 조합 선택"></select>
       </div>
       <span class="ctx-sim-total tabular" id="ctx-sim-total"></span>
     </div>
@@ -1598,12 +1608,20 @@
       <div class="sim-controls">
         <div class="sim-picker">
           <label for="sim-front"><span class="dot-a"></span>앞 2박 (2027-01-13 수 ~ 01-15 금)</label>
-          <select id="sim-front" class="sim-select"></select>
+          <div class="select-box lg">
+            <span class="select-box-left"><span class="select-box-val tabular" id="sim-front-label"></span></span>
+            <svg class="select-box-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+            <select id="sim-front" class="select-native"></select>
+          </div>
           <div class="sim-picker-sub tabular" id="sim-front-sub"></div>
         </div>
         <div class="sim-picker">
           <label for="sim-back"><span class="dot-b"></span>뒤 2박 (2027-01-15 금 ~ 01-17 일)</label>
-          <select id="sim-back" class="sim-select"></select>
+          <div class="select-box lg">
+            <span class="select-box-left"><span class="select-box-val tabular" id="sim-back-label"></span></span>
+            <svg class="select-box-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+            <select id="sim-back" class="select-native"></select>
+          </div>
           <div class="sim-picker-sub tabular" id="sim-back-sub"></div>
         </div>
       </div>
@@ -1612,7 +1630,7 @@
     </section>
 
     <div class="footer-note">
-      모든 가격과 프로모션은 2026-12-21 KST 기준 조회 자료(성인 2명, 만 5세 1명, 객실 1개, 세금 포함 USD)이며 실시간 변동될 수 있습니다. 후기 원문은 네이버 블로그 및 부킹닷컴 공개 게시물에서 발췌했습니다.
+      모든 가격과 프로모션은 2026-12-21 KST 기준 조회 자료(성인 2명, 만 5세 1명, 객실 1개, 세금 포함 USD)이며 실시간 변동될 수 있습니다. 후기 서머리 및 원문 인용(130건)은 네이버 블로그 실투숙 후기 112편과 부킹닷컴 개별 리뷰 96건+(누적 2,384건)에서 직접 열람 및 발췌했습니다.
     </div>
   </main>
 
@@ -1628,559 +1646,1727 @@
 
     const HOTELS = [
       {
-        id: "tsubaki",
-        name: "더 츠바키 타워",
-        en: "The Tsubaki Tower",
-        area: "건비치 언덕",
-        focus: false,
-        archetype: "최신 신축 하이엔드 미식 리조트",
-        bookingScore: 9.1,
-        bookingReviews: 219,
-        bookingSub: "청결 9.4+ / 시설 9.3+ / 위치 8.8~9.0",
-        bestPriceA: 732.60,
-        bestPriceB: 732.60,
-        bookingPriceA: 840,
-        bookingPriceB: 840,
-        recPriceA: 949.05,
-        recPriceB: 949.05,
-        recLabel: "카멜리아 클럽 (라운지+까사 조식)",
-        promoTag: "Flash Sale 25% / 클럽 조식 무료",
-        urgent: false,
-        officialUrl: "https://thetsubakitower.co.kr/",
-        bookingUrl: "https://www.booking.com/hotel/gu/the-tsubaki-tower.html",
-        stats: { kids: 84, facility: 97, pool: 84, dining: 94, location: 78, relax: 96 },
-        statNotes: {
-          kids: "50cm 키즈풀, 구명조끼/튜브 무료 대여, 클럽 라운지 아이 입장 가능",
-          facility: "2020년 오픈 최상급 신축, 58㎡ 넓은 기본 객실, 청결도 압도적 1위",
-          pool: "자체 슬라이드는 없으나 닛코 72m 슬라이드 무료 셔틀 연계 + 야간 분수쇼",
-          dining: "까사 오세아노 뷔페 만족도 최상위, 클럽 예약 시 조식 무료 연장",
-          location: "투몬 중심 외곽 언덕이라 도보 외식 불편, 렌터카/셔틀 권장",
-          relax: "조용한 분위기, 전 객실 오션뷰 발코니, 26층 라운지 선셋 최상"
+        "id": "tsubaki",
+        "name": "더 츠바키 타워",
+        "en": "The Tsubaki Tower",
+        "area": "건비치 언덕",
+        "focus": false,
+        "archetype": "최신 신축 하이엔드 미식 리조트",
+        "bookingScore": 9.1,
+        "bookingReviews": 219,
+        "bookingSub": "청결 9.4+ / 시설 9.3+ / 위치 8.8~9.0",
+        "bestPriceA": 732.6,
+        "bestPriceB": 732.6,
+        "bookingPriceA": 840,
+        "bookingPriceB": 840,
+        "recPriceA": 949.05,
+        "recPriceB": 949.05,
+        "recLabel": "카멜리아 클럽 (라운지+까사 조식)",
+        "promoTag": "Flash Sale 25% / 클럽 조식 무료",
+        "urgent": false,
+        "officialUrl": "https://thetsubakitower.co.kr/",
+        "bookingUrl": "https://www.booking.com/hotel/gu/the-tsubaki-tower.html",
+        "stats": {
+          "kids": 84,
+          "facility": 97,
+          "pool": 84,
+          "dining": 94,
+          "location": 78,
+          "relax": 96
         },
-        priceRows: [
-          { room: "Camellia Room (58㎡, 룸온리)", bookingA: "$840", bookingB: "$840", officialA: "$732.60", officialB: "$732.60", note: "공홈 2주 한정 Flash Sale (25% 할인)" },
-          { room: "Camellia Room (58㎡, 조식 2인)", bookingA: "별도 확인", bookingB: "별도 확인", officialA: "$896.97", officialB: "$896.97", note: "아동 조식은 현장 추가 가능성 확인" },
-          { room: "Camellia Club (18~26층, 라운지+조식)", bookingA: "별도 확인", bookingB: "별도 확인", officialA: "$949.05", officialB: "$949.05", note: "리나라 라운지 + 까사 오세아노 조식 무료 연장(~2027-03-31)" },
-          { room: "Camellia Family (70㎡, 룸온리)", bookingA: "별도 확인", bookingB: "별도 확인", officialA: "$1,032.30", officialB: "$1,032.30", note: "더블1 + 싱글2, 최대 5인" }
+        "statNotes": {
+          "kids": "50cm 키즈풀, 구명조끼/튜브 무료 대여, 클럽 라운지 아이 입장 가능",
+          "facility": "2020년 오픈 최상급 신축, 58㎡ 넓은 기본 객실, 청결도 압도적 1위",
+          "pool": "50cm 키즈풀, 아쿠아슈즈/유아튜브 무료 대여, 닛코 72m 슬라이드 무료 셔틀 (12시 퇴실 후 풀 불가)",
+          "dining": "까사 오세아노 뷔페 만족도 최상위, 클럽 예약 시 조식 무료 연장",
+          "location": "투몬 중심 외곽 언덕이라 도보 외식 불편, 렌터카/셔틀 권장",
+          "relax": "조용한 분위기, 전 객실 오션뷰 발코니, 26층 라운지 선셋 최상"
+        },
+        "priceRows": [
+          {
+            "room": "Camellia Room (58㎡, 룸온리)",
+            "bookingA": "$840",
+            "bookingB": "$840",
+            "officialA": "$732.60",
+            "officialB": "$732.60",
+            "note": "공홈 2주 한정 Flash Sale (25% 할인)"
+          },
+          {
+            "room": "Camellia Room (58㎡, 조식 2인)",
+            "bookingA": "별도 확인",
+            "bookingB": "별도 확인",
+            "officialA": "$896.97",
+            "officialB": "$896.97",
+            "note": "아동 조식은 현장 추가 가능성 확인"
+          },
+          {
+            "room": "Camellia Club (18~26층, 라운지+조식)",
+            "bookingA": "별도 확인",
+            "bookingB": "별도 확인",
+            "officialA": "$949.05",
+            "officialB": "$949.05",
+            "note": "리나라 라운지 + 까사 오세아노 조식 무료 연장(~2027-03-31)"
+          },
+          {
+            "room": "Camellia Family (70㎡, 룸온리)",
+            "bookingA": "별도 확인",
+            "bookingB": "별도 확인",
+            "officialA": "$1,032.30",
+            "officialB": "$1,032.30",
+            "note": "더블1 + 싱글2, 최대 5인"
+          }
         ],
-        promos: [
+        "promos": [
           "1/13~15도 공홈 및 부킹닷컴 모두 예약 가능하며 요금이 동일합니다 (기존 매진 정보 정정).",
           "공홈 2주 한정 Flash Sale(약 25% 할인)이 얼리버드(60일 전 예약 조건)보다 저렴합니다.",
           "클럽룸/스위트 투숙객 까사 오세아노 무료 조식 프로모션이 2027년 3월 31일까지 연장되었습니다.",
           "취소 규정: 공홈 체크인 8일 전까지 무료 취소 (7~1일 전 1박 위약금, 체크인 현장 결제, 11% 세금 포함)."
         ],
-        pros: [
+        "pros": [
           "괌 전체에서 가장 깨끗하고 넓은 최신 5성급 신축 객실(기본 45㎡ + 발코니 13㎡).",
           "26층 리나라 클럽 라운지가 노키즈존이 아니어서 만 5세 아이와 전 시간대 입장 가능.",
           "자매 호텔 닛코 괌 72m 슬라이드와 수영장을 손목밴드 등록 후 무료 교차 이용.",
           "매일 저녁 음악분수쇼(19:30 / 21:00 / 22:30)와 2026년 9월 신설된 투몬 비치 전용 계단."
         ],
-        cons: [
+        "cons": [
           "투몬 시내 중심과 떨어져 있고 언덕 위치라 도보 외식, 편의점 이용이 불편함.",
           "26층 클럽 라운지 냉방이 매우 강해 아이용 가디건이나 외투 필수.",
           "자체 수영장에는 슬라이드가 없어 닛코 셔틀 연계가 사실상 필요함.",
           "객실 내 정수기와 전자레인지가 없어 1층 탕비실이나 2층 로비 이용 필요."
         ],
-        tips: [
+        "tips": [
           "부킹닷컴 기본룸($840)보다 공홈 Flash Sale 클럽룸($949.05)이 $109 차이로 라운지+조식까지 포함돼 훨씬 유리합니다.",
           "어린아이는 야간 음악분수쇼 19:30 1회차 관람이 체력적으로 좋습니다.",
           "닛코 72m 슬라이드는 17:00 마감이며 셔틀은 30분 간격 운행(약 2~3분 소요)합니다."
         ],
-        notes: "2+2 구성의 뒤 2박(휴양+미식 피날레)으로 가장 완성도가 높습니다. 렌터카를 이용하면 외곽 위치 단점이 거의 사라집니다.",
-        quotes: [
-          { tag: "장점", text: "객실에 들어서자마자 가장 마음에 들었던 건 역시 깔끔한 내부. 괌에서 비교적 최근에 지어진 호텔답게 시설이 현대적이고 관리 상태도 좋아 보였다.", source: "네이버 블로그 gsydat", date: "2026-10-16", url: "https://m.blog.naver.com/gsydat/224444204201" },
-          { tag: "장점", text: "보통 호텔 라운지는 노키즈존으로 운영이 되어 늘 라운지 이용 가능한 패키지는 예약을 못했었거든요. 근데, #괌츠바키호텔 은 아이도 라운지 입장이 가능해서 너무 좋았어요!", source: "네이버 블로그 밀동이네", date: "2026-06-02", url: "https://m.blog.naver.com/audrey0210/224304226026" },
-          { tag: "장점", text: "Friendly, exceptional staff, very helpful. Beautiful view of the ocean. Decent parking. Close enough to Tumon by car or bus, but far enough away not to deal with the hustle and bustle of crowds.", source: "부킹닷컴 Alexander (Guam)", date: "2026-12 열람", url: "https://www.booking.com/hotel/gu/the-tsubaki-tower.html" },
-          { tag: "단점/주의", text: "반면 츠바키타워는 시내에서 조금 떨어져 있다. 조용하고 여유로운 분위기는 좋지만, 밖으로 자주 나갈 계획이라면 조금 불편할 수 있다.", source: "네이버 블로그 gsydat", date: "2026-10-16", url: "https://m.blog.naver.com/gsydat/224444204201" },
-          { tag: "단점/주의", text: "라운지의 단점이 딱 하나 있다면, 에어컨 바람이 너무 세서 추웠어요. 아이가 걸칠 수 있는 가디건이나 외투는 꼭 챙겨 가셔야해요.", source: "네이버 블로그 밀동이네", date: "2026-06-02", url: "https://m.blog.naver.com/audrey0210/224304226026" },
-          { tag: "만 5세 팁", text: "키즈 풀은 인티니티 풀 옆쪽으로 위치하고 수심은 50cm 입니다. 아이들은 꽤 있었지만 키즈풀을 이용하는 모습은 거의 보지 못한 것 같습니다ㅎㅎ 대부분 구명조끼나 암튜브를 착용하고 부모님과 함께 인피니티풀에서 같이 놀더라고요.", source: "네이버 블로그 위니마니 셀로그", date: "2026-12-03", url: "https://m.blog.naver.com/winimani_log/224502760958" },
-          { tag: "만 5세 팁", text: "츠바키 그라운드 층(1층) 에 위치한 풀 안내데스크에 등록 후 손목밴드 받아서 착용필수! 괌에서 최장 슬라이드고 나름 스릴있고 재밌어서 저는 5번은 연속으로 탔어요!", source: "네이버 블로그 예니패밀리", date: "2025-08-14", url: "https://m.blog.naver.com/yenyfamily/223970241968" }
-        ]
+        "notes": "2+2 구성의 뒤 2박(휴양+미식 피날레)으로 가장 완성도가 높습니다. 렌터카를 이용하면 외곽 위치 단점이 거의 사라집니다.",
+        "quotes": [
+          {
+            "tag": "장점",
+            "text": "객실에 들어서자마자 가장 마음에 들었던 건 역시 깔끔한 내부. 괌에서 비교적 최근에 지어진 호텔답게 시설이 현대적이고 관리 상태도 좋아 보였다.",
+            "source": "네이버 블로그 gsydat",
+            "date": "2026-10-16",
+            "url": "https://m.blog.naver.com/gsydat/224444204201"
+          },
+          {
+            "tag": "장점",
+            "text": "보통 호텔 라운지는 노키즈존으로 운영이 되어 늘 라운지 이용 가능한 패키지는 예약을 못했었거든요. 근데, #괌츠바키호텔 은 아이도 라운지 입장이 가능해서 너무 좋았어요!",
+            "source": "네이버 블로그 밀동이네",
+            "date": "2026-06-02",
+            "url": "https://m.blog.naver.com/audrey0210/224304226026"
+          },
+          {
+            "tag": "장점",
+            "text": "Friendly, exceptional staff, very helpful. Beautiful view of the ocean. Decent parking. Close enough to Tumon by car or bus, but far enough away not to deal with the hustle and bustle of crowds.",
+            "source": "부킹닷컴 Alexander (Guam)",
+            "date": "2026-12 열람",
+            "url": "https://www.booking.com/hotel/gu/the-tsubaki-tower.html"
+          },
+          {
+            "tag": "단점/주의",
+            "text": "반면 츠바키타워는 시내에서 조금 떨어져 있다. 조용하고 여유로운 분위기는 좋지만, 밖으로 자주 나갈 계획이라면 조금 불편할 수 있다.",
+            "source": "네이버 블로그 gsydat",
+            "date": "2026-10-16",
+            "url": "https://m.blog.naver.com/gsydat/224444204201"
+          },
+          {
+            "tag": "단점/주의",
+            "text": "라운지의 단점이 딱 하나 있다면, 에어컨 바람이 너무 세서 추웠어요. 아이가 걸칠 수 있는 가디건이나 외투는 꼭 챙겨 가셔야해요.",
+            "source": "네이버 블로그 밀동이네",
+            "date": "2026-06-02",
+            "url": "https://m.blog.naver.com/audrey0210/224304226026"
+          },
+          {
+            "tag": "만 5세 팁",
+            "text": "키즈 풀은 인티니티 풀 옆쪽으로 위치하고 수심은 50cm 입니다. 아이들은 꽤 있었지만 키즈풀을 이용하는 모습은 거의 보지 못한 것 같습니다ㅎㅎ 대부분 구명조끼나 암튜브를 착용하고 부모님과 함께 인피니티풀에서 같이 놀더라고요.",
+            "source": "네이버 블로그 위니마니 셀로그",
+            "date": "2026-12-03",
+            "url": "https://m.blog.naver.com/winimani_log/224502760958"
+          },
+          {
+            "tag": "만 5세 팁",
+            "text": "츠바키 그라운드 층(1층) 에 위치한 풀 안내데스크에 등록 후 손목밴드 받아서 착용필수! 괌에서 최장 슬라이드고 나름 스릴있고 재밌어서 저는 5번은 연속으로 탔어요!",
+            "source": "네이버 블로그 예니패밀리",
+            "date": "2025-08-14",
+            "url": "https://m.blog.naver.com/yenyfamily/223970241968"
+          },
+          {
+            "tag": "장점",
+            "date": "2026-01-07",
+            "source": "네이버 블로그 베리미",
+            "text": "참고로 츠바키는 비교적 최근인 2020년에 오픈했고, 전 객실 오션뷰 & 발코니 포함이라 확실히 깨끗하고 쾌적하다.",
+            "url": "https://m.blog.naver.com/0413midn/224137350095"
+          },
+          {
+            "tag": "장점",
+            "date": "2026-12-08",
+            "source": "네이버 블로그 셰리",
+            "text": "다급하게 프런트에 병원 안내를 요청했는데 그때 직원분들이 보여주신 친절함이 아직도 기억에 남아요ㅠㅠ 응급실 바로 갈수있게 차량을 준비해주겠다하고 병원에 가게 되면 이동할 때 추울 수 있다며 타월과 물까지 가방에 챙겨서 준비해 주시더라고요!",
+            "url": "https://m.blog.naver.com/cherie824/224508166647"
+          },
+          {
+            "tag": "장점",
+            "date": "2024-02-08",
+            "source": "부킹닷컴 Jinafox (South Korea, 가족, 9.0)",
+            "text": "청결. 룸컨디션 최고입니다. 바닥이 마루로 되어 있어서인지, 먼지 없고 정말 쾌적했습니다. 알러지약을 달고 사는 저와 가족들 모두가 편안했습니다.",
+            "url": "https://www.booking.com/hotel/gu/the-tsubaki-tower.html#tab-reviews"
+          },
+          {
+            "tag": "단점/주의",
+            "date": "2025-07-16",
+            "source": "네이버 블로그 yeonn_home",
+            "text": "하지만 다음에 오게된다면 클럽룸은 예약하지 않을 것이다 메뉴가 매일매일 똑같았다. 소고기, 소고기스튜, 야끼소바, 윙봉구이, 치킨텐더, 샐러드류, 치즈류, 스낵류, 빵, 케잌, 과일 이렇게 매일매일 똑같이 제공된다.",
+            "url": "https://m.blog.naver.com/yeonn_home/223935375412"
+          },
+          {
+            "tag": "단점/주의",
+            "date": "2025-01-10",
+            "source": "부킹닷컴 Hyunji (South Korea, 가족, 8.0)",
+            "text": "쾌적한 객실, 친절한 서비스, 수영장이 번잡하지 않고 매우 여유롭습니다. 아침 조식시스템이 적응하기 어려웠고 번거로웠습니다.(직원들이 담아주는 식) 전용비치가 없어서 니코호텔을 통해 건비치를 이용할 수 있는점이 아쉬웠어요.",
+            "url": "https://www.booking.com/hotel/gu/the-tsubaki-tower.html#tab-reviews"
+          },
+          {
+            "tag": "단점/주의",
+            "date": "2025-12-07",
+            "source": "부킹닷컴 Lundia (United States, 10)",
+            "text": "The hotel was beautiful! Once you checkout at noon, you are no longer allowed to use the pool. (번역: 호텔은 아름다웠지만 정오 12시 체크아웃 이후에는 더 이상 수영장을 이용할 수 없습니다.)",
+            "url": "https://www.booking.com/hotel/gu/the-tsubaki-tower.html#tab-reviews"
+          },
+          {
+            "tag": "단점/주의",
+            "date": "2026-01-07",
+            "source": "네이버 블로그 베리미",
+            "text": "TV에서 유튜브와 넷플릭스를 지원하지 않는다는 점(아이폰 미러링은 되지만 몹시 불편)과 주차장이 생각보다 여유롭지 않다는 점. 금요일 저녁에는 주차 자리가 없어서 옆 닛코 호텔에 주차하고 걸어왔다.",
+            "url": "https://m.blog.naver.com/0413midn/224137350095"
+          },
+          {
+            "tag": "단점/주의",
+            "date": "2026-11-25",
+            "source": "네이버 블로그 지수",
+            "text": "츠바키에서도 건비치가 있지만 도보 7~8분이라는 점과 건비치는 투몬비치에 비해 산호초가 많아서 걷기가 힘들었어요. 조식은 주문을 해야 음식을 받을 수 있는 시스템이라 영어 울렁증이 있다면 조금은 힘들 수 있을 것 같아요.",
+            "url": "https://m.blog.naver.com/zl3020/224491060707"
+          },
+          {
+            "tag": "만 5세 팁",
+            "date": "2026-10-06",
+            "source": "네이버 블로그 오리는 두듕실",
+            "text": "츠바키 수영장은 8시부터 23시까지, 키즈풀은 8시부터 18시까지 이용 가능합니다. 투숙객은 아쿠아슈즈와 스노클링 장비, 유아 튜브 무료 대여가 가능해요. 다만 어른용 튜브는 1개뿐이라 따로 챙기시는 게 좋아요.",
+            "url": "https://m.blog.naver.com/mingzdaily/224433149733"
+          },
+          {
+            "tag": "만 5세 팁",
+            "date": "2026-12-08",
+            "source": "네이버 블로그 게으른 부지러너",
+            "text": "라운지 창가 자리는 에어컨 바람이 직빵이라 매우 춥다! 첫날 사진만 찍고 다음부터는 안쪽 좌석을 이용하자. 걸어서 5분 거리 닛코 호텔 로비 층에 물, 라면, 음료수, 간식, 맥주를 다 파는 알찬 상점이 있다.",
+            "url": "https://m.blog.naver.com/mj_3534/224509162298"
+          }
+        ],
+        "reviewSample": "네이버 블로그 11편 + 부킹닷컴 개별 11건 (누적 219건)"
       },
       {
-        id: "dusitthani",
-        name: "두짓타니 괌 리조트",
-        en: "Dusit Thani Guam Resort",
-        area: "투몬 중심가",
-        focus: true,
-        archetype: "위치 최강 올라운더 5성급",
-        bookingScore: 8.3,
-        bookingReviews: 319,
-        bookingSub: "위치 9.4 / 직원 8.8 / 편안함 8.7 / 청결 8.5 / 가성비 7.8",
-        bestPriceA: 628.38,
-        bestPriceB: 628.38,
-        bookingPriceA: 545,
-        bookingPriceB: 701,
-        recPriceA: 721.78,
-        recPriceB: 721.78,
-        recLabel: "프리미어 오션프론트 (조식 포함 Saver)",
-        promoTag: "Dusit Gold 무료 15% 할인",
-        urgent: false,
-        officialUrl: "https://www.dusit.com/dusitthani-guamresort/specialoffers/",
-        bookingUrl: "https://www.booking.com/hotel/gu/dusit-thani-guam-resort.html",
-        stats: { kids: 80, facility: 85, pool: 80, dining: 88, location: 98, relax: 88 },
-        statNotes: {
-          kids: "만 5세 이하 조식 무료, 두짓비치 풀 공유, 단 라운지 18시 이후 아동 제한",
-          facility: "전 객실 럭셔리 오션뷰, 다만 카펫 바닥 및 샤워실 문 하단 물 넘침 지적",
-          pool: "본관 풀은 그늘로 수온 차가움, 두짓비치 키즈풀/슬라이드 교차 이용 필수",
-          dining: "아쿠아 조식, 소이(태국식), 타시 그릴 등 내부 맛집 우수, 점심 선택지 제한",
-          location: "더 플라자 쇼핑몰 실내 직결, T갤러리아 및 투몬 맛집 도보 컷 1위",
-          relax: "파노라마 정면 오션뷰와 고급스러운 로비 분위기, 성수기 체크인 혼잡 유의"
+        "id": "dusitthani",
+        "name": "두짓타니 괌 리조트",
+        "en": "Dusit Thani Guam Resort",
+        "area": "투몬 중심가",
+        "focus": true,
+        "archetype": "위치 최강 올라운더 5성급",
+        "bookingScore": 8.3,
+        "bookingReviews": 319,
+        "bookingSub": "위치 9.4 / 직원 8.8 / 편안함 8.7 / 청결 8.5 / 가성비 7.8",
+        "bestPriceA": 628.38,
+        "bestPriceB": 628.38,
+        "bookingPriceA": 545,
+        "bookingPriceB": 701,
+        "recPriceA": 721.78,
+        "recPriceB": 721.78,
+        "recLabel": "프리미어 오션프론트 (조식 포함 Saver)",
+        "promoTag": "Dusit Gold 무료 15% 할인",
+        "urgent": false,
+        "officialUrl": "https://www.dusit.com/dusitthani-guamresort/specialoffers/",
+        "bookingUrl": "https://www.booking.com/hotel/gu/dusit-thani-guam-resort.html",
+        "stats": {
+          "kids": 80,
+          "facility": 85,
+          "pool": 80,
+          "dining": 88,
+          "location": 98,
+          "relax": 88
         },
-        priceRows: [
-          { room: "Deluxe Oceanfront (43㎡, 6~16층)", bookingA: "$545 선결제 / $701", bookingB: "$701 (조식 $866)", officialA: "미노출", officialB: "미노출", note: "Stay A만 부킹 파트너 선결제 특가" },
-          { room: "Premier Oceanfront (43㎡, 17~23층)", bookingA: "$594 선결제 / $839", bookingB: "$839 (조식 $1,022)", officialA: "$628.38", officialB: "$628.38", note: "공홈 Dusit Gold 15% Saver (조식 포함 $721.78)" },
-          { room: "Club Oceanfront (라운지+미니바 1회)", bookingA: "$1,099 (조식 $1,282)", bookingB: "$1,099 (조식 $1,282)", officialA: "$815.18", officialB: "$815.18", note: "공홈 Dusit Gold 조식 포함 $908.60 (최대 $373 절약)" }
+        "statNotes": {
+          "kids": "만 5세 이하 조식 무료, 두짓비치 풀 공유, 단 라운지 18시 이후 아동 제한",
+          "facility": "전 객실 럭셔리 오션뷰, 다만 카펫 바닥 및 샤워실 문 하단 물 넘침 지적",
+          "pool": "본관 풀은 그늘로 수온 차가움, 두짓비치 키즈풀/슬라이드 교차 이용 필수",
+          "dining": "아쿠아 조식, 소이(태국식), 타시 그릴 등 내부 맛집 우수, 점심 선택지 제한",
+          "location": "더 플라자/두짓 플레이스/ABC마트/비치인쉬림프 실내 직결, 투몬 도보 컷 1위 (2026.03 T갤러리아 종료)",
+          "relax": "파노라마 정면 오션뷰와 고급스러운 로비 분위기, 성수기 체크인 혼잡 유의"
+        },
+        "priceRows": [
+          {
+            "room": "Deluxe Oceanfront (43㎡, 6~16층)",
+            "bookingA": "$545 선결제 / $701",
+            "bookingB": "$701 (조식 $866)",
+            "officialA": "미노출",
+            "officialB": "미노출",
+            "note": "Stay A만 부킹 파트너 선결제 특가"
+          },
+          {
+            "room": "Premier Oceanfront (43㎡, 17~23층)",
+            "bookingA": "$594 선결제 / $839",
+            "bookingB": "$839 (조식 $1,022)",
+            "officialA": "$628.38",
+            "officialB": "$628.38",
+            "note": "공홈 Dusit Gold 15% Saver (조식 포함 $721.78)"
+          },
+          {
+            "room": "Club Oceanfront (라운지+미니바 1회)",
+            "bookingA": "$1,099 (조식 $1,282)",
+            "bookingB": "$1,099 (조식 $1,282)",
+            "officialA": "$815.18",
+            "officialB": "$815.18",
+            "note": "공홈 Dusit Gold 조식 포함 $908.60 (최대 $373 절약)"
+          }
         ],
-        promos: [
+        "promos": [
           "Dusit Gold 무료 가입 시 Saver 및 Flexible 요금 추가 15% 할인 + 호텔 내 식당/카페 10% 할인.",
           "공홈 취소 규정: 선결제 없음, 체크인 3일 전 18:00까지 무료 취소 (위약금 1박, 세금 11% 포함).",
           "Kids Breakfast On Us (~2027-04-30): 조식 포함 예약 시 만 6~11세 무료 (만 5세 이하 기존 무료).",
           "미해당: 심야 도착 1박 무료(4박 이상), Karera 패키지(3박 이상), USD 10 스파 바우처(2026-12-31 종료)."
         ],
-        pros: [
+        "pros": [
           "더 플라자 쇼핑몰 실내 통로 직결, T갤러리아 및 인기 맛집 도보 접근성 압도적 1위.",
           "자매 호텔 두짓비치 리조트 수영장(키즈풀, 슬라이드)과 무료 교차 이용 가능.",
           "아쿠아 뷔페, 소이(태국식), 타시 그릴 등 호텔 내 식사와 외부 맛집 탐방 모두 만족.",
           "공홈 Dusit Gold 15% 할인이 부킹닷컴보다 클럽룸 기준 최대 $373 저렴함."
         ],
-        cons: [
+        "cons": [
           "샤워실 문 하단 고무 마감이 없어 배수구 없는 세면대 쪽으로 물이 넘치는 구조.",
           "건물 그늘로 인해 두짓타니 본관 수영장 수온이 차게 느껴져 온수 자쿠지에 인파 집중.",
           "호텔 내 점심 영업 식당이 아쿠아와 타시 그릴 2곳뿐이라 선택지 제한적.",
           "트윈 베드가 높아 아이 낙상 우려가 있으며 요청 침대가드가 다소 헐거움."
         ],
-        tips: [
+        "tips": [
           "파이러트 베이 키즈클럽(만 5~12세, 반일 $45/전일 $85)은 1월 성수기에 조기 마감되므로 사전 예약 필수.",
           "두짓 클럽 라운지는 만 12세 미만 아동이 18:00까지만 입장 가능합니다(18~19시 성인 전용).",
           "물놀이는 햇볕이 잘 드는 두짓비치 풀과 번갈아 이용하고, 체크인 시 두짓 골드 식당 10% 할인을 챙기세요."
         ],
-        notes: "렌터카 유무와 무관하게 실패 없는 중심가 5성급입니다. 공홈 프리미어/클럽 Saver 예약이 부킹닷컴 대비 압도적으로 유리합니다.",
-        quotes: [
-          { tag: "장점", text: "두짓타니의 최대 장점은 역시 위치죠! 리조트가 쇼핑몰(더 플라자)과 바로 연결되어 있어서 아이들 데리고 밥 먹으러 식당에 가거나 쇼핑하기가 정말 편했어요.", source: "네이버 블로그 모먼트리", date: "2026-12-01", url: "https://m.blog.naver.com/dsmom98/224499033922" },
-          { tag: "장점", text: "두짓골드 가입하면 내부 식당, 카페 다 10프로 할인받을 수 있다! 이거 완전 큰 장점 중 하나였다.", source: "네이버 블로그 행복이 넘쳐나는 공간", date: "2025-01-07", url: "https://m.blog.naver.com/bliss_log/223717735808" },
-          { tag: "단점/주의", text: "욕실이 꽤 넓은 편이긴 한데, 샤워실과 세면대 사이 문 아래 고무 마감이 없어 샤워할 때 물이 고스란히 세면대 쪽으로 넘어간다...;;;; 그런데 세면대 쪽에는 배수구가 없어서 물바다가 됨....;;;", source: "네이버 블로그 또또맘의 소비백서", date: "2025-08-05", url: "https://m.blog.naver.com/ddoddo0407-/223960372527" },
-          { tag: "단점/주의", text: "점심에 리조트 내 레스토랑을 이용하고 싶었는데, 점심 영업을 하지 않더라고요. 점심영업은 수영장 옆에 있는 타시그릴과 조식당인 아쿠아 두 곳만 운영을 하더라구요. 리조트 내 점심은 선택지가 제한적이라 조금 불편했어요.", source: "네이버 블로그 꽁띠드 쏘니아", date: "2026-06-08", url: "https://m.blog.naver.com/comiyoun/224309467618" },
-          { tag: "만 5세 팁", text: "침대도 큰침대 두개! 문제는 조금 높아서 아이들 낙상우려 ㅠ 하여 바로 침대가드 요청했더니 가져다주시더라구요. 요렇게 침대에 베이비가드 설치 가능한데 문제는 겁나 헐거워서 이거 해도 저희 첫째는 계속 떨어지더라구요.", source: "네이버 블로그 갓생육아 갓생여행", date: "2025-12-21", url: "https://m.blog.naver.com/rinonmam/224117048511" },
-          { tag: "만 5세 팁", text: "두짓타니 수영장은 높은 리조트 건물에 가려져 그늘이 지는 편이라, 수영장 곳곳에 따뜻한 물이 나오는 자쿠지(온수풀) 쪽에 사람들이 많이 모여 있더라고요.", source: "네이버 블로그 모먼트리", date: "2026-12-01", url: "https://m.blog.naver.com/dsmom98/224499033922" }
-        ]
+        "notes": "렌터카 유무와 무관하게 실패 없는 중심가 5성급입니다. 공홈 프리미어/클럽 Saver 예약이 부킹닷컴 대비 압도적으로 유리합니다.",
+        "quotes": [
+          {
+            "tag": "장점",
+            "text": "두짓타니의 최대 장점은 역시 위치죠! 리조트가 쇼핑몰(더 플라자)과 바로 연결되어 있어서 아이들 데리고 밥 먹으러 식당에 가거나 쇼핑하기가 정말 편했어요.",
+            "source": "네이버 블로그 모먼트리",
+            "date": "2026-12-01",
+            "url": "https://m.blog.naver.com/dsmom98/224499033922"
+          },
+          {
+            "tag": "장점",
+            "text": "두짓골드 가입하면 내부 식당, 카페 다 10프로 할인받을 수 있다! 이거 완전 큰 장점 중 하나였다.",
+            "source": "네이버 블로그 행복이 넘쳐나는 공간",
+            "date": "2025-01-07",
+            "url": "https://m.blog.naver.com/bliss_log/223717735808"
+          },
+          {
+            "tag": "단점/주의",
+            "text": "욕실이 꽤 넓은 편이긴 한데, 샤워실과 세면대 사이 문 아래 고무 마감이 없어 샤워할 때 물이 고스란히 세면대 쪽으로 넘어간다...;;;; 그런데 세면대 쪽에는 배수구가 없어서 물바다가 됨....;;;",
+            "source": "네이버 블로그 또또맘의 소비백서",
+            "date": "2025-08-05",
+            "url": "https://m.blog.naver.com/ddoddo0407-/223960372527"
+          },
+          {
+            "tag": "단점/주의",
+            "text": "점심에 리조트 내 레스토랑을 이용하고 싶었는데, 점심 영업을 하지 않더라고요. 점심영업은 수영장 옆에 있는 타시그릴과 조식당인 아쿠아 두 곳만 운영을 하더라구요. 리조트 내 점심은 선택지가 제한적이라 조금 불편했어요.",
+            "source": "네이버 블로그 꽁띠드 쏘니아",
+            "date": "2026-06-08",
+            "url": "https://m.blog.naver.com/comiyoun/224309467618"
+          },
+          {
+            "tag": "만 5세 팁",
+            "text": "침대도 큰침대 두개! 문제는 조금 높아서 아이들 낙상우려 ㅠ 하여 바로 침대가드 요청했더니 가져다주시더라구요. 요렇게 침대에 베이비가드 설치 가능한데 문제는 겁나 헐거워서 이거 해도 저희 첫째는 계속 떨어지더라구요.",
+            "source": "네이버 블로그 갓생육아 갓생여행",
+            "date": "2025-12-21",
+            "url": "https://m.blog.naver.com/rinonmam/224117048511"
+          },
+          {
+            "tag": "만 5세 팁",
+            "text": "두짓타니 수영장은 높은 리조트 건물에 가려져 그늘이 지는 편이라, 수영장 곳곳에 따뜻한 물이 나오는 자쿠지(온수풀) 쪽에 사람들이 많이 모여 있더라고요.",
+            "source": "네이버 블로그 모먼트리",
+            "date": "2026-12-01",
+            "url": "https://m.blog.naver.com/dsmom98/224499033922"
+          },
+          {
+            "tag": "장점",
+            "date": "2026-11-22",
+            "source": "네이버 블로그 Little Days Journal",
+            "text": "두짓타니를 고른 가장 큰 이유예요. 1층에서 수영장 쪽으로 나가면 바로 투몬 비치로 이어져요. 아이와 모래놀이하고 잠깐 놀다 들어오기 정말 편했어요.",
+            "url": "https://m.blog.naver.com/littledaysjournal/224486484262"
+          },
+          {
+            "tag": "장점",
+            "date": "2025-08-08",
+            "source": "네이버 블로그 딩굴댕굴 굴러가는 하루",
+            "text": "두짓타니는 주차장이 넓고 좋았어요! 그리고 호텔 내부와 바로 연결되는 문이 있어서 비치인 쉬림프를 주차장을 통해 건물 안에서 바로 갈 수 있었어요. 그쪽 길로 가면 ABC마트도 빠르게 갈 수 있었어요.",
+            "url": "https://m.blog.naver.com/rlaskdud753/223963424409"
+          },
+          {
+            "tag": "단점/주의",
+            "date": "2026-06-11",
+            "source": "네이버 블로그 밀동이네",
+            "text": "두짓타니 호텔에서 가장 아쉬웠던 건 샤워실에서 샤워를 하고 나면 밖으로 물이 샌다는 거였어요. 직원한테 물어보니 두짓타니 호텔 전 객실이 물이 샌다고 하더라고요. 나름 5성급 호텔인데 이런 시설 관리는 좀 아쉽더라고요.",
+            "url": "https://m.blog.naver.com/audrey0210/224312419742"
+          },
+          {
+            "tag": "단점/주의",
+            "date": "2025-12-19",
+            "source": "네이버 블로그 오드리하루",
+            "text": "3시가 넘었는데도 청소가 아직이라면서 라운지에서 좀 기다려야 한다길래 알겠다 했어요. 미안하다며 웰컴드링크 2잔이랑 푸드 2가지 주더라고요. 주변을 둘러보니 다 저희보다 먼저 체크인한 사람들, 여긴 약간 체크인이 느린 것 같더라고요.",
+            "url": "https://m.blog.naver.com/bbalgani81/224113996299"
+          },
+          {
+            "tag": "단점/주의",
+            "date": "2025-08-05",
+            "source": "부킹닷컴 Steve (South Korea, 가족, 9.0)",
+            "text": "투몬비치 중앙에 위치함. 주변 인프라가 매우 좋음. 쇼핑, 먹을 것 충분함. 다만 다소 연식이 느껴져서 5성급에도 아쉬움이 있음. 바닥 청결상태가 아쉬움.(흰 양말 신으면 까매짐, 끈끈함도 있었음)",
+            "url": "https://www.booking.com/hotel/gu/dusit-thani-guam-resort.html#tab-reviews"
+          },
+          {
+            "tag": "단점/주의",
+            "date": "2025-07-20",
+            "source": "부킹닷컴 Jihye (South Korea, 가족, 9.0)",
+            "text": "깨끗하고 무엇보다 위치가 최고! 비치와 수영장 연결된 것도 너무 좋았다. 다만 방음에 취약하고 엘리베이터 시스템이 조금 이상함. 가까운 층에 있던 게 먼저 오지 않고 엉뚱한 게 온다든가 등등.",
+            "url": "https://www.booking.com/hotel/gu/dusit-thani-guam-resort.html#tab-reviews"
+          },
+          {
+            "tag": "단점/주의",
+            "date": "2026-04-30",
+            "source": "부킹닷컴 Taeyoung (South Korea, 가족, 1.0)",
+            "text": "추가 베딩을 전화로 두 번 직접 프론트 가서 두 번 요청했는데도 주지 않음. 시스템이 돌아가고 있지 않음. 객실에 먼지가 너무 많아서 잠 자고 나면 목이 아픔.",
+            "url": "https://www.booking.com/hotel/gu/dusit-thani-guam-resort.html#tab-reviews"
+          },
+          {
+            "tag": "단점/주의",
+            "date": "2026-06-16",
+            "source": "부킹닷컴 Marluces (Guam, 9.0)",
+            "text": "Nice clean place, although wear and tear seen in the bathroom. (번역: 전반적으로 깔끔하고 좋은 곳이지만 욕실에 사용감과 노후감이 보입니다.)",
+            "url": "https://www.booking.com/hotel/gu/dusit-thani-guam-resort.html#tab-reviews"
+          },
+          {
+            "tag": "만 5세 팁",
+            "date": "2026-11-17",
+            "source": "네이버 블로그 Super Duper Days",
+            "text": "대상 연령: 만 5세 ~ 만 12세 어린이. 만 5세 생일이 지나야 단독 입장이 가능하며, 만 4세 이하 유아는 보호자 동반 여부와 관계없이 프로그램 이용이 제한됩니다.",
+            "url": "https://m.blog.naver.com/dadu1234/224480360587"
+          },
+          {
+            "tag": "만 5세 팁",
+            "date": "2026-11-12",
+            "source": "네이버 블로그 Super Duper Days",
+            "text": "30층 클럽 라운지 칵테일 아워는 오후 4시부터 6시까지는 키즈 입장 가능하고 6시부터 7시까지는 노키즈 존으로 운영됩니다. 이렇게 시간 구분해놓으니 좋네요.",
+            "url": "https://m.blog.naver.com/dadu1234/224474550290"
+          }
+        ],
+        "reviewSample": "네이버 블로그 13편 + 부킹닷컴 개별 20건+ (누적 319건)"
       },
       {
-        id: "hyatt",
-        name: "하얏트 리젠시 괌",
-        en: "Hyatt Regency Guam",
-        area: "투몬 중심 해변",
-        focus: true,
-        archetype: "정원형 풀과 해변 스노클링 강자",
-        bookingScore: 8.2,
-        bookingReviews: 253,
-        bookingSub: "위치 9.2 (가족 9.5) / 직원 8.8 / 시설 8.4 / 청결 8.4",
-        bestPriceA: 497.28,
-        bestPriceB: 515.04,
-        bookingPriceA: 579,
-        bookingPriceB: 579,
-        recPriceA: 657.12,
-        recPriceB: 657.12,
-        recLabel: "디럭스 키즈프렌들리 (63㎡, 놀이공간)",
-        promoTag: "World of Hyatt 20% 할인",
-        urgent: false,
-        officialUrl: "https://www.hyatt.com/hyatt-regency/en-US/guamh-hyatt-regency-guam",
-        bookingUrl: "https://www.booking.com/hotel/gu/hyatt-regency-guam.html",
-        stats: { kids: 86, facility: 74, pool: 87, dining: 82, location: 93, relax: 84 },
-        statNotes: {
-          kids: "만 12세 이하 무료, 롤어웨이 베드 무료, 실내 키즈 라운지 무료, 얕은 비치",
-          facility: "리노베이션 클럽룸은 마루바닥이나 가구/타일 연식 및 습기, 욕조 샤워기 부재",
-          pool: "열대 정원 4개 풀 + 워터슬라이드 2종 + 투몬 비치 직결 스노클링",
-          dining: "카페 키친 한식/일식 조식 우수, 리젠시 클럽 3박 이상 시 메뉴 단조로움",
-          location: "투몬 비치 직결 및 시내 도보 5~10분, 셀프 주차 무료",
-          relax: "울창한 야자수 정원 뷰와 여유로운 리조트 감성, 친절한 직원 응대"
+        "id": "hyatt",
+        "name": "하얏트 리젠시 괌",
+        "en": "Hyatt Regency Guam",
+        "area": "투몬 중심 해변",
+        "focus": true,
+        "archetype": "정원형 풀과 해변 스노클링 강자",
+        "bookingScore": 8.2,
+        "bookingReviews": 253,
+        "bookingSub": "위치 9.2 (가족 9.5) / 직원 8.8 / 시설 8.4 / 청결 8.4",
+        "bestPriceA": 497.28,
+        "bestPriceB": 515.04,
+        "bookingPriceA": 579,
+        "bookingPriceB": 579,
+        "recPriceA": 657.12,
+        "recPriceB": 657.12,
+        "recLabel": "디럭스 키즈프렌들리 (63㎡, 놀이공간)",
+        "promoTag": "World of Hyatt 20% 할인",
+        "urgent": false,
+        "officialUrl": "https://www.hyatt.com/hyatt-regency/en-US/guamh-hyatt-regency-guam",
+        "bookingUrl": "https://www.booking.com/hotel/gu/hyatt-regency-guam.html",
+        "stats": {
+          "kids": 86,
+          "facility": 74,
+          "pool": 87,
+          "dining": 82,
+          "location": 93,
+          "relax": 84
         },
-        priceRows: [
-          { room: "Ocean View (44㎡, Stay A 최저)", bookingA: "$622 (현장) / $750 (조식)", bookingB: "$750 (조식)", officialA: "$497.28", officialB: "$621.60 (정가)", note: "공홈 Members Save More 20% (Stay B 미오픈)" },
-          { room: "Ocean Front (44㎡)", bookingA: "$579 (사전) / $773 (조식)", bookingB: "$579 (사전) / $773 (조식)", officialA: "$515.04", officialB: "$515.04", note: "공홈 20% 할인, 3일 전 23:59 무료취소" },
-          { room: "Ocean Front Deluxe (51㎡ 리노베이션)", bookingA: "$659 (사전)", bookingB: "$659 (사전)", officialA: "$586.08", officialB: "$586.08", note: "공홈 20% 할인 (정가 $732.60)" },
-          { room: "Deluxe Kids Friendly (63㎡)", bookingA: "$739 (사전)", bookingB: "$739 (사전)", officialA: "$657.12", officialB: "$657.12", note: "추가 싱글베드+놀이공간+웰컴 쿠키" },
-          { room: "Regency Club Access (44㎡)", bookingA: "$819 (사전)", bookingB: "$820 (사전)", officialA: "$728.16", officialB: "$730.38", note: "공홈 20% 할인, 컨티넨탈 조식+이브닝 칵테일" }
+        "statNotes": {
+          "kids": "만 12세 이하 무료, 롤어웨이 베드 무료, 실내 키즈 라운지 무료, 얕은 비치",
+          "facility": "리노베이션 클럽룸은 마루바닥이나 가구/타일 연식 및 습기, 욕조 샤워기 부재",
+          "pool": "열대 정원 4개 풀 + 워터슬라이드 2종 + 투몬 비치 직결 스노클링",
+          "dining": "카페 키친 한식/일식 조식 우수, 리젠시 클럽 3박 이상 시 메뉴 단조로움",
+          "location": "투몬 중심 도보 5분, 투몬 비치 직결, 돈키호테 무료 셔틀 및 투어 픽업 최상",
+          "relax": "울창한 야자수 정원 뷰와 여유로운 리조트 감성, 친절한 직원 응대"
+        },
+        "priceRows": [
+          {
+            "room": "Ocean View (44㎡, Stay A 최저)",
+            "bookingA": "$622 (현장) / $750 (조식)",
+            "bookingB": "$750 (조식)",
+            "officialA": "$497.28",
+            "officialB": "$621.60 (정가)",
+            "note": "공홈 Members Save More 20% (Stay B 미오픈)"
+          },
+          {
+            "room": "Ocean Front (44㎡)",
+            "bookingA": "$579 (사전) / $773 (조식)",
+            "bookingB": "$579 (사전) / $773 (조식)",
+            "officialA": "$515.04",
+            "officialB": "$515.04",
+            "note": "공홈 20% 할인, 3일 전 23:59 무료취소"
+          },
+          {
+            "room": "Ocean Front Deluxe (51㎡ 리노베이션)",
+            "bookingA": "$659 (사전)",
+            "bookingB": "$659 (사전)",
+            "officialA": "$586.08",
+            "officialB": "$586.08",
+            "note": "공홈 20% 할인 (정가 $732.60)"
+          },
+          {
+            "room": "Deluxe Kids Friendly (63㎡)",
+            "bookingA": "$739 (사전)",
+            "bookingB": "$739 (사전)",
+            "officialA": "$657.12",
+            "officialB": "$657.12",
+            "note": "추가 싱글베드+놀이공간+웰컴 쿠키"
+          },
+          {
+            "room": "Regency Club Access (44㎡)",
+            "bookingA": "$819 (사전)",
+            "bookingB": "$820 (사전)",
+            "officialA": "$728.16",
+            "officialB": "$730.38",
+            "note": "공홈 20% 할인, 컨티넨탈 조식+이브닝 칵테일"
+          }
         ],
-        promos: [
+        "promos": [
           "World of Hyatt 무료 가입 시 Members Save More 20% 할인 (예약 시 1박 보증금, 체크인 3일 전 23:59까지 무료취소).",
           "리조트 피 $0, 셀프 주차 무료, 롤어웨이 엑스트라베드 무료, 만 12세 이하 동반 투숙 무료.",
           "일회용 생수 미제공(정수 스테이션 이용). Fall Into Winter 코드(78448)는 1/13~17 미오픈 확인."
         ],
-        pros: [
+        "pros": [
           "투몬 비치 중에서도 얕은 구간이 길고 모래가 고워 만 5세 바다놀이 및 스노클링 최상.",
           "울창한 열대 정원 속 4개 수영장과 워터슬라이드 2개(파란색 긴/회색 짧은) 구성.",
           "리노베이션/클럽 객실은 마루바닥이라 알러지나 맨발 활동 아이에게 쾌적함.",
           "두짓타니와 가까워 2+2 이동 시 짐 옮기는 스트레스가 거의 없음."
         ],
-        cons: [
+        "cons": [
           "욕조와 샤워실이 분리되어 있고 욕조에 샤워기가 없어 아이 탕목욕 후 이동해서 헹궈야 함.",
           "샤워부스 아래 틈새로 물이 튀며, 객실 습도가 높아 제습기 가동 소음이 발생할 수 있음.",
           "가구 톤, 욕실 타일, 마감재 등에서 오래된 클래식 호텔 연식이 느껴짐.",
           "부킹닷컴 요약상 하우스키핑 지연과 과도한 에어컨 냉방 지적 존재."
         ],
-        tips: [
+        "tips": [
           "파란색 긴 슬라이드는 가드 상주(느림), 회색 짧은 슬라이드는 가드 없고 수심이 깊어 부모 대기 필수.",
           "신장 130cm 미만 구명조끼 필수(리조트 센터 무료 대여), 해변 산호 조각 때문에 아쿠아슈즈 필수.",
           "이메일(guam.regency@hyatt.com)로 제습기, 고층, 아기침대를 사전 요청해 두면 편합니다."
         ],
-        notes: "아내분 희망 조합 중 만 5세 물놀이(슬라이드+투몬 비치 직결) 면에서 롯데보다 확실히 안전하고 만족도가 높습니다.",
-        quotes: [
-          { tag: "장점", text: "하얏트 앞 바다는 아이들과 놀기에 정말 좋은 편이었어요. 멀리 걸어 들어가도 생각보다 얕은 구간이 길게 이어지고 물도 맑아서 스노클링하기에도 괜찮았습니다.", source: "네이버 블로그 ESTJ 워킹맘의 육아, 여행", date: "2026-07-26", url: "https://m.blog.naver.com/with_nunnu/224354202525" },
-          { tag: "장점", text: "하얏트는 바닥에 카펫이 아니라 알러지에 취약한 나에게 넘나 고마운 곳. 수영장도 넓고 꽤 놀기 좋다. 투몬비치 중에서도 고운 모래가 있어 아이들 놀기에 딱인 비치 이용이 자유롭고 시내 걸어다니기도 딱 좋다.", source: "네이버 블로그 개포동 열정 맘", date: "2026-02-14", url: "https://m.blog.naver.com/stellatwins/224184048114" },
-          { tag: "단점/주의", text: "다만 샤워부스 아래쪽에 약간 틈이 있어서 샤워 후에는 물이 바닥으로 많이 튀는 편이었어요. 그래서 샤워 후에는 수건을 바닥에 깔아두고 사용했는데, 이렇게만 해도 미끄럽지 않게 충분히 커버 가능했습니다.", source: "네이버 블로그 여행, 그리고 백희", date: "2026-03-24", url: "https://m.blog.naver.com/beckywin/224227472939" },
-          { tag: "단점/주의", text: "욕조와 샤워실이 분리되어 있었다. 그래서 욕조에는 샤워기가 따로 없었는데 아이들을 탕목욕시키고 욕조에서 바로 헹궈서 나가면 좋을텐데 샤워기가 없어서 샤워실로 이동하여 헹군 후 마무리를 해야한다는 점!", source: "네이버 블로그 Happy in your smiLe :)", date: "2026-12-04", url: "https://m.blog.naver.com/16273452619/224503373252" },
-          { tag: "단점/주의", text: "가구 톤이나 욕실 타일, 마감재 등에서 '아, 여기가 오래된 호텔이구나' 싶어요. 특히 괌 특유의 습한 날씨와 카펫 바닥이 만나 룸에 처음 들어갔을 때 살짝 꿉꿉한 냄새가 올라옵니다.", source: "네이버 블로그 2트래블 (참고: 리노베이션 객실은 마루)", date: "2026-12-09", url: "https://m.blog.naver.com/niceday_2/224510174634" },
-          { tag: "만 5세 팁", text: "메인풀 왼쪽에 있는 파란색 슬라이드(왼쪽사진)는 안전 가드가 지키고 있어서 앉아서 내려와야 하고 좀 느리게 내려오더라구요. 메인풀에서 왼쪽으로 좀 더 가면 있는 작은 회색 슬라이드(오른쪽사진)은 짧아서 그런지 안전 가드는 따로 없었어요.", source: "네이버 블로그 여행, 그리고 백희", date: "2026-02-22", url: "https://m.blog.naver.com/beckywin/224191230816" }
-        ]
+        "notes": "아내분 희망 조합 중 만 5세 물놀이(슬라이드+투몬 비치 직결) 면에서 롯데보다 확실히 안전하고 만족도가 높습니다.",
+        "quotes": [
+          {
+            "tag": "장점",
+            "text": "하얏트 앞 바다는 아이들과 놀기에 정말 좋은 편이었어요. 멀리 걸어 들어가도 생각보다 얕은 구간이 길게 이어지고 물도 맑아서 스노클링하기에도 괜찮았습니다.",
+            "source": "네이버 블로그 ESTJ 워킹맘의 육아, 여행",
+            "date": "2026-07-26",
+            "url": "https://m.blog.naver.com/with_nunnu/224354202525"
+          },
+          {
+            "tag": "장점",
+            "text": "하얏트는 바닥에 카펫이 아니라 알러지에 취약한 나에게 넘나 고마운 곳. 수영장도 넓고 꽤 놀기 좋다. 투몬비치 중에서도 고운 모래가 있어 아이들 놀기에 딱인 비치 이용이 자유롭고 시내 걸어다니기도 딱 좋다.",
+            "source": "네이버 블로그 개포동 열정 맘",
+            "date": "2026-02-14",
+            "url": "https://m.blog.naver.com/stellatwins/224184048114"
+          },
+          {
+            "tag": "단점/주의",
+            "text": "다만 샤워부스 아래쪽에 약간 틈이 있어서 샤워 후에는 물이 바닥으로 많이 튀는 편이었어요. 그래서 샤워 후에는 수건을 바닥에 깔아두고 사용했는데, 이렇게만 해도 미끄럽지 않게 충분히 커버 가능했습니다.",
+            "source": "네이버 블로그 여행, 그리고 백희",
+            "date": "2026-03-24",
+            "url": "https://m.blog.naver.com/beckywin/224227472939"
+          },
+          {
+            "tag": "단점/주의",
+            "text": "욕조와 샤워실이 분리되어 있었다. 그래서 욕조에는 샤워기가 따로 없었는데 아이들을 탕목욕시키고 욕조에서 바로 헹궈서 나가면 좋을텐데 샤워기가 없어서 샤워실로 이동하여 헹군 후 마무리를 해야한다는 점!",
+            "source": "네이버 블로그 Happy in your smiLe :)",
+            "date": "2026-12-04",
+            "url": "https://m.blog.naver.com/16273452619/224503373252"
+          },
+          {
+            "tag": "단점/주의",
+            "text": "가구 톤이나 욕실 타일, 마감재 등에서 '아, 여기가 오래된 호텔이구나' 싶어요. 특히 괌 특유의 습한 날씨와 카펫 바닥이 만나 룸에 처음 들어갔을 때 살짝 꿉꿉한 냄새가 올라옵니다.",
+            "source": "네이버 블로그 2트래블 (참고: 리노베이션 객실은 마루)",
+            "date": "2026-12-09",
+            "url": "https://m.blog.naver.com/niceday_2/224510174634"
+          },
+          {
+            "tag": "만 5세 팁",
+            "text": "메인풀 왼쪽에 있는 파란색 슬라이드(왼쪽사진)는 안전 가드가 지키고 있어서 앉아서 내려와야 하고 좀 느리게 내려오더라구요. 메인풀에서 왼쪽으로 좀 더 가면 있는 작은 회색 슬라이드(오른쪽사진)은 짧아서 그런지 안전 가드는 따로 없었어요.",
+            "source": "네이버 블로그 여행, 그리고 백희",
+            "date": "2026-02-22",
+            "url": "https://m.blog.naver.com/beckywin/224191230816"
+          },
+          {
+            "tag": "장점",
+            "date": "2026-10-17",
+            "source": "네이버 블로그 엘리",
+            "text": "두짓타니는 카펫 바닥이었지만 하얏트 바닥은 마룻바닥이라 너무 좋았어요!!",
+            "url": "https://m.blog.naver.com/elena912/224444772577"
+          },
+          {
+            "tag": "장점",
+            "date": "2026-11-03",
+            "source": "네이버 블로그 Merry J",
+            "text": "마지막 날 식당 이용으로 두짓타니를 들어가봤는데, 로비나 수영장이 깔끔하긴 하지만 수영장 크기는 하얏트가 훨씬 더 컸어요.",
+            "url": "https://m.blog.naver.com/mjmjmj00/224463463159"
+          },
+          {
+            "tag": "장점",
+            "date": "2024-04-30",
+            "source": "부킹닷컴 Hyeon (South Korea, 가족, 8.0)",
+            "text": "7세 아이가 풀장을 너무 좋아했습니다. 바로 나가면 바다가 있는데도 풀장에서만 놀았습니다. 숙소가 넓고 깨끗했으며, 특히 룸이 카페트가 아닌 마룻바닥인 점이 마음에 들었습니다.",
+            "url": "https://www.booking.com/hotel/gu/hyatt-regency-guam.html#tab-reviews"
+          },
+          {
+            "tag": "단점/주의",
+            "date": "2025-05-30",
+            "source": "네이버 블로그 동구리",
+            "text": "첫째 날 밤에 침대 헤드 부분에서 개미가 떼지어 나왔고, 수질이 안 좋을 것 같아서 면세점에서 샤워 필터 사서 끼웠는데 이틀 만에 황토색이 되었다. 다들 필터 가져오세요 무조건!",
+            "url": "https://m.blog.naver.com/dongguri_0220/223883193759"
+          },
+          {
+            "tag": "단점/주의",
+            "date": "2026-04-29",
+            "source": "네이버 블로그 새싹록",
+            "text": "4인 가족이 투숙하기에는 침대가 작음. 호텔 앞 바다에 점점 녹조가 생기는 게 매년 느껴짐(19년, 24년, 25년 다 다른 느낌).",
+            "url": "https://m.blog.naver.com/greenshoot_jin/224268606523"
+          },
+          {
+            "tag": "단점/주의",
+            "date": "2026-11-07",
+            "source": "부킹닷컴 Gwi (South Korea, 8.0)",
+            "text": "수영장 옆에 연못에서 두꺼비가 밤낮으로 울어댑니다. 특히 밤에는 너무 시끄러워서 수면을 방해합니다.",
+            "url": "https://www.booking.com/hotel/gu/hyatt-regency-guam.html#tab-reviews"
+          },
+          {
+            "tag": "단점/주의",
+            "date": "2026-05-26",
+            "source": "부킹닷컴 Dan (Guam, 7.0)",
+            "text": "The only real issue I had was the ac in 427 it wasn't cold as 428 or 1107. They did mention that these rooms were not renovated like the top floors. (번역: 4층 비리뉴얼 객실 427호 에어컨이 고층 1107호만큼 시원하지 않았습니다.)",
+            "url": "https://www.booking.com/hotel/gu/hyatt-regency-guam.html#tab-reviews"
+          },
+          {
+            "tag": "단점/주의",
+            "date": "2026-03-22",
+            "source": "부킹닷컴 Joncam (United States, 가족, 9.0)",
+            "text": "Location and pools were the best part of my trip. The queen beds and pillow could be better. Pillows deflate and become thin. (번역: 위치와 수영장은 최고였지만 퀸베드와 베개가 금방 꺼져서 추가 베개를 요청해야 했습니다.)",
+            "url": "https://www.booking.com/hotel/gu/hyatt-regency-guam.html#tab-reviews"
+          },
+          {
+            "tag": "만 5세 팁",
+            "date": "2026-12-11",
+            "source": "네이버 블로그 송맹구",
+            "text": "카페 키친 조식 가격: 35.2달러(어른, 만 13~17세), 17.6달러(만 6~12세), 만 5세 이하 무료.",
+            "url": "https://m.blog.naver.com/kisssjm/224511965520"
+          },
+          {
+            "tag": "만 5세 팁",
+            "date": "2026-12-08",
+            "source": "네이버 블로그 김찌미",
+            "text": "하얏트 리젠시 괌의 키즈 프로그램은 위탁형이 아니라 보호자와 함께하는 체험형이에요. 실내 놀이방(키즈 라운지)은 매일 09:00~17:00, 객실 키카드 태그 후 무료로 들어갈 수 있어요.",
+            "url": "https://m.blog.naver.com/nosmoments/224508848159"
+          }
+        ],
+        "reviewSample": "네이버 블로그 14편 + 부킹닷컴 개별 16건 (누적 253건)"
       },
       {
-        id: "hoshino",
-        name: "호시노 리조나레 괌",
-        en: "Hoshino Resorts RISONARE Guam",
-        area: "타무닝 (아가냐 베이)",
-        focus: false,
-        archetype: "한산한 대형 워터파크 가족형",
-        bookingScore: 7.7,
-        bookingReviews: 153,
-        bookingSub: "직원 8.9 / 위치 7.9 / 청결 7.8 / 시설 7.6",
-        bestPriceA: 592,
-        bestPriceB: 592,
-        bookingPriceA: 713,
-        bookingPriceB: 713,
-        recPriceA: 728,
-        recPriceB: 728,
-        recLabel: "타워 디럭스 오션프론트 (뷰바스+해피아워+조식)",
-        promoTag: "공홈 무료 공항셔틀 + 아동 조식 무료",
-        urgent: false,
-        officialUrl: "https://hoshinoresorts.com/en/hotels/risonareguam/",
-        bookingUrl: "https://www.booking.com/hotel/gu/risonare-guam.html",
-        stats: { kids: 91, facility: 78, pool: 96, dining: 80, location: 64, relax: 82 },
-        statNotes: {
-          kids: "30cm 키즈풀, 별도 어린이 뷔페, 공홈 예약 시 만 11세 이하 조식/워터파크 무료",
-          facility: "타워동(마루+뷰바스) 우수하나 윙동은 1992년 구 온워드 카펫/연식 뚜렷",
-          pool: "괌 유일 파도풀, 360m 유수풀, 만타 슬라이드 (PIC 대비 대기 거의 없음)",
-          dining: "2026년 CHOCHO 리뉴얼, 일식 비중 높고 키즈 뷔페 강점, 타워동 해피아워",
-          location: "투몬 시내 6km 외곽(차량 10~15분), 주변 번화가 없음, GPO 무료 셔틀",
-          relax: "한적한 워터파크와 타워동 오션뷰 욕조(뷰바스) 만족도 높음"
+        "id": "hoshino",
+        "name": "호시노 리조나레 괌",
+        "en": "Hoshino Resorts RISONARE Guam",
+        "area": "타무닝 (아가냐 베이)",
+        "focus": false,
+        "archetype": "한산한 대형 워터파크 가족형",
+        "bookingScore": 7.7,
+        "bookingReviews": 153,
+        "bookingSub": "직원 8.9 / 위치 7.9 / 청결 7.8 / 시설 7.6",
+        "bestPriceA": 592,
+        "bestPriceB": 592,
+        "bookingPriceA": 713,
+        "bookingPriceB": 713,
+        "recPriceA": 728,
+        "recPriceB": 728,
+        "recLabel": "타워 디럭스 오션프론트 (뷰바스+해피아워+조식)",
+        "promoTag": "공홈 무료 공항셔틀 + 아동 조식 무료",
+        "urgent": false,
+        "officialUrl": "https://hoshinoresorts.com/en/hotels/risonareguam/",
+        "bookingUrl": "https://www.booking.com/hotel/gu/risonare-guam.html",
+        "stats": {
+          "kids": 91,
+          "facility": 78,
+          "pool": 96,
+          "dining": 80,
+          "location": 64,
+          "relax": 82
         },
-        priceRows: [
-          { room: "Premier (윙동 44㎡, 카펫)", bookingA: "$713 (룸온리)", bookingB: "$713 (룸온리)", officialA: "$592~$708", officialB: "$592~$708", note: "공홈 얼리체크인(환불불가) $592 / 15% 할인 $600 / 정가 $708 (조식3인+셔틀)" },
-          { room: "Premier Ocean Front (윙동 44㎡)", bookingA: "별도 확인", bookingB: "별도 확인", officialA: "$660~$804", officialB: "$660~$804", note: "해피아워 미포함, 공홈 조식 포함" },
-          { room: "Deluxe Ocean Front (타워동 45㎡)", bookingA: "별도 확인", bookingB: "별도 확인", officialA: "$728~$900", officialB: "$728~$900", note: "마루바닥+뷰바스+해피아워(16:30~19:30)+조식3인" },
-          { room: "Executive Ocean Front (타워동 45㎡)", bookingA: "별도 확인", bookingB: "별도 확인", officialA: "매진", officialB: "$844~$1,068", note: "2018 리노베이션, Stay B 잔여 1실" }
+        "statNotes": {
+          "kids": "30cm 키즈풀, 별도 어린이 뷔페, 공홈 예약 시 만 11세 이하 조식/워터파크 무료",
+          "facility": "타워동(마루+뷰바스) 우수하나 윙동은 1992년 구 온워드 카펫/연식 뚜렷",
+          "pool": "유일한 파도풀, 360m 유수풀, 30cm 키즈풀, 평일 대기 없음 (만타 122cm 제한, 야간 불가)",
+          "dining": "2026년 CHOCHO 리뉴얼, 일식 비중 높고 키즈 뷔페 강점, 타워동 해피아워",
+          "location": "투몬 시내 6km 외곽(차량 10~15분), 주변 번화가 없음, GPO 무료 셔틀",
+          "relax": "한적한 워터파크와 타워동 오션뷰 욕조(뷰바스) 만족도 높음"
+        },
+        "priceRows": [
+          {
+            "room": "Premier (윙동 44㎡, 카펫)",
+            "bookingA": "$713 (룸온리)",
+            "bookingB": "$713 (룸온리)",
+            "officialA": "$592~$708",
+            "officialB": "$592~$708",
+            "note": "공홈 얼리체크인(환불불가) $592 / 15% 할인 $600 / 정가 $708 (조식3인+셔틀)"
+          },
+          {
+            "room": "Premier Ocean Front (윙동 44㎡)",
+            "bookingA": "별도 확인",
+            "bookingB": "별도 확인",
+            "officialA": "$660~$804",
+            "officialB": "$660~$804",
+            "note": "해피아워 미포함, 공홈 조식 포함"
+          },
+          {
+            "room": "Deluxe Ocean Front (타워동 45㎡)",
+            "bookingA": "별도 확인",
+            "bookingB": "별도 확인",
+            "officialA": "$728~$900",
+            "officialB": "$728~$900",
+            "note": "마루바닥+뷰바스+해피아워(16:30~19:30)+조식3인"
+          },
+          {
+            "room": "Executive Ocean Front (타워동 45㎡)",
+            "bookingA": "별도 확인",
+            "bookingB": "별도 확인",
+            "officialA": "매진",
+            "officialB": "$844~$1,068",
+            "note": "2018 리노베이션, Stay B 잔여 1실"
+          }
         ],
-        promos: [
+        "promos": [
           "공홈 예약 전용 15종 무료 혜택: 무료 공항 셔틀(야간편 포함), GPO 셔틀, 워터파크/튜브/구명조끼 무료.",
           "공홈 명시: 만 11세 이하 동반 침대 투숙 시 워터파크 입장 및 매일 조식 무료 (현장 추가 시 만 5~11세 $20~$22).",
           "얼리체크인 플랜($592/$728)은 15:05 도착 KE415 항공편 조건에 해당하나 선결제 환불 불가입니다.",
           "2026년 11월 비치클럽 신규 오픈, 세금 별도 추가 없음(Consumption tax 0% incl.)."
         ],
-        pros: [
+        "pros": [
           "괌 유일 파도풀, 360m 유수풀, 수심 30cm 키즈풀, 온수 자쿠지까지 워터파크 완성도 최상.",
           "PIC 대비 슬라이드 대기 줄이 적어 연속 탑승이 가능하고 한적하게 물놀이 가능.",
           "어린이 전용 키즈 조식 뷔페 공간(KIDS BUFFET ENTRANCE)이 별도로 운영됨.",
           "공홈 가격이 부킹닷컴 룸온리($713)보다 저렴하면서도 조식 3인과 공항 셔틀까지 포함됨."
         ],
-        cons: [
+        "cons": [
           "투몬 시내에서 약 6km 떨어진 타무닝 외곽이라 렌터카나 셔틀 없이 이동이 불편함.",
           "주변에 번화가와 도보 식당이 거의 없어 저녁 외식 시 차량 이동 필요(페이레스 마트 도보권).",
           "윙동(Premier)은 1992년식 건물로 카펫 바닥이며 주차장까지 동선이 다소 멂."
         ],
-        tips: [
+        "tips": [
           "카펫이나 꿉꿉함에 예민하다면 반드시 마루바닥+뷰바스+해피아워가 있는 타워동(Deluxe)을 선택하세요.",
           "체크아웃 당일에도 워터파크 폐장(17:30)까지 계속 이용 가능합니다.",
           "정가($708/$900)는 21~4일 전 10% 위약금, 15% 할인/얼리체크인은 환불 불가이므로 일정 확정 후 예약 권장."
         ],
-        notes: "PIC의 북적임과 객실 노후가 부담스러울 때 선택하는 최고의 워터파크 대안입니다. 공홈 예약 이점이 매우 큽니다.",
-        quotes: [
-          { tag: "장점", text: "호시노리조트는 워터파크가 가장 큰 장점이에요. 360m 유수풀, 파도 풀, 수심 30cm 키즈풀, 여러 슬라이드가 있어 아이들마다 놀 거리가 달라요. 놀다 추워지면 따뜻한 자쿠지도 있어서 몸 녹이고 다시 놀 수 있어서 좋더라고요.", source: "네이버 블로그 꿀꿀어흥 추억기록", date: "2026-12-18", url: "https://m.blog.naver.com/tjsdk8252/224522069806" },
-          { tag: "장점", text: "슬라이드는 몇 번을 탔는지 모를 정도. 20번은 탄거 같다. 타는 사람이 별로 없어서 계속 탔다 ^^", source: "네이버 블로그 언제나 스마일 Bon2280!", date: "2026-12-05", url: "https://m.blog.naver.com/bon2280/224505484070" },
-          { tag: "단점/주의", text: "단점은 위치. 투몬 시내까지 6km 정도 거리라 외부 쇼핑 나갈 때에는 렌트나 셔틀이 필수이다. 건물 연식도 조금 있는 편.", source: "네이버 블로그 뽀금이네", date: "2026-12-19", url: "https://m.blog.naver.com/bbogmm/224522478419" },
-          { tag: "단점/주의", text: "체크인시 시스템 문제인지 조회 지연 윙동에서 주차장까지 꽤 먼 거리 심심하고 조용한 주변이 조금 아쉬웠어요. 그래서 밤에는 주변 식당 탐색이나 픽업가능한 저녁 투어를 이용했어요.", source: "네이버 블로그 당신의 여행을 부드럽게", date: "2026-12-17", url: "https://m.blog.naver.com/travel_oil/224515375596" },
-          { tag: "단점/주의", text: "주변에 식당이나 번화가가 없어서 처음에는 불편했는데 나중에 다른 숙소로 옮기고 보니 어차피 랜트해서 다니는거 숙소 앞 식당들 비싸고 웨이팅 길고 맛도 좋진 않아서 지나고보니 차라리 근처에 뭐가 없어서 여기저기 다니게 된 게 좋았던거 같음. 워터파크, 수영장, 과하지도 부족하지도 않은 조식 다 괜찮았음", source: "부킹닷컴 Pawpaw (South Korea)", date: "2026-12 열람", url: "https://www.booking.com/hotel/gu/risonare-guam.html" },
-          { tag: "만 5세 팁", text: "한 가지 예약 전 꼭 참고하셔야 할 팁이 있다면 바닥 재질이에요. 제가 머문 윙동은 객실 바닥이 카펫으로 되어 있답니다. 평소 카펫 바닥에 예민하시거나 아이가 있어서 쾌적한 마루 바닥을 선호하시는 분들이라면 윙동 대신 타워동 객실을 선택하시는 것을 추천해 드려요.", source: "네이버 블로그 고미나라왕국", date: "2026-12-12", url: "https://m.blog.naver.com/biggominara/224511519797" },
-          { tag: "만 5세 팁", text: "아침에 아이들과 함께 조식을 먹으러 내려갔는데 호시노 리조나레 괌 리조트에는 아이들을 위한 키즈 부페가 별도의 공간에 마련되어 있더라구요! 어린이들은 KIDS BUFFET ENTRANCE 안내표지가 있는 곳으로 가면 어린이 전용 뷔페를 이용할 수 있어요.", source: "네이버 블로그 틈나면 여행갈 생각", date: "2026-11-16", url: "https://m.blog.naver.com/ejkim1991/224479762801" }
-        ]
+        "notes": "PIC의 북적임과 객실 노후가 부담스러울 때 선택하는 최고의 워터파크 대안입니다. 공홈 예약 이점이 매우 큽니다.",
+        "quotes": [
+          {
+            "tag": "장점",
+            "text": "호시노리조트는 워터파크가 가장 큰 장점이에요. 360m 유수풀, 파도 풀, 수심 30cm 키즈풀, 여러 슬라이드가 있어 아이들마다 놀 거리가 달라요. 놀다 추워지면 따뜻한 자쿠지도 있어서 몸 녹이고 다시 놀 수 있어서 좋더라고요.",
+            "source": "네이버 블로그 꿀꿀어흥 추억기록",
+            "date": "2026-12-18",
+            "url": "https://m.blog.naver.com/tjsdk8252/224522069806"
+          },
+          {
+            "tag": "장점",
+            "text": "슬라이드는 몇 번을 탔는지 모를 정도. 20번은 탄거 같다. 타는 사람이 별로 없어서 계속 탔다 ^^",
+            "source": "네이버 블로그 언제나 스마일 Bon2280!",
+            "date": "2026-12-05",
+            "url": "https://m.blog.naver.com/bon2280/224505484070"
+          },
+          {
+            "tag": "단점/주의",
+            "text": "단점은 위치. 투몬 시내까지 6km 정도 거리라 외부 쇼핑 나갈 때에는 렌트나 셔틀이 필수이다. 건물 연식도 조금 있는 편.",
+            "source": "네이버 블로그 뽀금이네",
+            "date": "2026-12-19",
+            "url": "https://m.blog.naver.com/bbogmm/224522478419"
+          },
+          {
+            "tag": "단점/주의",
+            "text": "체크인시 시스템 문제인지 조회 지연 윙동에서 주차장까지 꽤 먼 거리 심심하고 조용한 주변이 조금 아쉬웠어요. 그래서 밤에는 주변 식당 탐색이나 픽업가능한 저녁 투어를 이용했어요.",
+            "source": "네이버 블로그 당신의 여행을 부드럽게",
+            "date": "2026-12-17",
+            "url": "https://m.blog.naver.com/travel_oil/224515375596"
+          },
+          {
+            "tag": "단점/주의",
+            "text": "주변에 식당이나 번화가가 없어서 처음에는 불편했는데 나중에 다른 숙소로 옮기고 보니 어차피 랜트해서 다니는거 숙소 앞 식당들 비싸고 웨이팅 길고 맛도 좋진 않아서 지나고보니 차라리 근처에 뭐가 없어서 여기저기 다니게 된 게 좋았던거 같음. 워터파크, 수영장, 과하지도 부족하지도 않은 조식 다 괜찮았음",
+            "source": "부킹닷컴 Pawpaw (South Korea)",
+            "date": "2026-12 열람",
+            "url": "https://www.booking.com/hotel/gu/risonare-guam.html"
+          },
+          {
+            "tag": "만 5세 팁",
+            "text": "한 가지 예약 전 꼭 참고하셔야 할 팁이 있다면 바닥 재질이에요. 제가 머문 윙동은 객실 바닥이 카펫으로 되어 있답니다. 평소 카펫 바닥에 예민하시거나 아이가 있어서 쾌적한 마루 바닥을 선호하시는 분들이라면 윙동 대신 타워동 객실을 선택하시는 것을 추천해 드려요.",
+            "source": "네이버 블로그 고미나라왕국",
+            "date": "2026-12-12",
+            "url": "https://m.blog.naver.com/biggominara/224511519797"
+          },
+          {
+            "tag": "만 5세 팁",
+            "text": "아침에 아이들과 함께 조식을 먹으러 내려갔는데 호시노 리조나레 괌 리조트에는 아이들을 위한 키즈 부페가 별도의 공간에 마련되어 있더라구요! 어린이들은 KIDS BUFFET ENTRANCE 안내표지가 있는 곳으로 가면 어린이 전용 뷔페를 이용할 수 있어요.",
+            "source": "네이버 블로그 틈나면 여행갈 생각",
+            "date": "2026-11-16",
+            "url": "https://m.blog.naver.com/ejkim1991/224479762801"
+          },
+          {
+            "tag": "장점",
+            "date": "2026-09-07",
+            "source": "네이버 블로그 퍼플레이첼",
+            "text": "월요일부터 금요일까지 머물렀는데 마지막 날에 사람이 조금 늘었고 나머지 날은 대체로 한적했어요. 썬베드 자리 경쟁도 거의 없었고 슬라이드도 내려오면 다시 올라가 또 탈 정도로 여유로웠어요.",
+            "url": "https://m.blog.naver.com/purple_rachel/224403522231"
+          },
+          {
+            "tag": "장점",
+            "date": "2026-12-12",
+            "source": "네이버 블로그 함지맘",
+            "text": "타워동 장점: 조식당이랑 가깝다! 워터파크랑 가깝다! 주차장이랑 가깝다! 침대가 매우 크다! 에어컨 조절 가능! 타일바닥!",
+            "url": "https://m.blog.naver.com/koreafoodqueen/224513745036"
+          },
+          {
+            "tag": "장점",
+            "date": "2026-09-28",
+            "source": "부킹닷컴 Yooryae (South Korea, 10)",
+            "text": "아침 식사가 매우 맛있었고 직원들은 가족처럼 편하고 재미있게 대해주셨습니다. 괌 갈 때마다 호시노 리조트에 있는 워터파크를 꼭 갔을 만큼 워터파크가 괌에서 최고 수준입니다.",
+            "url": "https://www.booking.com/hotel/gu/risonare-guam.html#tab-reviews"
+          },
+          {
+            "tag": "장점",
+            "date": "2025-01-28",
+            "source": "부킹닷컴 부킹닷컴여행후기 (South Korea, 10)",
+            "text": "수영장 이용이 자유롭고 워터파크 이용이 자유로웠다. 조식 포함이었고 조식이 깔끔하고 맛있었다. 일, 화, 목요일 저녁에 차모루 전통 문화 음식 체험 프로그램이 재미있었다. 숙소가 넓고 쾌적하다.",
+            "url": "https://www.booking.com/hotel/gu/risonare-guam.html#tab-reviews"
+          },
+          {
+            "tag": "단점/주의",
+            "date": "2026-12-08",
+            "source": "네이버 블로그 다리니네 트래블로그",
+            "text": "단점: 야간엔 풀에서 놀 수 없다. 리조트 앞 비치도 비추, 바다는 이파오나 투몬으로 가길 추천한다. 호시노는 번화가에선 떨어져 있어 여기저기 이동 시 렌트카나 택시를 이용해야 한다.",
+            "url": "https://m.blog.naver.com/lploveq/224508710033"
+          },
+          {
+            "tag": "단점/주의",
+            "date": "2026-04-24",
+            "source": "네이버 블로그 소박하고 담백한 일상",
+            "text": "조식은 솔직히 종류가 많은 편은 아니고 간단한 느낌. 타워동 해피아워 단점은 안주는 거의 없어서 술 위주라고 생각하면 됨.",
+            "url": "https://m.blog.naver.com/dkssudgkwl12/224263546334"
+          },
+          {
+            "tag": "단점/주의",
+            "date": "2026-12-02",
+            "source": "네이버 블로그 미네쿠",
+            "text": "주차장은 지상, 지하 두 곳에 다 가능한데 지하에는 엘리베이터가 없어서 짐 가지고 오르내리기 쉽지 않으니 자리가 있다면 지상 주차장을 추천할게요!",
+            "url": "https://m.blog.naver.com/minekooo/224501773318"
+          },
+          {
+            "tag": "단점/주의",
+            "date": "2024-07-22",
+            "source": "부킹닷컴 Cion (Guam, 가족, 8.0)",
+            "text": "Loved the space of the room. The toilet and the bath/shower were separate which is great for a group stay. The beds were too firm for my liking. (번역: 방이 넓고 화장실과 욕실이 분리되어 가족 투숙에 좋았지만, 침대는 너무 딱딱했습니다.)",
+            "url": "https://www.booking.com/hotel/gu/risonare-guam.html#tab-reviews"
+          },
+          {
+            "tag": "만 5세 팁",
+            "date": "2026-04-24",
+            "source": "네이버 블로그 소박하고 담백한 일상",
+            "text": "만타 슬라이드는 키 122cm 이상 가능(만 5세 대부분 불가). 대신 놀다가 추우면 온수풀에서 몸 녹이기 가능.",
+            "url": "https://m.blog.naver.com/dkssudgkwl12/224263546334"
+          },
+          {
+            "tag": "만 5세 팁",
+            "date": "2026-06-19",
+            "source": "네이버 블로그 프릴린",
+            "text": "욕실도 넓고 깔끔하게 관리되어 있었고 요청하지 않아도 아이들을 위한 발받침대가 준비되어 있어 아이들과 함께인 가족여행객들이 사용하기 편리하게 구성되어 있었어요.",
+            "url": "https://m.blog.naver.com/freely_yy/224320890186"
+          }
+        ],
+        "reviewSample": "네이버 블로그 18편 + 부킹닷컴 개별 7건 (누적 153건)"
       },
       {
-        id: "crowne",
-        name: "크라운 플라자 리조트 괌",
-        en: "Crowne Plaza Resort Guam",
-        area: "투몬 남단 해변",
-        focus: false,
-        archetype: "가성비 최상 리모델링 신상급",
-        bookingScore: 8.8,
-        bookingReviews: 478,
-        bookingSub: "위치 9.2 / 직원 9.2 / 청결 9.1 / 편안함 9.0 / 시설 8.8 / 와이파이 9.6",
-        bestPriceA: 372,
-        bestPriceB: 410,
-        bookingPriceA: 458,
-        bookingPriceB: 506,
-        recPriceA: 451.55,
-        recPriceB: 489.52,
-        recLabel: "프리미엄 오션뷰 (IHG Early 10% 할인)",
-        promoTag: "IHG 회원 10% / Family Getaway",
-        urgent: false,
-        officialUrl: "https://www.ihg.com/crowneplaza/hotels/us/en/tamuning/gumcr/hoteldetail",
-        bookingUrl: "https://www.booking.com/hotel/gu/crowne-plaza-resort-guam.html",
-        stats: { kids: 76, facility: 91, pool: 80, dining: 75, location: 76, relax: 87 },
-        statNotes: {
-          kids: "만 5세 추가요금 무료, 슬라이드 2개 우수, 단 키즈클럽 보호자 동반 필수 및 높은 침대",
-          facility: "2022년 대규모 리모델링 완료, 마루바닥 쾌적, 단 기본룸 27㎡(약 8평)로 다소 아담",
-          pool: "인피니티 풀+키즈풀 슬라이드 2개+투몬 비치 직결 (온수 자쿠지 없음)",
-          dining: "더 테라스 조식은 심플하고 피크타임 대기 가능, Family Getaway 시 아동 무료",
-          location: "투몬 남쪽 끝이라 중심가 도보 1.5km(아이 동반 다소 멂), 무료 돈키/야시장 셔틀",
-          relax: "부킹닷컴 8.8 고평점, 서양인 비중 높아 한적하고 이국적인 선셋 휴양"
+        "id": "crowne",
+        "name": "크라운 플라자 리조트 괌",
+        "en": "Crowne Plaza Resort Guam",
+        "area": "투몬 남단 해변",
+        "focus": false,
+        "archetype": "가성비 최상 리모델링 신상급",
+        "bookingScore": 8.8,
+        "bookingReviews": 478,
+        "bookingSub": "위치 9.2 / 직원 9.2 / 청결 9.1 / 편안함 9.0 / 시설 8.8 / 와이파이 9.6",
+        "bestPriceA": 372,
+        "bestPriceB": 410,
+        "bookingPriceA": 458,
+        "bookingPriceB": 506,
+        "recPriceA": 451.55,
+        "recPriceB": 489.52,
+        "recLabel": "프리미엄 오션뷰 (IHG Early 10% 할인)",
+        "promoTag": "IHG 회원 10% / Family Getaway",
+        "urgent": false,
+        "officialUrl": "https://www.ihg.com/crowneplaza/hotels/us/en/tamuning/gumcr/hoteldetail",
+        "bookingUrl": "https://www.booking.com/hotel/gu/crowne-plaza-resort-guam.html",
+        "stats": {
+          "kids": 76,
+          "facility": 91,
+          "pool": 80,
+          "dining": 75,
+          "location": 76,
+          "relax": 87
         },
-        priceRows: [
-          { room: "Standard Mountain View (27㎡)", bookingA: "$458 (무료취소)", bookingB: "$506 (무료취소)", officialA: "~$372 / Flex ~$412", officialB: "~$410 / Flex ~$456", note: "IHG 무료 회원 10% 할인 (Early는 환불불가)" },
-          { room: "Premium Ocean View (32㎡)", bookingA: "별도 확인", bookingB: "별도 확인", officialA: "$451.55 / Flex $492.51", officialB: "$489.52 / Flex ~$536", note: "조식2인 포함 Early: A $531.47 / B ~$570" },
-          { room: "Family Getaway (오션뷰, 아동조식무료)", bookingA: "미제공", bookingB: "미제공", officialA: "$612.72", officialB: "$654.90", note: "성인 2 + 만 4~11세 조식 무료 + 젤라또 (환불불가)" },
-          { room: "Premium Oceanfront (32㎡)", bookingA: "별도 확인", bookingB: "별도 확인", officialA: "$511.49 / Flex $552.45", officialB: "$549.46 / Flex ~$596", note: "조식 포함 Early: A $591.41 / B ~$630" },
-          { room: "Junior Suite (54~55㎡, 클럽 라운지 2인)", bookingA: "별도 확인", bookingB: "별도 확인", officialA: "$731.27", officialB: "$769.24", note: "IHG 회원 Book Early 기준, 오션프론트" }
+        "statNotes": {
+          "kids": "만 5세 추가요금 무료, 슬라이드 2개 우수, 단 키즈클럽 보호자 동반 필수 및 높은 침대",
+          "facility": "2022년 대규모 리모델링 완료, 마루바닥 쾌적, 단 기본룸 27㎡(약 8평)로 다소 아담",
+          "pool": "인피니티 풀+키즈풀 슬라이드 2개+투몬 비치 직결 (온수 자쿠지 없음)",
+          "dining": "더 테라스 조식은 심플하고 피크타임 대기 가능, Family Getaway 시 아동 무료",
+          "location": "투몬 남쪽 끝이라 중심가 도보 1.5km(아이 동반 다소 멂), 무료 돈키/야시장 셔틀",
+          "relax": "부킹닷컴 8.8 고평점, 서양인 비중 높아 한적하고 이국적인 선셋 휴양"
+        },
+        "priceRows": [
+          {
+            "room": "Standard Mountain View (27㎡)",
+            "bookingA": "$458 (무료취소)",
+            "bookingB": "$506 (무료취소)",
+            "officialA": "~$372 / Flex ~$412",
+            "officialB": "~$410 / Flex ~$456",
+            "note": "IHG 무료 회원 10% 할인 (Early는 환불불가)"
+          },
+          {
+            "room": "Premium Ocean View (32㎡)",
+            "bookingA": "별도 확인",
+            "bookingB": "별도 확인",
+            "officialA": "$451.55 / Flex $492.51",
+            "officialB": "$489.52 / Flex ~$536",
+            "note": "조식2인 포함 Early: A $531.47 / B ~$570"
+          },
+          {
+            "room": "Family Getaway (오션뷰, 아동조식무료)",
+            "bookingA": "미제공",
+            "bookingB": "미제공",
+            "officialA": "$612.72",
+            "officialB": "$654.90",
+            "note": "성인 2 + 만 4~11세 조식 무료 + 젤라또 (환불불가)"
+          },
+          {
+            "room": "Premium Oceanfront (32㎡)",
+            "bookingA": "별도 확인",
+            "bookingB": "별도 확인",
+            "officialA": "$511.49 / Flex $552.45",
+            "officialB": "$549.46 / Flex ~$596",
+            "note": "조식 포함 Early: A $591.41 / B ~$630"
+          },
+          {
+            "room": "Junior Suite (54~55㎡, 클럽 라운지 2인)",
+            "bookingA": "별도 확인",
+            "bookingB": "별도 확인",
+            "officialA": "$731.27",
+            "officialB": "$769.24",
+            "note": "IHG 회원 Book Early 기준, 오션프론트"
+          }
         ],
-        promos: [
+        "promos": [
           "IHG One Rewards 무료 회원 10% 할인 (Best Flexible은 보증금 없음, 체크인 3일 전 18:00 무료취소).",
           "Family Getaway 패키지(2박 이상, 환불불가): 성인 2 + 만 4~11세 아동 조식 무료 + 로비 바 젤라또 1회.",
           "리조트 피 $0, 셀프 주차 무료, 와이파이 무료, 만 5세 추가 인원 요금 $0 (만 12세부터 부과).",
           "IHG Q1 2027 글로벌 프로모션: 2027-01-01~03-31 두 번째 투숙부터 2배 포인트."
         ],
-        pros: [
+        "pros": [
           "부킹닷컴 8.8점(리뷰 478건)의 높은 만족도, 리모델링된 깔끔한 마루바닥 객실.",
           "성인도 재밌는 키즈풀 워터슬라이드 2개와 잔디밭 너머 투몬 비치 직결 동선.",
           "번화가와 살짝 떨어져 한적하고 이국적인 선셋 뷰와 여유로운 분위기.",
           "공홈 IHG 회원가가 매우 합리적이며 리조트 피 $0, 무료 주차 제공."
         ],
-        cons: [
+        "cons": [
           "침대가 매우 높아 아이 낙상 위험이 크고 요청 가드도 견고하지 못하다는 후기 주의.",
           "기본 객실이 약 8평(27㎡)으로 다소 좁고 발코니 빨래건조대가 없음.",
           "투몬 중심가까지 약 1.5km 거리라 만 5세 아이와 한낮 도보 이동은 힘듦.",
           "실내 키즈클럽(09:00~18:00)은 보호자 동반 필수(보육 드롭오프 불가), 온수 자쿠지 없음."
         ],
-        tips: [
+        "tips": [
           "3인 가족이면 기본룸(27㎡) 대신 32㎡ 이상 Premium Ocean View 또는 52㎡ 키즈 테마룸을 추천합니다.",
           "호텔 앞 무료 돈키호테/수요일 차모로 야시장 셔틀과 레드셔틀버스를 활용하면 시내 이동이 편합니다.",
           "침대 낙상 대비용으로 체크인 시 침대 붙이기 가능 여부 확인 또는 바닥 쿠션 활용을 권장합니다."
         ],
-        notes: "노후화된 괌 호텔 중 쾌적한 룸 컨디션과 합리적 가격을 모두 잡는 알짜 리조트입니다. 두짓타니와 묶으면 시내 접근성도 보완됩니다.",
-        quotes: [
-          { tag: "장점", text: "키즈풀에 있는 워터슬라이드 2개가 성인이 타도 될 만큼 재미있기도 하고, 리모델링이 완료돼서 전체적으로 낙후된 괌 호텔 중에서 룸 컨디션이 좋습니다.", source: "네이버 블로그 라쿠", date: "2026-10-10", url: "https://m.blog.naver.com/racu90/224436730841" },
-          { tag: "장점", text: "발코니 문을 열면 바로 앞이 바다고 아래로 인피니티 풀이 내려다보여요. 뷰는 말할 것도 없이 최고였어요.", source: "네이버 블로그 아이랑 함께하는 (나나로로)", date: "2026-12-18", url: "https://m.blog.naver.com/nanaroro_/224520142066" },
-          { tag: "단점/주의", text: "단점은 첫째로 위치. 힐튼만큼은 아니지만, 투몬 남쪽 끝에 있어서 시내 중심가와는 좀 떨어져 있다. 시내까지 1.5km 정도 거리라 어른 걸음으로는 괜찮지만 어린아이랑 걸어 다니기엔 살짝 멀다. 다음으로는 객실 크기가 약 8평으로 좁다는 점도 단점.", source: "네이버 블로그 뽀금이네", date: "2026-12-14", url: "https://m.blog.naver.com/bbogmm/224515590791" },
-          { tag: "단점/주의", text: "조식 메뉴는 다양하지는 않지만 간단하게 아침 먹기에는 괜찮았던 거 같아요 자리가 많지 않아 조금 늦게 내려가면 기다려야 했었어요", source: "네이버 블로그 코코맘보", date: "2026-11-11", url: "https://m.blog.naver.com/220625/224472942624" },
-          { tag: "만 5세 팁", text: "키즈클럽 (실내 놀이터) 운영시간: 09:00~18:00 보호자 동반 필수 미끄럼틀, 볼풀, 장난감 코너와 아기 전용 공간이 마련되어 있어요.", source: "네이버 블로그 수디SUDI", date: "2026-12-09", url: "https://m.blog.naver.com/e_dong2916/224510499751" },
-          { tag: "만 5세 팁", text: "괌 크라운플라자 진짜 전-부 만족스러웠는데 가장 큰 단점..! 침대가 너어어어무 높아요.. 호텔 다니면서 이렇게 높은 침대는 처음 봤어요.. 가드는 무조건 필수...! 사실 가드도 견고하지 못해서 한침대에서 애들 둘 껴안고 불안불안하게 잠들었어요.. 밑에 쿠션 다 깔아두고ㅠㅠ", source: "네이버 블로그 수디SUDI", date: "2026-12-09", url: "https://m.blog.naver.com/e_dong2916/224510499751" }
-        ]
+        "notes": "노후화된 괌 호텔 중 쾌적한 룸 컨디션과 합리적 가격을 모두 잡는 알짜 리조트입니다. 두짓타니와 묶으면 시내 접근성도 보완됩니다.",
+        "quotes": [
+          {
+            "tag": "장점",
+            "text": "키즈풀에 있는 워터슬라이드 2개가 성인이 타도 될 만큼 재미있기도 하고, 리모델링이 완료돼서 전체적으로 낙후된 괌 호텔 중에서 룸 컨디션이 좋습니다.",
+            "source": "네이버 블로그 라쿠",
+            "date": "2026-10-10",
+            "url": "https://m.blog.naver.com/racu90/224436730841"
+          },
+          {
+            "tag": "장점",
+            "text": "발코니 문을 열면 바로 앞이 바다고 아래로 인피니티 풀이 내려다보여요. 뷰는 말할 것도 없이 최고였어요.",
+            "source": "네이버 블로그 아이랑 함께하는 (나나로로)",
+            "date": "2026-12-18",
+            "url": "https://m.blog.naver.com/nanaroro_/224520142066"
+          },
+          {
+            "tag": "단점/주의",
+            "text": "단점은 첫째로 위치. 힐튼만큼은 아니지만, 투몬 남쪽 끝에 있어서 시내 중심가와는 좀 떨어져 있다. 시내까지 1.5km 정도 거리라 어른 걸음으로는 괜찮지만 어린아이랑 걸어 다니기엔 살짝 멀다. 다음으로는 객실 크기가 약 8평으로 좁다는 점도 단점.",
+            "source": "네이버 블로그 뽀금이네",
+            "date": "2026-12-14",
+            "url": "https://m.blog.naver.com/bbogmm/224515590791"
+          },
+          {
+            "tag": "단점/주의",
+            "text": "조식 메뉴는 다양하지는 않지만 간단하게 아침 먹기에는 괜찮았던 거 같아요 자리가 많지 않아 조금 늦게 내려가면 기다려야 했었어요",
+            "source": "네이버 블로그 코코맘보",
+            "date": "2026-11-11",
+            "url": "https://m.blog.naver.com/220625/224472942624"
+          },
+          {
+            "tag": "만 5세 팁",
+            "text": "키즈클럽 (실내 놀이터) 운영시간: 09:00~18:00 보호자 동반 필수 미끄럼틀, 볼풀, 장난감 코너와 아기 전용 공간이 마련되어 있어요.",
+            "source": "네이버 블로그 수디SUDI",
+            "date": "2026-12-09",
+            "url": "https://m.blog.naver.com/e_dong2916/224510499751"
+          },
+          {
+            "tag": "만 5세 팁",
+            "text": "괌 크라운플라자 진짜 전-부 만족스러웠는데 가장 큰 단점..! 침대가 너어어어무 높아요.. 호텔 다니면서 이렇게 높은 침대는 처음 봤어요.. 가드는 무조건 필수...! 사실 가드도 견고하지 못해서 한침대에서 애들 둘 껴안고 불안불안하게 잠들었어요.. 밑에 쿠션 다 깔아두고ㅠㅠ",
+            "source": "네이버 블로그 수디SUDI",
+            "date": "2026-12-09",
+            "url": "https://m.blog.naver.com/e_dong2916/224510499751"
+          },
+          {
+            "tag": "장점",
+            "date": "2026-08-18",
+            "source": "네이버 블로그 혜이무르",
+            "text": "크라운플라자 괌은 비교적 최근에 리노베이션을 마친 리조트라 괌 특유의 올드함 없고 바닥 카펫이 아닌 마루라서 깔끔하고 모던한 인테리어를 자랑합니다.",
+            "url": "https://m.blog.naver.com/cupid_da/224382321161"
+          },
+          {
+            "tag": "장점",
+            "date": "2025-12-23",
+            "source": "네이버 블로그 딸포",
+            "text": "더 테라스 조식당 뷰가 정말 미쳤다. 창가 자리 앉으면 수영장이랑 투몬 비치가 한눈에 보인다. 에메랄드빛 바다 보면서 커피 한잔 마시면 힐링 제대로 했다.",
+            "url": "https://m.blog.naver.com/ddalgipodo15/224120469050"
+          },
+          {
+            "tag": "장점",
+            "date": "2026-08-05",
+            "source": "부킹닷컴 Angela (Japan, 가족, 10)",
+            "text": "We booked the hotel for the pool for our kids, they loved it! So did we - there is a kids pool and adult pool separate! (번역: 아이들 수영장 때문에 예약했는데 아이들이 정말 좋아했고, 키즈풀과 성인풀이 분리되어 어른도 만족했습니다.)",
+            "url": "https://www.booking.com/hotel/gu/crowne-plaza-resort-guam.html#tab-reviews"
+          },
+          {
+            "tag": "단점/주의",
+            "date": "2026-01-15",
+            "source": "네이버 블로그 동백",
+            "text": "다른 후기를 봤을 때 넓어보였는데 생각보다 너무 좁았어요. 동선이 짧아서 좋긴 했지만 아이가 앉을 만한 공간이 없었어요.",
+            "url": "https://m.blog.naver.com/dlalfdks/224148146632"
+          },
+          {
+            "tag": "단점/주의",
+            "date": "2026-02-09",
+            "source": "네이버 블로그 까만냥이",
+            "text": "유아풀 근처에 키즈룸이 있긴 했는데 관리 상태가 좋지 않다는 느낌이 들어 들어갔다가 바로 나왔어요. 이 부분이 조금 아쉽더라고요.",
+            "url": "https://m.blog.naver.com/twobokhome/224177991188"
+          },
+          {
+            "tag": "단점/주의",
+            "date": "2026-08-18",
+            "source": "네이버 블로그 혜이무르",
+            "text": "단점: 추가로 요청 안 하면 어메니티 안 채워줌, 직원의 빠른 대처가 미흡함, 룸클리닝 서비스 시간이 매우 늦음(오후 4~5시에 됨).",
+            "url": "https://m.blog.naver.com/cupid_da/224382321161"
+          },
+          {
+            "tag": "단점/주의",
+            "date": "2024-07-31",
+            "source": "부킹닷컴 Anna (Philippines, 가족, 10)",
+            "text": "There were floating algae in the beach. Small beach area. Lack of seats in the pool area. (번역: 해변에 떠다니는 해초가 있었고 해변 구역이 작았으며, 수영장 주변 좌석이 부족했습니다.)",
+            "url": "https://www.booking.com/hotel/gu/crowne-plaza-resort-guam.html#tab-reviews"
+          },
+          {
+            "tag": "만 5세 팁",
+            "date": "2026-01-04",
+            "source": "네이버 블로그 빈츄",
+            "text": "키즈풀장은 5살 아이가 놀기 너무 좋은 물 높이, 워터 슬라이드는 아주 많이 탔다(초등학생에겐 좀 심심할 듯). 오전에는 바다수영을 하고 물이 데워지는 12시부터는 수영장 이용을 했다.",
+            "url": "https://m.blog.naver.com/danodano777/224134255169"
+          },
+          {
+            "tag": "만 5세 팁",
+            "date": "2025-02-13",
+            "source": "네이버 블로그 박가지",
+            "text": "호텔에서 바다로 가는 길이 따로 있고 투몬비치와 다르게 사람이 별로 없어서 프라이빗 비치 느낌. 다만 투몬비치보다 모래가 거칠어서 아쿠아슈즈 필수예요.",
+            "url": "https://m.blog.naver.com/zzin2ee-/223758929134"
+          },
+          {
+            "tag": "만 5세 팁",
+            "date": "2026-03-14",
+            "source": "부킹닷컴 Cara (United States, 가족, 9.0)",
+            "text": "Great kid and family activities with s'mores in the evenings, popsicles in the afternoon, kayaking, and paddleboarding. Make sure to book breakfast as part of your room since it is very expensive! (번역: 저녁 스모어, 오후 팝시클, 카약 등 가족 액티비티가 훌륭하며, 현장 조식은 매우 비싸므로 반드시 객실에 포함해 예약하세요.)",
+            "url": "https://www.booking.com/hotel/gu/crowne-plaza-resort-guam.html#tab-reviews"
+          }
+        ],
+        "reviewSample": "네이버 블로그 15편 + 부킹닷컴 개별 9건 (누적 478건)"
       },
       {
-        id: "pic",
-        name: "PIC 괌",
-        en: "Pacific Islands Club Guam",
-        area: "투몬 남단",
-        focus: false,
-        archetype: "만 5세 액티비티 워터파크 끝판왕",
-        bookingScore: 7.0,
-        bookingReviews: 228,
-        bookingSub: "해변 접근성 8.6 / 워터파크 특화 / 노후 감점",
-        bestPriceA: 336,
-        bestPriceB: 336,
-        bookingPriceA: 598,
-        bookingPriceB: 598,
-        recPriceA: 780,
-        recPriceB: 780,
-        recLabel: "로얄 디럭스 MEGA GOLD (전식사+만5세무료)",
-        promoTag: "MEGA SALE (항공권 제시 필수)",
-        urgent: false,
-        officialUrl: "https://www.picresorts.com/guam",
-        bookingUrl: "https://www.booking.com/hotel/gu/pacific-islands-club-guam.html",
-        stats: { kids: 96, facility: 63, pool: 98, dining: 70, location: 80, relax: 70 },
-        statNotes: {
-          kids: "유치원생 만족도 1위, 시헤키 키즈클럽(만 4~12세 드롭오프), 만 5세 골드패스 무료",
-          facility: "로얄타워조차 화장실 노후화와 모래/습기로 인한 꿉꿉함이 가장 큰 약점",
-          pool: "파도풀, 유수풀, 카약, 수족관, 해양스포츠 등 70여 종 액티비티 압도적 1위",
-          dining: "스카이라이트 조식은 비즈니스호텔급 아쉬움, 석식 및 외부 제휴 쿠폰으로 보완",
-          location: "투몬 남단 해변 위치, 무료 돈키호테 셔틀 운행, 도보 번화가는 다소 거리",
-          relax: "활기차고 북적이는 키즈 천국 분위기, 부모 휴식은 키즈클럽 드롭오프 시 확보"
+        "id": "pic",
+        "name": "PIC 괌",
+        "en": "Pacific Islands Club Guam",
+        "area": "투몬 남단",
+        "focus": false,
+        "archetype": "만 5세 액티비티 워터파크 끝판왕",
+        "bookingScore": 7,
+        "bookingReviews": 228,
+        "bookingSub": "해변 접근성 8.6 / 워터파크 특화 / 노후 감점",
+        "bestPriceA": 336,
+        "bestPriceB": 336,
+        "bookingPriceA": 598,
+        "bookingPriceB": 598,
+        "recPriceA": 780,
+        "recPriceB": 780,
+        "recLabel": "로얄 디럭스 MEGA GOLD (전식사+만5세무료)",
+        "promoTag": "MEGA SALE (항공권 제시 필수)",
+        "urgent": false,
+        "officialUrl": "https://www.picresorts.com/guam",
+        "bookingUrl": "https://www.booking.com/hotel/gu/pacific-islands-club-guam.html",
+        "stats": {
+          "kids": 96,
+          "facility": 63,
+          "pool": 98,
+          "dining": 70,
+          "location": 80,
+          "relax": 70
         },
-        priceRows: [
-          { room: "Oceana Superior (브론즈/룸온리)", bookingA: "$598", bookingB: "$598", officialA: "$296", officialB: "$296", note: "공홈 MEGA BRONZE (정가 $689, 항공권 제시)" },
-          { room: "Royal Deluxe (브론즈/룸온리)", bookingA: "별도 확인", bookingB: "별도 확인", officialA: "$336", officialB: "$336", note: "공홈 MEGA BRONZE (부킹 구관보다 $262 저렴)" },
-          { room: "Royal Deluxe (실버/조식)", bookingA: "별도 확인", bookingB: "별도 확인", officialA: "$494", officialB: "$494", note: "공홈 MEGA SILVER (정가 $913)" },
-          { room: "Royal Deluxe (골드/전식사+서커스)", bookingA: "별도 확인", bookingB: "별도 확인", officialA: "$780", officialB: "$780", note: "공홈 MEGA GOLD (정가 $1,209, 만 5세 무료)" },
-          { room: "Siheky Room / Royal Club (골드)", bookingA: "별도 확인", bookingB: "별도 확인", officialA: "$920", officialB: "$920", note: "공홈 MEGA GOLD (정가 $1,298~$1,343, 라운지 포함)" }
+        "statNotes": {
+          "kids": "유치원생 만족도 1위, 시헤키 키즈클럽(만 4~12세 드롭오프), 만 5세 골드패스 무료",
+          "facility": "로얄타워조차 화장실 노후화와 모래/습기로 인한 꿉꿉함이 가장 큰 약점",
+          "pool": "파도풀, 유수풀, 카약, 수족관, 해양스포츠 등 70여 종 액티비티 압도적 1위",
+          "dining": "스카이라이트 조식은 비즈니스호텔급 아쉬움, 석식 및 외부 제휴 쿠폰으로 보완",
+          "location": "투몬 남단 해변 위치, 무료 돈키호테 셔틀 운행, 도보 번화가는 다소 거리",
+          "relax": "활기차고 북적이는 키즈 천국 분위기, 부모 휴식은 키즈클럽 드롭오프 시 확보"
+        },
+        "priceRows": [
+          {
+            "room": "Oceana Superior (브론즈/룸온리)",
+            "bookingA": "$598",
+            "bookingB": "$598",
+            "officialA": "$296",
+            "officialB": "$296",
+            "note": "공홈 MEGA BRONZE (정가 $689, 항공권 제시)"
+          },
+          {
+            "room": "Royal Deluxe (브론즈/룸온리)",
+            "bookingA": "별도 확인",
+            "bookingB": "별도 확인",
+            "officialA": "$336",
+            "officialB": "$336",
+            "note": "공홈 MEGA BRONZE (부킹 구관보다 $262 저렴)"
+          },
+          {
+            "room": "Royal Deluxe (실버/조식)",
+            "bookingA": "별도 확인",
+            "bookingB": "별도 확인",
+            "officialA": "$494",
+            "officialB": "$494",
+            "note": "공홈 MEGA SILVER (정가 $913)"
+          },
+          {
+            "room": "Royal Deluxe (골드/전식사+서커스)",
+            "bookingA": "별도 확인",
+            "bookingB": "별도 확인",
+            "officialA": "$780",
+            "officialB": "$780",
+            "note": "공홈 MEGA GOLD (정가 $1,209, 만 5세 무료)"
+          },
+          {
+            "room": "Siheky Room / Royal Club (골드)",
+            "bookingA": "별도 확인",
+            "bookingB": "별도 확인",
+            "officialA": "$920",
+            "officialB": "$920",
+            "note": "공홈 MEGA GOLD (정가 $1,298~$1,343, 라운지 포함)"
+          }
         ],
-        promos: [
+        "promos": [
           "MEGA SALE (투숙 2026-08-28 ~ 2027-04-30): 체크인 시 한국/일본 출발 항공권 제시 필수.",
           "성인 골드패스 구매 시 만 2~11세 아동 최대 2명 무료 제공 (만 5세 추가금 $0).",
           "골드패스 2박 기준 서커스 1회, 차모로 야시장 쿠폰, 외부 레스토랑(돈키/투몬) 1회 식사 쿠폰 포함.",
           "취소 규정: 예약 시 1박 보증금, 체크인 3일(72시간) 전까지 무료 취소 (DBB 3박/미드나잇 4박 미해당)."
         ],
-        pros: [
+        "pros": [
           "만 5~6세 아이가 하루 종일 지루할 틈 없는 괌 최대 규모 워터파크와 친절한 클럽메이트.",
           "시헤키 키즈클럽(만 4~12세) 드롭오프 프로그램으로 부모도 자유시간 확보 가능.",
           "공홈 MEGA SALE 이용 시 로얄 골드카드도 $780로 가성비가 압도적으로 높아짐.",
           "체크아웃 후에도 프런트 전용 팔찌를 받으면 당일 워터파크 계속 이용 가능."
         ],
-        cons: [
+        "cons": [
           "로얄타워와 오세아나 모두 화장실 노후화(어두운 조명, 줄눈 변색)와 습기 꿉꿉함이 공통 단점.",
           "스카이라이트 조식은 비즈니스호텔 수준으로 메뉴가 약하고 리필이 느림.",
           "스윔스루 아쿠아리움 스노클링은 키 120cm 이상 및 수영 가능자 제한으로 만 5세 미달 가능.",
           "앞 해변은 산호초가 많아 맨발 보행 위험 (아쿠아슈즈 필수)."
         ],
-        tips: [
+        "tips": [
           "시헤키 키즈클럽은 당일 선착순 현장 등록만 가능합니다(09:00 오픈, 08:50에도 약 10팀 대기).",
           "분리불안이 있는 만 5세는 첫날 오후반으로 짧게 적응시켜 보세요.",
           "체크인 시 제습기, 건조대, 헐리웃베드(침대 붙이기)를 요청하면 습기/수영복 관리가 편해집니다."
         ],
-        notes: "외식을 병행하실 계획이면 MEGA BRONZE($336)나 SILVER($494)도 매우 합리적이며, 2+2의 앞 2박으로 츠바키와 조합하면 대비 효과가 극대화됩니다.",
-        quotes: [
-          { tag: "장점", text: "인공 수족관에서 열대어들과 함께 스노클링을 즐길 수 있는 포인트부터 파도풀, 유수풀, 카약 키즈풀까지 아이들이 환장(?) 할 만한 요소들이 리조트 안에 가득합니다. 매일 출근 도장을 찍어도 시간이 모자랄 지경이었어요.", source: "네이버 블로그 현대차김정운카마스터", date: "2026-08-29", url: "https://m.blog.naver.com/xgenia22/224393910957" },
-          { tag: "장점", text: "애는 무조건 즐겁다. 유치원 초저 아이정도 눈높이에 딱인 곳이다. 클럽메이트들도 다정해서 우리애는 괌 사람들은 다 친절하다고 너무 좋은 곳이고 함 ㅋㅋ", source: "네이버 블로그 코끼리고래", date: "2025-09-20", url: "https://m.blog.naver.com/melonwin/224015166893" },
-          { tag: "단점/주의", text: "특히 화장실 컨디션이 가장 아쉬웠습니다. PIC 리조트가 워터파크와 해변 바로 앞에 위치해 있어서 수영하고 모래가 묻은 상태로 드나드는 손님들이 많다 보니, 화장실 공간이 전체적으로 꿉꿉하고 낡은 느낌을 지울 수 없더라고요.", source: "네이버 블로그 현대차김정운카마스터", date: "2026-08-29", url: "https://m.blog.naver.com/xgenia22/224393910957" },
-          { tag: "단점/주의", text: "조식이 생각보다 약해서 (비즈니스호텔 정도) 중식은 아예 외부에 먹거나 시헤키 스낵바를 이용했어요. 석식은 라멘과 해산물, 삼겹살과 비프스테이크가 나와, 무제한 맥주와 와인과 곁들일 수 있어 괜찮았습니다.", source: "네이버 블로그 현대차김정운카마스터", date: "2026-08-29", url: "https://m.blog.naver.com/xgenia22/224393910957" },
-          { tag: "만 5세 팁", text: "아침 9시 오픈인데 8시 50분쯤 도착했더니 이미 10팀 정도 서 있었어요. PIC 공식 사이트 기준으로 키즈클럽은 만 4~12세 대상이고 당일 선착순 등록만 가능해요.", source: "네이버 블로그 김비교", date: "2026-03-19", url: "https://m.blog.naver.com/amicainparis/224221642991" },
-          { tag: "만 5세 팁", text: "해변 스노클링의 경우, 첫 번째 숙소였던 리프호텔 앞은 고운 모래해변이었지만, PIC 앞 해변은 산호초가 많아 맨발로 다니기엔 무리가 있었습니다. 아쿠아 슈즈는 필수입니다!", source: "네이버 블로그 가이드 쿠니", date: "2026-04-20", url: "https://m.blog.naver.com/tip_remember/224258282264" },
-          { tag: "만 5세 팁", text: "스윔스루는 키 120cm 이상, 수영할 줄 알아야 해서 저희 아들은 아직입니다. 다음엔 꼭.", source: "네이버 블로그 오늘도 유주라이크", date: "2026-12", url: "https://m.blog.naver.com/yujulike100/224517908066" }
-        ]
+        "notes": "외식을 병행하실 계획이면 MEGA BRONZE($336)나 SILVER($494)도 매우 합리적이며, 2+2의 앞 2박으로 츠바키와 조합하면 대비 효과가 극대화됩니다.",
+        "quotes": [
+          {
+            "tag": "장점",
+            "text": "인공 수족관에서 열대어들과 함께 스노클링을 즐길 수 있는 포인트부터 파도풀, 유수풀, 카약 키즈풀까지 아이들이 환장(?) 할 만한 요소들이 리조트 안에 가득합니다. 매일 출근 도장을 찍어도 시간이 모자랄 지경이었어요.",
+            "source": "네이버 블로그 현대차김정운카마스터",
+            "date": "2026-08-29",
+            "url": "https://m.blog.naver.com/xgenia22/224393910957"
+          },
+          {
+            "tag": "장점",
+            "text": "애는 무조건 즐겁다. 유치원 초저 아이정도 눈높이에 딱인 곳이다. 클럽메이트들도 다정해서 우리애는 괌 사람들은 다 친절하다고 너무 좋은 곳이고 함 ㅋㅋ",
+            "source": "네이버 블로그 코끼리고래",
+            "date": "2025-09-20",
+            "url": "https://m.blog.naver.com/melonwin/224015166893"
+          },
+          {
+            "tag": "단점/주의",
+            "text": "특히 화장실 컨디션이 가장 아쉬웠습니다. PIC 리조트가 워터파크와 해변 바로 앞에 위치해 있어서 수영하고 모래가 묻은 상태로 드나드는 손님들이 많다 보니, 화장실 공간이 전체적으로 꿉꿉하고 낡은 느낌을 지울 수 없더라고요.",
+            "source": "네이버 블로그 현대차김정운카마스터",
+            "date": "2026-08-29",
+            "url": "https://m.blog.naver.com/xgenia22/224393910957"
+          },
+          {
+            "tag": "단점/주의",
+            "text": "조식이 생각보다 약해서 (비즈니스호텔 정도) 중식은 아예 외부에 먹거나 시헤키 스낵바를 이용했어요. 석식은 라멘과 해산물, 삼겹살과 비프스테이크가 나와, 무제한 맥주와 와인과 곁들일 수 있어 괜찮았습니다.",
+            "source": "네이버 블로그 현대차김정운카마스터",
+            "date": "2026-08-29",
+            "url": "https://m.blog.naver.com/xgenia22/224393910957"
+          },
+          {
+            "tag": "만 5세 팁",
+            "text": "아침 9시 오픈인데 8시 50분쯤 도착했더니 이미 10팀 정도 서 있었어요. PIC 공식 사이트 기준으로 키즈클럽은 만 4~12세 대상이고 당일 선착순 등록만 가능해요.",
+            "source": "네이버 블로그 김비교",
+            "date": "2026-03-19",
+            "url": "https://m.blog.naver.com/amicainparis/224221642991"
+          },
+          {
+            "tag": "만 5세 팁",
+            "text": "해변 스노클링의 경우, 첫 번째 숙소였던 리프호텔 앞은 고운 모래해변이었지만, PIC 앞 해변은 산호초가 많아 맨발로 다니기엔 무리가 있었습니다. 아쿠아 슈즈는 필수입니다!",
+            "source": "네이버 블로그 가이드 쿠니",
+            "date": "2026-04-20",
+            "url": "https://m.blog.naver.com/tip_remember/224258282264"
+          },
+          {
+            "tag": "만 5세 팁",
+            "text": "스윔스루는 키 120cm 이상, 수영할 줄 알아야 해서 저희 아들은 아직입니다. 다음엔 꼭.",
+            "source": "네이버 블로그 오늘도 유주라이크",
+            "date": "2026-12",
+            "url": "https://m.blog.naver.com/yujulike100/224517908066"
+          },
+          {
+            "tag": "장점",
+            "date": "2026-06-03",
+            "source": "네이버 블로그 리을지읏",
+            "text": "저희 딸은 오직 유아풀만 가겠다는 고집이 있어서 결국 3일 내내 두 곳만 갔어요. 만 5세 여아한테는 유아풀 하나만으로도 완전히 충분했어요.",
+            "url": "https://m.blog.naver.com/maybe_lem/224305091169"
+          },
+          {
+            "tag": "장점",
+            "date": "2026-07-15",
+            "source": "네이버 블로그 바쁜엄마의 딴짓",
+            "text": "수영장과 해변에는 안전요원이 항상 배치되어 있었고, 한 시간마다 교대하며 주변을 꼼꼼하게 살폈습니다. 휴대폰을 보거나 다른 일을 하는 모습은 한 번도 보지 못했고, 위험한 행동을 하면 바로 호루라기로 안내해 주셨습니다.",
+            "url": "https://m.blog.naver.com/happylifefam/224347327655"
+          },
+          {
+            "tag": "단점/주의",
+            "date": "2026-04-22",
+            "source": "네이버 블로그 창동댁",
+            "text": "오세아나동 변기 막힘과 개미로 방을 옮겼는데, 직원이 조용하게 '이 리조트 객실 시설이 안 좋아서 컴플레인 많이 받는다'고 하더라. 초등 고학년 이상은 좋은데 유치원생이나 초저학년은 하얏트가 나을 것 같다.",
+            "url": "https://m.blog.naver.com/joaljoa/224261412883"
+          },
+          {
+            "tag": "단점/주의",
+            "date": "2026-01-09",
+            "source": "네이버 블로그 음파",
+            "text": "방 위생상태는 모든 후기들이 말해주듯 깨끗하지 않다. 특히 화장실 어메니티가 벽에 붙여져 있는데 전혀 청소를 하거나 관리하고 있지 않아 아예 사용하지 않았다. 각종 세면용품들은 챙겨가는 것을 추천.",
+            "url": "https://m.blog.naver.com/fliping/224139862138"
+          },
+          {
+            "tag": "단점/주의",
+            "date": "2026-06-03",
+            "source": "네이버 블로그 리을지읏",
+            "text": "음식에 기대 크신 분은 골드패스 추천 못 해요. 시헤키 스낵쉑은 햄버거, 핫도그 종류밖에 없고 퀄리티가 패스트푸드점보다 못해요. 양파는 굽지도 않고 생양파 그대로 들어가 있어요.",
+            "url": "https://m.blog.naver.com/maybe_lem/224305091169"
+          },
+          {
+            "tag": "단점/주의",
+            "date": "2026-03-12",
+            "source": "네이버 블로그 러블리 도도",
+            "text": "로비 냉방이 없어 체크인 시 후덥지근하고 오전 8시 식당/서커스 예약줄이 길다. 오세아나 B동은 식당과 타월센터까지 편도 8~10분 도보가 필요하다.",
+            "url": "https://m.blog.naver.com/mihee826/224213614302"
+          },
+          {
+            "tag": "만 5세 팁",
+            "date": "2025-12-21",
+            "source": "네이버 블로그 둘라",
+            "text": "로얄동 시헤키룸은 헐리웃 베딩 저상침대라 아이가 밤에 굴러도 덜 걱정이고, 객실 내 전자레인지, 빨래건조대, 비데, 복도 공용 유모차까지 아이가 주인공이 되는 구조였다.",
+            "url": "https://m.blog.naver.com/hn97423/224117153321"
+          },
+          {
+            "tag": "만 5세 팁",
+            "date": "2026-08-06",
+            "source": "네이버 블로그 유유유맘",
+            "text": "룸슈즈는 있지만 화장실 슬리퍼가 없어서 룸슈즈 신고 들어가면 아주 미끄러움. 집에서 안 쓰던 슬리퍼 하나 챙겨와서 잘 썼다. (침대 가드 곰팡이 여부도 체크인 후 꼭 확인 필요)",
+            "url": "https://m.blog.naver.com/mylovelymw/224370126985"
+          }
+        ],
+        "reviewSample": "네이버 블로그 15편 + 부킹닷컴 집계 요약 (누적 228건)"
       },
       {
-        id: "dusitbeach",
-        name: "두짓 비치 리조트 괌",
-        en: "Dusit Beach Resort Guam",
-        area: "투몬 정중앙",
-        focus: false,
-        archetype: "중심가 위치 가성비 + 풀 셰어",
-        bookingScore: 8.1,
-        bookingReviews: 504,
-        bookingSub: "위치 9.2 / 청결 8.4 / 시설 8.2 (리뷰 최다)",
-        bestPriceA: 339.66,
-        bestPriceB: 390.60,
-        bookingPriceA: 340,
-        bookingPriceB: 504,
-        recPriceA: 458.54,
-        recPriceB: 458.54,
-        recLabel: "디럭스 오션뷰 (Dusit Gold 조식 포함)",
-        promoTag: "Dusit Gold 무료 15% 할인",
-        urgent: false,
-        officialUrl: "https://www.dusit.com/dusitbeach-resortguam/specialoffers/",
-        bookingUrl: "https://www.booking.com/hotel/gu/dusit-beach-resort-guam.html",
-        stats: { kids: 76, facility: 68, pool: 83, dining: 72, location: 97, relax: 73 },
-        statNotes: {
-          kids: "얕은 스플래시 풀, 만 5세 조식 무료, 단 실내 키즈카페 없음 및 18시 이후 라운지 제한",
-          facility: "두짓타니와 달리 마루바닥 장점, 단 구 아웃리거 건물로 설비 고장/냄새 복불복",
-          pool: "두짓타니 수영장 교차 이용, 슬라이드 빠르고 메인풀 수심 121cm로 부모 동반 필수",
-          dining: "팜카페 조식 맛은 평범하나 중식으로 변경 가능(낮잠 일정에 유리)",
-          location: "두짓 플레이스 및 ABC마트 실내 직결, JP 수퍼스토어 건너편 최강 입지",
-          relax: "활기찬 캐주얼 분위기, 해변 선베드 별도 유료($25 파라솔 등)"
+        "id": "dusitbeach",
+        "name": "두짓 비치 리조트 괌",
+        "en": "Dusit Beach Resort Guam",
+        "area": "투몬 정중앙",
+        "focus": false,
+        "archetype": "중심가 위치 가성비 + 풀 셰어",
+        "bookingScore": 8.1,
+        "bookingReviews": 504,
+        "bookingSub": "위치 9.2 / 청결 8.4 / 시설 8.2 (리뷰 최다)",
+        "bestPriceA": 339.66,
+        "bestPriceB": 390.6,
+        "bookingPriceA": 340,
+        "bookingPriceB": 504,
+        "recPriceA": 458.54,
+        "recPriceB": 458.54,
+        "recLabel": "디럭스 오션뷰 (Dusit Gold 조식 포함)",
+        "promoTag": "Dusit Gold 무료 15% 할인",
+        "urgent": false,
+        "officialUrl": "https://www.dusit.com/dusitbeach-resortguam/specialoffers/",
+        "bookingUrl": "https://www.booking.com/hotel/gu/dusit-beach-resort-guam.html",
+        "stats": {
+          "kids": 76,
+          "facility": 68,
+          "pool": 83,
+          "dining": 72,
+          "location": 97,
+          "relax": 73
         },
-        priceRows: [
-          { room: "Superior 2 Queen (36㎡)", bookingA: "$340", bookingB: "매진", officialA: "$339.66 (1실)", officialB: "매진", note: "Stay A만 잔여 1실, Dusit Gold Saver" },
-          { room: "Deluxe Oceanview (36㎡)", bookingA: "별도 확인", bookingB: "$504 (Secret Deal)", officialA: "$390.60", officialB: "$390.60", note: "공홈 Dusit Gold 15% (조식 포함 $458.54)" },
-          { room: "Club Oceanview (36㎡, 라운지)", bookingA: "별도 확인", bookingB: "별도 확인", officialA: "$577.42", officialB: "$577.42", note: "공홈 Dusit Gold (조식 포함 $645.36)" },
-          { room: "Club Oceanfront King (41~43㎡)", bookingA: "별도 확인", bookingB: "별도 확인", officialA: "$730.26", officialB: "$730.26", note: "공홈 Dusit Gold (조식 포함 $798.20)" }
+        "statNotes": {
+          "kids": "얕은 스플래시 풀, 만 5세 조식 무료, 단 실내 키즈카페 없음 및 18시 이후 라운지 제한",
+          "facility": "두짓타니와 달리 마루바닥 장점, 단 구 아웃리거 건물로 설비 고장/냄새 복불복",
+          "pool": "두짓타니 수영장 교차 이용, 슬라이드 빠르고 메인풀 수심 121cm로 부모 동반 필수",
+          "dining": "팜카페 조식 맛은 평범하나 중식으로 변경 가능(낮잠 일정에 유리)",
+          "location": "두짓 플레이스 및 ABC마트 실내 직결, JP 수퍼스토어 건너편 최강 입지",
+          "relax": "활기찬 캐주얼 분위기, 해변 선베드 별도 유료($25 파라솔 등)"
+        },
+        "priceRows": [
+          {
+            "room": "Superior 2 Queen (36㎡)",
+            "bookingA": "$340",
+            "bookingB": "매진",
+            "officialA": "$339.66 (1실)",
+            "officialB": "매진",
+            "note": "Stay A만 잔여 1실, Dusit Gold Saver"
+          },
+          {
+            "room": "Deluxe Oceanview (36㎡)",
+            "bookingA": "별도 확인",
+            "bookingB": "$504 (Secret Deal)",
+            "officialA": "$390.60",
+            "officialB": "$390.60",
+            "note": "공홈 Dusit Gold 15% (조식 포함 $458.54)"
+          },
+          {
+            "room": "Club Oceanview (36㎡, 라운지)",
+            "bookingA": "별도 확인",
+            "bookingB": "별도 확인",
+            "officialA": "$577.42",
+            "officialB": "$577.42",
+            "note": "공홈 Dusit Gold (조식 포함 $645.36)"
+          },
+          {
+            "room": "Club Oceanfront King (41~43㎡)",
+            "bookingA": "별도 확인",
+            "bookingB": "별도 확인",
+            "officialA": "$730.26",
+            "officialB": "$730.26",
+            "note": "공홈 Dusit Gold (조식 포함 $798.20)"
+          }
         ],
-        promos: [
+        "promos": [
           "Dusit Gold 무료 가입 시 Saver/Flexible 15% 할인, 공홈 선결제 없음(3일 전 18시 무료취소).",
           "Kids Breakfast On Us (~2027-04-30): 조식 포함 예약 시 만 6~11세 무료 (만 5세 이하 무료).",
           "주의: 두짓 클럽 라운지 만 12세 미만은 18:00 이후 입장 제한 (16:30~18:00만 가능)."
         ],
-        pros: [
+        "pros": [
           "투몬 중심가 입지(ABC마트, 상가 실내 직결)에 가격은 두짓타니보다 $230~$300 저렴함.",
           "객실이 마루바닥이라 카펫인 두짓타니보다 맨발로 다니는 아이에게 편함.",
           "팔찌 착용 시 두짓타니 수영장을 자유롭게 오가며 두 리조트 풀을 모두 이용.",
           "팜카페 조식을 중식으로 변경할 수 있어 아이 낮잠/느긋한 아침 일정에 유용."
         ],
-        cons: [
+        "cons": [
           "구 아웃리거 건물 특성상 설비 고장(조명, 샤워기, 카드키, 하수구 냄새) 복불복 후기 존재.",
           "실내 키즈카페/놀이방이 없고 룸서비스 음식 및 넷플릭스/유튜브 미지원.",
           "해변 선베드와 파라솔($25)이 별도 유료이며 바닥에 돌이 많아 아쿠아슈즈 필수.",
           "두짓비치 슬라이드는 속도가 빠르고 수심이 깊어 부모가 함께 타거나 받아줘야 함."
         ],
-        tips: [
+        "tips": [
           "키 140cm 미만 아동은 구명조끼 착용이 필수입니다(무료 대여, 최소 약 36개월/13kg).",
           "복도에 정수기, 얼음, 전자레인지가 있어 아이 간편식 관리가 편합니다.",
           "Stay B는 공홈 디럭스 오션뷰($390.60)가 부킹닷컴($504)보다 $113 저렴합니다."
         ],
-        notes: "잠은 실속 있게 자고 위치와 두짓타니 수영장 공유 혜택을 누리면서 외부 투어/미식에 예산을 쏟기 좋은 선택지입니다.",
-        quotes: [
-          { tag: "장점", text: "무엇보다 객실 바닥이 두짓타니는 카펫 두짓비치는 마루?라 맨발로 돌아다니는 우리 아이에게 더 좋았고? 그리고 두짓타니와 두짓비치는 두짓계열 자매 호텔로 서로 수영장 셰어 가능", source: "네이버 블로그 yolomom0821", date: "2026-11-17", url: "https://m.blog.naver.com/yolomom0821/224481210406" },
-          { tag: "장점", text: "투몬 중심가라 걸어서 주요 맛집을 모두 갈 수 있고, 비가 와도 이동이 부담 없어요. 호텔 로비가 상가 및 ABC 마트와 바로 연결되어 있어 용품이나 간식 등 사기 정말 편했습니다.", source: "네이버 블로그 휴맘", date: "2026-10-15", url: "https://m.blog.naver.com/ryne_e/224441886115" },
-          { tag: "단점/주의", text: "도착 하자마자 객실 예약 제대로 확인 안됌, 입실 하자마자 침대가 삐그덕거려서 수리 요청, 그리고 침대 옆 조명 부서지기 직전, 블라인드 파손, 샤워기 갑자기 고장, 카드키 작동 안됌, 와이파이 안돼서 수리 요청,.. 하수구 냄새...", source: "네이버 블로그 휴맘", date: "2026-10-15", url: "https://m.blog.naver.com/ryne_e/224441886115" },
-          { tag: "단점/주의", text: "참고로 수영장 선베드는 무료였지만, 해변 쪽 선베드는 별도 요금이 챠지되는 듯 했다. 해변 바닥에 돌처럼 생긴 것들이 꽤 있어서 아쿠아슈즈는 필수!", source: "네이버 블로그 숮", date: "2026-12-09", url: "https://m.blog.naver.com/sooji412/224509553730" },
-          { tag: "만 5세 팁", text: "메인 풀은 오전 7시~오후7시 룸 넘버 말하고 팔찌 착용후 > 타월/ 구명조끼 요청 선베드 무료 * 주의사항 * 키 140cm 미만 아동은 구명조끼 착용 필수", source: "네이버 블로그 하랑아라맘", date: "2025-08-13", url: "https://m.blog.naver.com/ruddudrjs/223968772336" },
-          { tag: "만 5세 팁", text: "다만.. 슬라이드가 많이 빠르고 물도 깊어서 챠밍이처럼 어린아이는 부모랑 같이 타야했는데 헣ㅎㅎ.. 재미있었는지 또! 또! 또 탈래! 슬라이드 무한반복으로 떨어지는 체력은 아빠엄마의 몫..ㅋㅋ", source: "네이버 블로그 숮", date: "2026-12-09", url: "https://m.blog.naver.com/sooji412/224509553730" }
-        ]
+        "notes": "잠은 실속 있게 자고 위치와 두짓타니 수영장 공유 혜택을 누리면서 외부 투어/미식에 예산을 쏟기 좋은 선택지입니다.",
+        "quotes": [
+          {
+            "tag": "장점",
+            "text": "무엇보다 객실 바닥이 두짓타니는 카펫 두짓비치는 마루?라 맨발로 돌아다니는 우리 아이에게 더 좋았고? 그리고 두짓타니와 두짓비치는 두짓계열 자매 호텔로 서로 수영장 셰어 가능",
+            "source": "네이버 블로그 yolomom0821",
+            "date": "2026-11-17",
+            "url": "https://m.blog.naver.com/yolomom0821/224481210406"
+          },
+          {
+            "tag": "장점",
+            "text": "투몬 중심가라 걸어서 주요 맛집을 모두 갈 수 있고, 비가 와도 이동이 부담 없어요. 호텔 로비가 상가 및 ABC 마트와 바로 연결되어 있어 용품이나 간식 등 사기 정말 편했습니다.",
+            "source": "네이버 블로그 휴맘",
+            "date": "2026-10-15",
+            "url": "https://m.blog.naver.com/ryne_e/224441886115"
+          },
+          {
+            "tag": "단점/주의",
+            "text": "도착 하자마자 객실 예약 제대로 확인 안됌, 입실 하자마자 침대가 삐그덕거려서 수리 요청, 그리고 침대 옆 조명 부서지기 직전, 블라인드 파손, 샤워기 갑자기 고장, 카드키 작동 안됌, 와이파이 안돼서 수리 요청,.. 하수구 냄새...",
+            "source": "네이버 블로그 휴맘",
+            "date": "2026-10-15",
+            "url": "https://m.blog.naver.com/ryne_e/224441886115"
+          },
+          {
+            "tag": "단점/주의",
+            "text": "참고로 수영장 선베드는 무료였지만, 해변 쪽 선베드는 별도 요금이 챠지되는 듯 했다. 해변 바닥에 돌처럼 생긴 것들이 꽤 있어서 아쿠아슈즈는 필수!",
+            "source": "네이버 블로그 숮",
+            "date": "2026-12-09",
+            "url": "https://m.blog.naver.com/sooji412/224509553730"
+          },
+          {
+            "tag": "만 5세 팁",
+            "text": "메인 풀은 오전 7시~오후7시 룸 넘버 말하고 팔찌 착용후 > 타월/ 구명조끼 요청 선베드 무료 * 주의사항 * 키 140cm 미만 아동은 구명조끼 착용 필수",
+            "source": "네이버 블로그 하랑아라맘",
+            "date": "2025-08-13",
+            "url": "https://m.blog.naver.com/ruddudrjs/223968772336"
+          },
+          {
+            "tag": "만 5세 팁",
+            "text": "다만.. 슬라이드가 많이 빠르고 물도 깊어서 챠밍이처럼 어린아이는 부모랑 같이 타야했는데 헣ㅎㅎ.. 재미있었는지 또! 또! 또 탈래! 슬라이드 무한반복으로 떨어지는 체력은 아빠엄마의 몫..ㅋㅋ",
+            "source": "네이버 블로그 숮",
+            "date": "2026-12-09",
+            "url": "https://m.blog.naver.com/sooji412/224509553730"
+          },
+          {
+            "tag": "장점",
+            "date": "2026-10-21",
+            "source": "네이버 블로그 hialin",
+            "text": "두짓비치는 마루 바닥이라 물티슈로 내가 청소 가능해서 맘이 편안했음. 샤워기 필터 갈아끼웠는데 3박 동안 변화 없이 깨끗했음.",
+            "url": "https://m.blog.naver.com/hialin/224448848819"
+          },
+          {
+            "tag": "장점",
+            "date": "2026-10-21",
+            "source": "네이버 블로그 hialin",
+            "text": "일요일 제외, 조식을 중식으로 변경 가능! 일정에 따라 조식 또는 중식 이용으로 아이 컨디션 조절 및 물가 비싼 괌에서 식비 절약에 많은 도움이 되었음.",
+            "url": "https://m.blog.naver.com/hialin/224448848819"
+          },
+          {
+            "tag": "장점",
+            "date": "2025-05-03",
+            "source": "네이버 블로그 꾸꾸쑥쑥맘",
+            "text": "5살 아이랑 비치 수영장에서 가장 많은 시간을 보냈어요. 숙소랑도 가깝고 물이 따뜻하더라구요. 반면 두짓타니 수영장은 해가 많이 들지 않아서 오후엔 바람 불면 추웠어요.",
+            "url": "https://m.blog.naver.com/hyj06109/223854476876"
+          },
+          {
+            "tag": "단점/주의",
+            "date": "2026-12-17",
+            "source": "네이버 블로그 굴굴잉",
+            "text": "처음 배정받았던 객실에서 담배 냄새가 너무 많이 나서 객실을 바꿔달라고 요청했었는데요. 다행히 새로 배정받은 객실은 깔끔하고 괜찮았어요.",
+            "url": "https://m.blog.naver.com/kririchoi/224520301539"
+          },
+          {
+            "tag": "단점/주의",
+            "date": "2026-11-10",
+            "source": "네이버 블로그 짱구",
+            "text": "키즈카페처럼 아이들이 놀 수 있는 실내 놀이터가 없어요. 룸서비스로 주문할 수 있는 음식이 없어요.",
+            "url": "https://m.blog.naver.com/sjsjj-/224471406872"
+          },
+          {
+            "tag": "단점/주의",
+            "date": "2026-10-14",
+            "source": "네이버 블로그 by Mari",
+            "text": "측면 오션뷰 테라스 자체가 상당히 작은 편이었답니다. 괌 여행에서는 수영복이나 래시가드처럼 말려야 할 옷이 많은데 테라스에 빨래를 널어두기 어려웠던 점은 조금 불편했어요.",
+            "url": "https://m.blog.naver.com/powernbc31/224441069750"
+          },
+          {
+            "tag": "단점/주의",
+            "date": "2026-07-08",
+            "source": "부킹닷컴 Sze (Hong Kong, 가족, 9.0)",
+            "text": "Location, nice swimming pool, value. Play pool not open during our stay. (번역: 위치와 수영장, 가성비는 좋았으나 투숙 기간 동안 놀이 풀(Play pool)이 운영되지 않았습니다.)",
+            "url": "https://www.booking.com/hotel/gu/dusit-beach-resort-guam.html#tab-reviews"
+          },
+          {
+            "tag": "단점/주의",
+            "date": "2026-07-31",
+            "source": "부킹닷컴 Rester / Jarrett (US/Guam, 9.0)",
+            "text": "Water in shower didn't get very hot. / Shower wasn't fully functional. (번역: 샤워기 온수가 아주 뜨겁게 나오지 않거나 샤워기가 완전히 정상 작동하지 않았습니다.)",
+            "url": "https://www.booking.com/hotel/gu/dusit-beach-resort-guam.html#tab-reviews"
+          },
+          {
+            "tag": "만 5세 팁",
+            "date": "2026-11-02",
+            "source": "네이버 블로그 log_11_",
+            "text": "두짓타니, 두짓비치 메인풀은 4ft(약 121cm) 깊이로 유치원 아이들은 구명조끼를 착용해야만 하는 수심입니다. 두짓비치쪽 유아 물놀이터는 유치원 친구들이 앉아도 물에 잠기지 않을 만큼 얕은 수심이었어요.",
+            "url": "https://m.blog.naver.com/log_11_/224462122261"
+          },
+          {
+            "tag": "만 5세 팁",
+            "date": "2025-09-22",
+            "source": "부킹닷컴 Tanya (United States, 9.0)",
+            "text": "Free filtered water to fill cup/thermos and access to microwave 24/7. Great layout with easy access to the pool and beach. (번역: 컵과 보온병을 채울 무료 정수기와 24시간 전자레인지 이용이 가능하고 풀/해변 동선이 좋습니다.)",
+            "url": "https://www.booking.com/hotel/gu/dusit-beach-resort-guam.html#tab-reviews"
+          }
+        ],
+        "reviewSample": "네이버 블로그 12편 + 부킹닷컴 개별 8건 (누적 504건)"
       },
       {
-        id: "lotte",
-        name: "롯데호텔 괌",
-        en: "Lotte Hotel Guam",
-        area: "투몬 북단",
-        focus: true,
-        archetype: "한식 조식과 가성비 타워윙 클럽",
-        bookingScore: 7.5,
-        bookingReviews: 230,
-        bookingSub: "위치 8.5 / 직원 8.2 / 청결 7.8 / 시설 7.6 / 가성비 7.3",
-        bestPriceA: 337.36,
-        bestPriceB: 339.92,
-        bookingPriceA: 471,
-        bookingPriceB: 475,
-        recPriceA: 479.00,
-        recPriceB: 481.56,
-        recLabel: "타워윙 오션프론트 클럽 (타임세일, 라운지+조식)",
-        promoTag: "주말 타임세일 12/21 마감 임박",
-        urgent: true,
-        officialUrl: "https://www.lottehotel.com/guam-hotel/ko",
-        bookingUrl: "https://www.booking.com/hotel/gu/lotte-guam.html",
-        stats: { kids: 79, facility: 73, pool: 72, dining: 81, location: 82, relax: 78 },
-        statNotes: {
-          kids: "타워윙 3층 브레드이발소 클럽룸, 클럽라운지 만 0~11세 허용, 단 키즈풀 소형/수질 주의",
-          facility: "타워윙(마루바닥, 신관) vs 아일랜드윙(구관 화장실 노후) 편차 매우 큼",
-          pool: "수영장 규모 아담하고 미끄럼틀 노후, 대신 얕고 투명한 프라이빗 비치 스노클링 강점",
-          dining: "라세느 한식 조식 만족도 높음, 단 화/목/일 디너는 바베큐 뷔페로 퀄리티 주의",
-          location: "투몬 북단(도보 10~15분 언덕), 한국인 직원 상주로 비상 소통 최상, 맛집 제휴 할인",
-          relax: "탁 트인 파노라믹 오션뷰 및 문라이즈 스플래시(21+ 무료 주류 타임)"
+        "id": "lotte",
+        "name": "롯데호텔 괌",
+        "en": "Lotte Hotel Guam",
+        "area": "투몬 북단",
+        "focus": true,
+        "archetype": "한식 조식과 가성비 타워윙 클럽",
+        "bookingScore": 7.5,
+        "bookingReviews": 230,
+        "bookingSub": "위치 8.5 / 직원 8.2 / 청결 7.8 / 시설 7.6 / 가성비 7.3",
+        "bestPriceA": 337.36,
+        "bestPriceB": 339.92,
+        "bookingPriceA": 471,
+        "bookingPriceB": 475,
+        "recPriceA": 479,
+        "recPriceB": 481.56,
+        "recLabel": "타워윙 오션프론트 클럽 (타임세일, 라운지+조식)",
+        "promoTag": "주말 타임세일 12/21 마감 임박",
+        "urgent": true,
+        "officialUrl": "https://www.lottehotel.com/guam-hotel/ko",
+        "bookingUrl": "https://www.booking.com/hotel/gu/lotte-guam.html",
+        "stats": {
+          "kids": 79,
+          "facility": 73,
+          "pool": 72,
+          "dining": 81,
+          "location": 82,
+          "relax": 78
         },
-        priceRows: [
-          { room: "아일랜드윙 Partial Ocean Deluxe (55㎡)", bookingA: "$471", bookingB: "$475", officialA: "$337.36", officialB: "$339.92", note: "공홈 타임세일 (구관 노후화 주의, 타워윙 추천)" },
-          { room: "타워윙 Ocean Front Deluxe (45㎡, 룸온리)", bookingA: "$471", bookingB: "$475", officialA: "$375.98", officialB: "$378.56", note: "공홈 주말 타임세일 (~12/21, 부킹 대비 $95 절약)" },
-          { room: "타워윙 Ocean Front Deluxe (무료 조식2인)", bookingA: "$715", bookingB: "$719", officialA: "$486.20", officialB: "$489.52", note: "공홈 무료 조식 패키지 (부킹 대비 $229 절약)" },
-          { room: "타워윙 Ocean Front Club (라운지+조식)", bookingA: "$669", bookingB: "$673", officialA: "$479.00", officialB: "$481.56", note: "공홈 클럽형 타임세일 (부킹 대비 $190 절약)" },
-          { room: "타워윙 브레드이발소 풀사이드 클럽 (2실)", bookingA: "$705", bookingB: "$708", officialA: "$504.74", officialB: "$507.32", note: "3층 라운지 동일 층, 유아 어메니티/패밀리 침대" }
+        "statNotes": {
+          "kids": "타워윙 3층 브레드이발소 클럽룸, 클럽라운지 만 0~11세 허용, 단 키즈풀 소형/수질 주의",
+          "facility": "타워윙(마루바닥, 신관) vs 아일랜드윙(구관 화장실 노후) 편차 매우 큼",
+          "pool": "인피니티풀(튜브 불가/안전요원 없음), 소형 키즈풀(만 5~6세 다소 협소), 얕은 해변",
+          "dining": "라세느 한식 조식 만족도 높음, 단 화/목/일 디너는 바베큐 뷔페로 퀄리티 주의",
+          "location": "투몬 북단(도보 10~15분 언덕), 한국인 직원 상주로 비상 소통 최상, 맛집 제휴 할인",
+          "relax": "탁 트인 파노라믹 오션뷰 및 문라이즈 스플래시(21+ 무료 주류 타임)"
+        },
+        "priceRows": [
+          {
+            "room": "아일랜드윙 Partial Ocean Deluxe (55㎡)",
+            "bookingA": "$471",
+            "bookingB": "$475",
+            "officialA": "$337.36",
+            "officialB": "$339.92",
+            "note": "공홈 타임세일 (구관 노후화 주의, 타워윙 추천)"
+          },
+          {
+            "room": "타워윙 Ocean Front Deluxe (45㎡, 룸온리)",
+            "bookingA": "$471",
+            "bookingB": "$475",
+            "officialA": "$375.98",
+            "officialB": "$378.56",
+            "note": "공홈 주말 타임세일 (~12/21, 부킹 대비 $95 절약)"
+          },
+          {
+            "room": "타워윙 Ocean Front Deluxe (무료 조식2인)",
+            "bookingA": "$715",
+            "bookingB": "$719",
+            "officialA": "$486.20",
+            "officialB": "$489.52",
+            "note": "공홈 무료 조식 패키지 (부킹 대비 $229 절약)"
+          },
+          {
+            "room": "타워윙 Ocean Front Club (라운지+조식)",
+            "bookingA": "$669",
+            "bookingB": "$673",
+            "officialA": "$479.00",
+            "officialB": "$481.56",
+            "note": "공홈 클럽형 타임세일 (부킹 대비 $190 절약)"
+          },
+          {
+            "room": "타워윙 브레드이발소 풀사이드 클럽 (2실)",
+            "bookingA": "$705",
+            "bookingB": "$708",
+            "officialA": "$504.74",
+            "officialB": "$507.32",
+            "note": "3층 라운지 동일 층, 유아 어메니티/패밀리 침대"
+          }
         ],
-        promos: [
+        "promos": [
           "주말 타임세일 (예약 2026-12-18 ~ 12-21 마감 임박): 2박 이상 룸온리 최대 42%, 클럽/조식 최대 40% 할인.",
           "롯데호텔 리워즈 무료 회원 추가 할인(약 8~13%). 취소는 비수기 기준 체크인 4일 전까지 무료(11% 세금 포함).",
           "문라이즈 스플래시(21+): 타워윙 2층 야간 수영장 20:30~22:00 성인 전용 무제한 맥주/칵테일 무료.",
           "걸어서 맛집 지도 제휴: 객실 키 제시 시 JP 수퍼스토어, TGI 프라이데이스 15%, 네네치킨, 공연 할인."
         ],
-        pros: [
+        "pros": [
           "공홈 타임세일 적용 시 8개 호텔 중 타워윙 클럽룸($479) 가성비가 압도적 1위.",
           "타워윙 3층 브레드이발소 풀사이드 클럽룸은 라운지와 같은 층이라 유아 동선이 최적.",
           "라세느 한식 조식(김치, 미역국, 제육볶음 등)과 한국인 직원 상주로 소통이 가장 편함.",
           "파도가 잔잔하고 얕고 투명한 프라이빗 비치에서 모래놀이 및 물고기 스노클링 가능."
         ],
-        cons: [
+        "cons": [
           "아일랜드윙(구관)은 화장실 노후화가 뚜렷하고 수영장까지 이동 동선이 길고 불편함.",
           "키즈풀은 수심이 얕고 규모가 작으며 미끄럼틀 노후 및 물 순환 부족(이물질/벌레) 후기.",
           "Go Green 정책으로 2일 1회 청소 기본(아일랜드윙 바퀴벌레/청소 불만 사례 있음).",
           "라세느 디너는 금/토만 일반 뷔페, 화/목/일은 BBQ 뷔페로 퀄리티가 아쉽다는 후기."
         ],
-        tips: [
+        "tips": [
           "아일랜드윙과 타워윙 가격 차이가 약 $39뿐이므로 반드시 타워윙(또는 3층 브레드이발소 클럽)을 선택하세요.",
           "만 5세 라세느 조식은 어린이 요금($18.7) 부과 대상입니다(만 0~4세 무료).",
           "물놀이 후 에어컨 강한 로비/복도를 지나므로 여분 타월이나 가운을 챙겨두면 좋습니다."
         ],
-        notes: "오늘(12/21) 마감되는 주말 타임세일을 잡는다면 가장 부담 없는 비용으로 타워윙 클럽 라운지까지 경험할 수 있습니다.",
-        quotes: [
-          { tag: "장점", text: "더 클럽라운지는 3층에 위치해있고 룸도 3층이라 아이들과 애프터눈 티, 해피아워 먹으러 이동하기에 최적의 동선이에요", source: "네이버 블로그 남매 육아 일상", date: "2026-03-12", url: "https://m.blog.naver.com/ssong262/224214418345" },
-          { tag: "장점", text: "바닷물 얕고 투명, 어린아이도 놀기 좋음 파라솔/의자 완비, 조형물 많아 포토존 가득 커플룩 맞춰 사진 남기기도 딱! 스노클링도 제대로 가능! 산호 많은 곳(바닥이 어두운 곳)엔 물고기 왕창", source: "네이버 블로그 골드하트의 이코노미 포스트", date: "2026-01-22", url: "https://m.blog.naver.com/roy0709/224156421569" },
-          { tag: "단점/주의", text: "깔끔하고 넓긴했으나 세월의 흔적을 지울 수는 없는 화장실을 보고 남편이 방 옮기자 했습니다 하하 사진보다 실제로 볼때 더 노후화되고 깨끗하지 않아보임ㅠ", source: "네이버 블로그 괜찮은 하루", date: "2025-09-11", url: "https://m.blog.naver.com/jina1587/224004105344" },
-          { tag: "단점/주의", text: "그러나••• 공연도 없고 뷔페가아닌 무슨 바베큐뷔페?! 퀄도 떨어지고 맛도 없었다 ㅠㅠ", source: "네이버 블로그 윤코기", date: "2026-06-17", url: "https://m.blog.naver.com/kogiyun/224319002009" },
-          { tag: "만 5세 팁", text: "롯데호텔 건물과 가까운 쪽에 위치한 수영장은 아이들도 들어갈 수 있을 정도의 수심이 낮은 키즈 풀이에요 :) 작은 미끄럼틀도 있는데 상태가 좋진 않아서 아이들도 많이 타진 않더라구요ㅋㅋㅋㅋㅋ", source: "네이버 블로그 seeleelog", date: "2026-04-29", url: "https://m.blog.naver.com/seelee7830/224269774335" },
-          { tag: "만 5세 팁", text: "수영장 키즈존! 아이들 놀기에 물이 얕아서 좋았어요 단점은 키즈존쪽 물이 순환되는게 아니다보니 벌레들도 떠다니고 물이 조금 지저분했어요", source: "네이버 블로그 남매 육아 일상", date: "2026-03-12", url: "https://m.blog.naver.com/ssong262/224214418345" }
-        ]
+        "notes": "오늘(12/21) 마감되는 주말 타임세일을 잡는다면 가장 부담 없는 비용으로 타워윙 클럽 라운지까지 경험할 수 있습니다.",
+        "quotes": [
+          {
+            "tag": "장점",
+            "text": "더 클럽라운지는 3층에 위치해있고 룸도 3층이라 아이들과 애프터눈 티, 해피아워 먹으러 이동하기에 최적의 동선이에요",
+            "source": "네이버 블로그 남매 육아 일상",
+            "date": "2026-03-12",
+            "url": "https://m.blog.naver.com/ssong262/224214418345"
+          },
+          {
+            "tag": "장점",
+            "text": "바닷물 얕고 투명, 어린아이도 놀기 좋음 파라솔/의자 완비, 조형물 많아 포토존 가득 커플룩 맞춰 사진 남기기도 딱! 스노클링도 제대로 가능! 산호 많은 곳(바닥이 어두운 곳)엔 물고기 왕창",
+            "source": "네이버 블로그 골드하트의 이코노미 포스트",
+            "date": "2026-01-22",
+            "url": "https://m.blog.naver.com/roy0709/224156421569"
+          },
+          {
+            "tag": "단점/주의",
+            "text": "깔끔하고 넓긴했으나 세월의 흔적을 지울 수는 없는 화장실을 보고 남편이 방 옮기자 했습니다 하하 사진보다 실제로 볼때 더 노후화되고 깨끗하지 않아보임ㅠ",
+            "source": "네이버 블로그 괜찮은 하루",
+            "date": "2025-09-11",
+            "url": "https://m.blog.naver.com/jina1587/224004105344"
+          },
+          {
+            "tag": "단점/주의",
+            "text": "그러나••• 공연도 없고 뷔페가아닌 무슨 바베큐뷔페?! 퀄도 떨어지고 맛도 없었다 ㅠㅠ",
+            "source": "네이버 블로그 윤코기",
+            "date": "2026-06-17",
+            "url": "https://m.blog.naver.com/kogiyun/224319002009"
+          },
+          {
+            "tag": "만 5세 팁",
+            "text": "롯데호텔 건물과 가까운 쪽에 위치한 수영장은 아이들도 들어갈 수 있을 정도의 수심이 낮은 키즈 풀이에요 :) 작은 미끄럼틀도 있는데 상태가 좋진 않아서 아이들도 많이 타진 않더라구요ㅋㅋㅋㅋㅋ",
+            "source": "네이버 블로그 seeleelog",
+            "date": "2026-04-29",
+            "url": "https://m.blog.naver.com/seelee7830/224269774335"
+          },
+          {
+            "tag": "만 5세 팁",
+            "text": "수영장 키즈존! 아이들 놀기에 물이 얕아서 좋았어요 단점은 키즈존쪽 물이 순환되는게 아니다보니 벌레들도 떠다니고 물이 조금 지저분했어요",
+            "source": "네이버 블로그 남매 육아 일상",
+            "date": "2026-03-12",
+            "url": "https://m.blog.naver.com/ssong262/224214418345"
+          },
+          {
+            "tag": "장점",
+            "date": "2026-11-12",
+            "source": "네이버 블로그 김룰루",
+            "text": "객실도 카펫이 아닌 마루바닥이라 좋았고, 비염 환자는 진짜 이게 최고. 객실도 넓어서 캐리어를 아무 때나 펼쳐도 이동할 공간이 충분하다.",
+            "url": "https://m.blog.naver.com/lulu_kim_/224474319873"
+          },
+          {
+            "tag": "장점",
+            "date": "2026-01-18",
+            "source": "네이버 블로그 동백",
+            "text": "타워윙은 신관으로 거실과 침실 분리가 없는 대신 깔끔하고 습하지 않더라고요. 또한 전 객실 오션뷰에 수영장과 투몬비치와 연결되어 있답니다.",
+            "url": "https://m.blog.naver.com/dlalfdks/224151219963"
+          },
+          {
+            "tag": "장점",
+            "date": "2025-03-28",
+            "source": "부킹닷컴 Soojin (South Korea, 가족, 8.0)",
+            "text": "아기들 놀기 좋은 높이의 수영장 진짜 최고입니다. 직원들 모두 진심으로 친절하시고 특히 한국인 직원들이 항상 있어서 어려움 없이 지낼 수 있는 게 큰 장점입니다! 다만 라운지 저녁때 아이들이 먹을 게 없어서 밖에서 사먹었어요.",
+            "url": "https://www.booking.com/hotel/gu/lotte-guam.html#tab-reviews"
+          },
+          {
+            "tag": "단점/주의",
+            "date": "2026-07-08",
+            "source": "네이버 블로그 민선",
+            "text": "방 청소는 2일에 한번 해주시는데 이불 정리, 수건 세팅, 휴지통만 비워져 있고 바닥 머리카락 같은 건 하나도 안 치워줌. 다음엔 팁을 뒀는데도 동일했어요.",
+            "url": "https://m.blog.naver.com/minse0on/224340798169"
+          },
+          {
+            "tag": "단점/주의",
+            "date": "2026-05-09",
+            "source": "네이버 블로그 데이온",
+            "text": "단점: 1. 두짓타니보다 모래가 덜 부드러운 것 2. 투몬비치 조금 더 먼 것 3. 시내 중심부까지 걷기 어려움(유아 동반의 경우).",
+            "url": "https://m.blog.naver.com/fvivian/224280101132"
+          },
+          {
+            "tag": "단점/주의",
+            "date": "2026-11-29",
+            "source": "네이버 블로그 김룰루",
+            "text": "다만 인피니티 풀은 튜브 사용이 불가하고, 인명 구조 요원이 따로 없어 보호자가 세심하게 관찰하고 있어야 한다.",
+            "url": "https://m.blog.naver.com/lulu_kim_/224495114027"
+          },
+          {
+            "tag": "단점/주의",
+            "date": "2026-08-23",
+            "source": "부킹닷컴 Niminem (South Korea, 가족, 8.0)",
+            "text": "패밀리룸(아일랜드윙)에서 수영장, 비치까지 가는 동선이 너무 불편하다고 느꼈고 주차 칸이 부족해 항상 찻길 건너 주차장에 주차를 해야 함.",
+            "url": "https://www.booking.com/hotel/gu/lotte-guam.html#tab-reviews"
+          },
+          {
+            "tag": "단점/주의",
+            "date": "2025-03-09",
+            "source": "부킹닷컴 Ivan (South Korea, 가족)",
+            "text": "The hotel has great features for kids too. A playground and a dedicated kids pool! Breakfast buffet is 80% Korean food, not a great selection of fruit either. (번역: 키즈풀과 놀이터는 훌륭하나 조식 뷔페 80%가 한식이고 과일 종류가 다양하지 않습니다.)",
+            "url": "https://www.booking.com/hotel/gu/lotte-guam.html#tab-reviews"
+          },
+          {
+            "tag": "단점/주의",
+            "date": "2026-08-13",
+            "source": "부킹닷컴 Daniel (Guam)",
+            "text": "The club lounge was the best part of our stay, and so was our shower/bath. The flooring was loose so you could feel it with every step. (번역: 클럽 라운지와 욕실은 최고였으나 바닥 마루가 들떠 걸을 때마다 느껴졌습니다.)",
+            "url": "https://www.booking.com/hotel/gu/lotte-guam.html#tab-reviews"
+          },
+          {
+            "tag": "만 5세 팁",
+            "date": "2026-01-18",
+            "source": "네이버 블로그 동백",
+            "text": "키즈 수영장이 따로 있는데 생각보다 작아요(6살 아이는 재미없어함). 대신 워터 슬라이드도 있고 선착순 선베드 이용하며 시간이 금방 갔어요. 타워윙 6, 9, 12, 17층에 전자레인지가 있습니다.",
+            "url": "https://m.blog.naver.com/dlalfdks/224151219963"
+          },
+          {
+            "tag": "만 5세 팁",
+            "date": "2026-11-29",
+            "source": "네이버 블로그 김룰루",
+            "text": "해변 밑바닥에 조개껍질이나 돌, 부서진 산호가 많아 발 다칠 수 있으니 반드시 아쿠아슈즈 착용 필수다.",
+            "url": "https://m.blog.naver.com/lulu_kim_/224495114027"
+          }
+        ],
+        "reviewSample": "네이버 블로그 14편 + 부킹닷컴 개별 25건+ (누적 233건)"
       }
     ];
 
@@ -2192,61 +3378,61 @@
     });
 
     const REVIEW_SYNTHESIS = {
-      tsubaki: {
-        consensus: "2020년 오픈 신축 특유의 청결도와 넓은 객실(58㎡), 까사 오세아노 뷔페, 노키즈존이 아닌 26층 리나라 클럽 라운지 덕분에 만족도가 8개 호텔 중 가장 높습니다. 다만 투몬 중심에서 떨어진 언덕 위치와 자체 슬라이드 부재는 닛코 셔틀 연계 및 렌터카로 보완해야 합니다.",
-        room: "전 객실 오션뷰 발코니, 위생 소독 스티커 부착, 현대적이고 쾌적한 욕실. 객실 내 정수기/전자레인지가 없어 1층 탕비실(객실키 출입)이나 2층 히네카 델리를 이용해야 합니다.",
-        pool: "인피니티풀(08~23시) + 50cm 키즈풀(08~18시), 구명조끼/튜브/카약 무료 대여, 매일 3회 음악분수쇼(19:30 권장). 2026년 9월 투몬 비치 전용 계단이 신설됐고, 1층 등록 후 닛코 72m 슬라이드(~17시)를 무료 셔틀(30분 간격)로 이용할 수 있습니다.",
-        dining: "까사 오세아노 디너(초밥/연어/무제한 생맥주/와인, 수요일 휴무)와 조식 퀄리티 최상위. 단 유아용 빵/한식 구성은 두짓타니가 더 편했다는 비교 후기도 있습니다. 26층 리나라 클럽 라운지는 아이 입장 가능하나 냉방이 매우 강합니다.",
-        kids5: "체크인 시 유아 물놀이 장난감 증정 사례가 많으며, 50cm 키즈풀보다는 구명조끼를 입고 부모와 인피니티풀에서 노는 비율이 높습니다. 라운지용 아이 가디건을 반드시 챙기세요."
+      "tsubaki": {
+        "consensus": "2020년 오픈한 마루 바닥 신축 객실(전 객실 오션뷰 58㎡ 이상)과 아기 응급상황까지 챙기는 세심한 응대, 까사 오세아노 뷔페 퀄리티 덕분에 부모 휴양과 청결 만족도는 괌 1위입니다. 반면 까사 오세아노 직원 서빙식 조식의 번거로움, 매일 고정되는 클럽 라운지 메뉴, 12시 체크아웃 후 수영장 이용 불가, 건비치 도보 7~8분(산호 바닥)이 공통으로 지적됩니다.",
+        "room": "카펫이 아닌 원목 마루 바닥이라 비염/알레르기 가족에게 쾌적하며 58㎡ 넓은 객실, 2인 세면대, 비데, 무료 미니바, 웰컴 디저트, 침대 가드 무료 제공 만족도가 최상입니다. 다만 TV 유튜브/넷플릭스 미지원, 25층 이상 발코니 고소감, 금요일 저녁 주차장 만차 시 닛코 호텔 주차가 아쉬움으로 꼽힙니다.",
+        "pool": "성인풀(수심 깊음, 08~23시, 밤수영 물 다소 차가움)과 50cm 유아풀(08~18시), 하루 3회 분수쇼가 깔끔하며 아쿠아슈즈/스노클링 장비/유아 튜브를 무료 대여합니다(성인 튜브는 1개뿐). 자체 슬라이드는 없으나 바로 옆 닛코 72m 슬라이드 무료 셔틀로 보완하며, 12시 체크아웃 이후에는 수영장 이용이 불가합니다.",
+        "dining": "1층 까사 오세아노(우동, 김치전, 쌀밥, 하겐다즈)는 퀄리티가 최상이나 직원이 직접 담아주는 서빙 방식과 08:30~09:00 대기, 현장 결제($74.8/2인) 부담이 네이버/부킹닷컴 공통 불만입니다. 26층 리나라 라운지는 2박까지는 만족스럽지만 메뉴가 매일 같고 창가석 에어컨이 매우 추워 안쪽 좌석이 유리합니다.",
+        "kids5": "아이 응급 시 차량과 타월/물까지 챙겨주는 최고 수준 친절도가 강점입니다. DFS 무료 셔틀은 종료되었고 돈키호테 무료 셔틀과 투몬 유료 셔틀($7)이 운영되며, 생수/라면/간식은 도보 5분 닛코 로비 상점이 가장 실용적입니다. 귀국일 12시 퇴실 후 풀 이용 불가에 맞춰 오전에 물놀이를 끝내세요."
       },
-      dusitthani: {
-        consensus: "더 플라자 쇼핑몰 실내 직결과 투몬 비치 정면 오션뷰, 두짓비치 풀 공유까지 '위치와 밸런스'에서 가장 안정적인 5성급입니다. 반면 샤워실 물 넘침, 건물 그늘로 차가운 본관 수영장 수온, 성수기 키즈클럽 조기 마감, 카펫 바닥이 반복 지적됩니다.",
-        room: "5성급 특유의 고급 인테리어와 방음, 파노라마 오션뷰, 미니바 1회 무료. 다만 바닥이 카펫이고 샤워실 문 하단 고무 패킹이 없어 세면대 쪽(배수구 없음)으로 물이 넘치는 구조와 헐거운 침대가드가 잦은 불만입니다.",
-        pool: "본관 풀은 아담하고 높은 건물 그늘로 수온이 차가워 온수 자쿠지에 사람이 몰립니다. 대신 바로 옆 자매 호텔 두짓비치 수영장(햇볕 잘 들고 키즈 스플래시/슬라이드 보유)을 무료 공유해 보완하는 것이 정석입니다.",
-        dining: "3층 아쿠아 통창 오션뷰 조식(피크 15~20분 대기), 태국식 소이, 해변 선셋 타시 그릴 만족도 우수. 두짓 골드 무료 가입 시 호텔 내 식당/카페 10% 할인. 단 리조트 내 점심 영업은 아쿠아와 타시 그릴 2곳뿐입니다.",
-        kids5: "만 5세 이하 조식 무료이나 두짓 클럽 라운지는 만 12세 미만 18:00 이후 출입 제한입니다. 파이러트 베이 키즈클럽(만 5~12세)은 1월 성수기에 체크인 시점 이미 마감되므로 사전 예약이 필수입니다."
+      "dusitthani": {
+        "consensus": "더 플라자 쇼핑몰 실내 직결과 투몬 비치 정면 오션뷰, 두짓비치 풀 무료 공유까지 '위치와 밸런스'에서 가장 안정적인 5성급입니다(2026년 3월 T갤러리아 종료 이후에도 더 플라자, 두짓 플레이스, 비치인쉬림프, ABC마트 실내 연결 독보적). 반면 전 객실 샤워실 물 샘, 성수기 체크인 지연, 바닥 카펫 먼지/청소 편차, 차가운 본관 풀 수온이 반복 지적됩니다.",
+        "room": "5성급 인테리어와 파노라마 오션뷰, 넓은 주차장(식당/ABC마트 실내 연결)이 장점입니다. 그러나 바닥이 카펫이라 흰 양말이 까매지거나 먼지로 목이 아프다는 부킹닷컴/블로그 지적이 반복되며, 전 객실 샤워실 문 아래 물 샘 현상, 욕실 사용감, 엘리베이터 배차 지연, 옆방 방음 취약, 체크인 1~2시간 지연 사례가 확인됩니다.",
+        "pool": "본관 풀은 아담하고 높은 건물 그늘로 수온이 차가워 오후 바람 불면 춥고 온수 자쿠지에 인원이 몰립니다. 대신 바로 옆 자매 호텔 두짓비치 수영장(해가 잘 들고 유아 물놀이터/슬라이드 보유)을 무료 공유해 보완하는 것이 정석이며, 메인풀 수심이 약 121cm라 만 5세는 구명조끼 필수입니다.",
+        "dining": "3층 아쿠아 조식은 오션뷰가 훌륭하나 피크 혼잡과 강한 에어컨(아이 긴옷 필수)이 단점이며 태국식 소이, 주차장 연결 비치인쉬림프가 인기입니다. 30층 클럽 라운지는 티타임(13~15시)은 단출하지만 칵테일 아워(16~18시 아이 입장 가능, 18~19시 노키즈존)는 윙/롤 등으로 아이 저녁 대체가 가능합니다.",
+        "kids5": "만 5세 생일이 지나야 단독 입장 가능한 두짓비치 키즈클럽(반일 $45, 종일 $85, 룸차지 가능)은 한/일 아동 위주라 영어 수업보다는 돌봄/놀이 용도로 적합합니다. 1월 성수기 조기 마감되므로 사전 예약이 필수이며, 추가 침구 요청 누락 사례가 있어 체크인 시 바로 재확인하세요."
       },
-      hyatt: {
-        consensus: "열대 정원 속 4개 수영장과 슬라이드 2종, 수심이 길고 얕아 스노클링하기 좋은 투몬 비치 직결, 시내 도보권 덕분에 만 5세 가족 실후기 만족도가 매우 높습니다. 다만 클래식 호텔 특유의 연식과 습기, 욕조 샤워기 부재는 감안해야 합니다.",
-        room: "전 객실 오션뷰이며 리노베이션/클럽 객실은 마루바닥이라 알러지 아이에게 유리합니다. 반면 욕조에 별도 샤워기가 없고 샤워부스 아래 틈새 물 튐, 변기 칸 방음 약함, 높은 습도(제습기 가동 소음)가 반복 언급됩니다.",
-        pool: "3개 연결 풀 + 유아풀 + 슬라이드 2종(~18시 마감). 파란 긴 슬라이드는 가드 상주로 느리고, 회색 짧은 슬라이드는 가드 없이 빠르고 착수 수심이 깊어 부모 대기가 필수입니다. 앞 바다는 모래가 곱지만 산호 조각 때문에 아쿠아슈즈 필수입니다.",
-        dining: "1층 카페 키친 조식은 흰밥, 미역국/된장국, 김치, 비빔밥, 누들 스테이션 등 한식/일식이 탄탄합니다. 12층 리젠시 클럽은 아이 동반 가능하며 해피아워(17~19시)가 무난하지만 3박 이상 연박 시 메뉴가 단조롭습니다.",
-        kids5: "만 12세 이하 투숙 무료, 롤어웨이 엑스트라베드 무료, 실내 키즈 라운지 무료(09~17시), 신장 130cm 미만 구명조끼 필수(무료 대여). 체크인 전 이메일로 제습기/고층/아기침대를 요청해 두세요."
+      "hyatt": {
+        "consensus": "열대 정원 속 4개 수영장(두짓타니보다 규모 큼)과 슬라이드 2종, 얕고 고운 투몬 비치 직결, 무료 키즈 라운지와 만 5세 이하 조식 무료 덕분에 가족 실후기 만족도가 매우 높습니다. 다만 클래식 호텔 특유의 연식과 습기, 비리뉴얼 저층 에어컨 약화, 연못 두꺼비 야간 소음, 샤워기 필터 변색이 명확한 주의점입니다.",
+        "room": "전 객실 오션뷰이며 리노베이션/클럽 객실은 마룻바닥이라 알레르기 아이에게 유리합니다. 반면 비리뉴얼 저층(4층 등)은 고층 대비 냉방이 약하고, 욕조 별도 샤워기 부재, 샤워부스 물 튐, 이틀 만에 황토색 되는 수질(샤워 필터 필수), 침대 헤드 개미 사례, 베개 꺼짐, 연못 쪽 두꺼비 야간 소음이 보고됩니다.",
+        "pool": "동굴형 풀(1.2m), 볕 잘 드는 얕은 유아풀, 슬라이드 2종(~18시 마감)으로 두짓타니보다 풀 규모가 훨씬 큽니다. 파란 긴 슬라이드는 안전요원 상주로 느리고 회색 짧은 슬라이드는 빠르고 착수 수심이 깊어 부모 대기가 필수입니다. 앞바다는 고운 모래지만 산호 조각과 최근 녹조 증가 지적이 있어 아쿠아슈즈가 필요합니다.",
+        "dining": "1층 카페 키친 조식은 만 5세 이하 무료(성인 $35.2, 만 6~12세 $17.6)이며 흰밥, 미역국, 김치, 비빔밥, 누들 스테이션이 탄탄하지만 3박 이상은 메뉴가 단조롭습니다. 12층 리젠시 클럽은 아이 동반 가능하며 해피아워(17~19시)가 무난하고, 도보 5분 투몬 중심 맛집 접근성이 좋습니다.",
+        "kids5": "만 12세 이하 투숙 무료, 롤어웨이 엑스트라베드 무료, 리조트 센터 구명조끼/암링 무료 대여(08~18시), 실내 키즈 라운지 무료(09~17시 키카드 입장), 로비 앵무새 색칠놀이가 강점입니다. 단 키즈 프로그램은 위탁형이 아닌 보호자 동반 체험형이며, 체크인 전 이메일로 고층 리뉴얼 마루 객실과 제습기를 요청하세요."
       },
-      hoshino: {
-        consensus: "괌 유일 파도풀과 360m 유수풀, 30cm 키즈풀을 PIC보다 훨씬 한산하게 누릴 수 있고 별도 키즈 뷔페와 공홈 무료 공항셔틀까지 갖춘 워터파크 강자입니다. 단 투몬 시내에서 6km 떨어진 타무닝 외곽이라 차량 이동이 필수이며, 윙동과 타워동의 객실 격차가 큽니다.",
-        room: "타워동(Deluxe, 45㎡)은 마루바닥 + 오션뷰 뷰바스 + 해피아워(16:30~19:30)로 호평이 뚜렷합니다. 반면 윙동(Premier)은 1992년 구 온워드 건물로 카펫 바닥에 연식감이 느껴지고 주차장까지 동선이 멂니다.",
-        pool: "워터파크(09:30~17:30, 체크아웃 당일도 이용 가능)에 파도풀(1.2m), 360m 유수풀, 30cm 유아풀, 온수 자쿠지, 만타 슬라이드까지 완비. 슬라이드 대기가 거의 없어 20번 연속 탔다는 후기가 나올 정도로 여유롭습니다.",
-        dining: "2026년 여름 CHOCHO로 리뉴얼된 조식당에 어린이 전용 키즈 뷔페(KIDS BUFFET ENTRANCE)가 별도 운영됩니다. 성인 메뉴는 일식 비중이 높아 양식 위주 선호 시 호불호가 있으며, 공홈 예약 시 동반 만 11세 이하 조식 무료입니다.",
-        kids5: "도보 5~9분 페이레스 마트, 무료 GPO 셔틀(14인 선착순)을 활용하기 좋습니다. 15% 할인/얼리체크인 플랜은 환불 불가이므로 일정 확정 후 타워동(Deluxe) 예약을 권장합니다."
+      "hoshino": {
+        "consensus": "괌 최대 규모 워터파크(유일한 파도풀, 360m 유수풀, 4종 슬라이드, 30cm 키즈풀)를 평일에는 대기 없이 여유롭게 즐길 수 있고 공홈 무료 공항셔틀, 만 11세 이하 조식 무료까지 갖춘 물놀이 가성비 강자입니다. 반면 투몬 시내에서 멀어 렌트카/택시 필수, 야간 수영 불가, 해초 많은 앞바다, 122cm 만타 키 제한이 명확한 한계입니다.",
+        "room": "타워동(디럭스 오션프론트)은 타일/마루 바닥, 샤워헤드 2개, 화장실/욕실 분리, 요청 없이 기본 비치된 유아 발받침대, 큰 침대, 워터파크/조식당/지상주차장 근접 동선이 압도적으로 유리합니다. 단 침대 매트리스가 다소 단단하고, 지하주차장에 엘리베이터가 없어 유모차/짐 이동 시 반드시 지상 주차장을 이용하세요.",
+        "pool": "월~금 평일에는 썬베드 경쟁 없이 슬라이드를 바로 탈 만큼 한산합니다. 30cm 키즈풀과 유수풀, 파도풀, 체온 유지용 온수풀이 만 5세에게 최고지만 시그니처 만타 슬라이드는 122cm 이상 제한으로 만 5세 탑승이 어렵습니다. 야간 수영 불가 및 해초 많은 앞바다는 투몬 이동으로 보완하세요.",
+        "dining": "2026년 여름 리뉴얼된 올데이 다이닝 'CHOCHO' 조식은 깔끔하다는 호평과 가짓수가 단출하다는 평이 공존합니다(기대치 조절 권장). 2026년 가을 비치클럽(버거/타코/립)이 신규 오픈했고, 타워동 해피아워(16:30~19:30)는 주류/음료 위주이며 안주는 스낵뿐이라 식사 대용은 불가합니다.",
+        "kids5": "1층 키즈클럽(요일별 클래스, 색칠놀이, 보드게임, 부모 다리마사지기)과 일/화/목 저녁 차모르 해변 파티가 만족도가 높습니다. 도보 5분 24시간 페이레스 마트, 층별 제빙기, 세탁실이 편리하며 공홈 예약 시 무료 공항셔틀과 만 5세 조식/워터파크 무료를 꼭 챙기세요."
       },
-      crowne: {
-        consensus: "2022년 대규모 리노베이션으로 마루바닥과 깔끔한 신상급 룸 컨디션(부킹닷컴 8.8점), 투몬 비치 직결, 재미있는 슬라이드 2개를 합리적 가격에 누릴 수 있습니다. 다만 매우 높은 침대 높이, 다소 아담한 기본 객실(8평), 시내 도보 1.5km 거리, 보호자 동반 필수 키즈클럽이 약점입니다.",
-        room: "리모델링 완료된 마루바닥과 쾌적한 욕실, 탁 트인 오션뷰 발코니가 강점입니다. 단 기본룸이 약 27㎡(8평)로 좁고 수압 약함, 발코니 건조대 부재, 그리고 호텔 중 최고 수준의 매우 높은 침대(헐거운 가드)가 핵심 주의점입니다.",
-        pool: "성인 인피니티풀(09~21시) + 워터슬라이드 2개(초록 개방형, 노랑 원통 고속형)가 있는 키즈풀(09~19시). 잔디밭 너머 바로 투몬 비치와 연결되고 구명조끼/아쿠아슈즈 무료 대여 가능하나 온수 자쿠지는 없습니다.",
-        dining: "더 테라스 조식(성인 $35, 만 4~11세 $17.5+10%)은 흰죽/김/계란 등 기본기는 갖췄지만 가짓수가 심플하고 피크 타임 좌석 대기가 발생합니다. 공홈 Family Getaway 패키지 이용 시 만 4~11세 조식 무료입니다.",
-        kids5: "실내 키즈클럽(09~18시)은 깔끔하고 무료이나 반드시 보호자 동반이 필요합니다(드롭오프 불가). 투몬 중심 이동은 호텔 앞 무료 돈키호테/수요일 야시장 셔틀을 활용하세요."
+      "crowne": {
+        "consensus": "2022년 전면 리노베이션으로 마루 바닥, 오션뷰, 깔끔한 인테리어(부킹닷컴 8.8점)를 합리적 가격에 누릴 수 있으며 저녁 무료 스모어와 오후 팝시클, 분리된 키즈풀/성인풀이 가족 호응이 높습니다. 반면 기본 객실 협소(~8평), 높은 침대, 관리 부실한 실내 키즈룸, 오전 찬 풀 수온, 오후 4~5시 늦은 청소가 반복 단점입니다.",
+        "room": "카펫 없는 마루 바닥과 맑은 샤워기 필터, 발코니 오션뷰가 쾌적합니다. 그러나 기본 객실은 3인 가족이 앉을 공간이 부족할 만큼 협소하고 침대 높이가 매우 높아(가드 헐거움) 캐리어/쿠션으로 낙상 보완이 필요합니다. 어메니티 미충전, 오후 4~5시 늦은 하우스키핑, 약한 수압, 샤워가운 부재도 반복 지적됩니다.",
+        "pool": "키즈풀과 성인풀이 분리되어 만 5세 물높이와 슬라이드 2종에 딱 맞지만 초등학생에겐 단출합니다. 오전에 수영장 물이 차가우므로 오전엔 한적한 리조트 앞 해변(모래가 거칠고 해초/물고기 있어 아쿠아슈즈 필수), 물이 데워지는 정오 12시 이후 수영장 루틴이 최적입니다. 저녁 18:30~19:30 무료 스모어와 라이브 공연 만족도가 높습니다.",
+        "dining": "더 테라스 조식은 투몬 비치 오션뷰와 키즈코너(감튀/너겟), 한식/소바가 무난하고 Family Getaway 요금 시 만 4~11세 무료입니다. 다만 별도 현장 결제 시 성인 $35+10%로 매우 비싸고 08:30~09:30 대기가 길어 반드시 객실 포함 예약과 이른 식사를 추천합니다.",
+        "kids5": "유아풀 옆 실내 키즈룸은 보호자 동반 필수일 뿐 아니라 2026년 후기에서 관리 상태가 좋지 않아 바로 나왔다는 평이 있어 보육/키즈카페 기대는 낮추세요. 대신 외부 투어 시 비치타월 지참이 가능하고 리조트 피 $0, 무료 주차, 런더리룸이 실용적입니다. 땡볕 투몬 중심 도보는 15분 이상 걸려 차량/셔틀이 편합니다."
       },
-      pic: {
-        consensus: "만 5~6세 아이의 순수 재미와 체력 소모, 친절한 클럽메이트, 시헤키 키즈클럽 드롭오프(부모 자유시간)에서는 대체 불가 1위입니다. 반면 로얄타워조차 피해 가기 어려운 화장실 노후화와 꿉꿉한 습기, 비즈니스호텔급 조식, 산호초 해변이 가장 뚜렷한 감점 요인입니다.",
-        room: "로얄타워가 오세아나보다 넓고 뷰가 좋지만, 물놀이객 출입이 잦아 양쪽 모두 화장실 줄눈 변색과 어두운 조명, 습기 꿉꿉함이 공통으로 지적됩니다. 체크인 시 제습기, 건조대, 침대 붙이기 요청이 필수입니다.",
-        pool: "파도풀, 유수풀, 카약, 20cm 유아풀, 해양스포츠 등 70여 종 액티비티 압도적 1위(체크아웃 후에도 팔찌 받아 당일 이용 가능). 단 수족관 스윔스루 스노클링은 키 120cm 이상+수영 가능자 제한이며 앞 해변은 산호초로 아쿠아슈즈 필수입니다.",
-        dining: "성인 골드카드 시 만 2~11세 무료라 가성비가 높습니다. 스카이라이트 조식은 아쉽고 리필이 느리지만 한식이 있어 아이 식사 해결은 쉬우며, 비스트로와 석식 무제한 주류, 외부 제휴 식사 쿠폰으로 보완하는 패턴이 많습니다.",
-        kids5: "시헤키 키즈클럽(만 4~12세, 골드카드 무료)은 당일 현장 선착순 등록만 가능합니다(09:00 오픈, 08:50에도 10팀 대기). 한국 출발 항공권 제시 조건의 공홈 MEGA SALE 가격이 부킹닷컴 대비 압도적으로 저렴합니다."
+      "pic": {
+        "consensus": "만 5세 아이에게 70여 가지 워터파크(유아풀 2곳만으로도 3일 순삭), 1시간 교대로 휴대폰 없이 철저히 감시하는 안전요원, 무료 시헤키 키즈클럽, 전용 비치까지 '놀이 천국'입니다. 반면 오세아나동 중심의 극심한 객실 노후화/위생 불만, 냉방 없는 일반 로비, 기대 이하의 골드패스 식사 퀄리티가 가장 뚜렷한 트레이드오프입니다.",
+        "room": "동별 격차가 극단적입니다. 오세아나동(특히 B동)은 메인/식당까지 편도 8~10분 도보에 변기 막힘, 개미, 구형 다이얼 에어컨, 벽부착 욕실 어메니티 위생 불량이 집중됩니다. 반면 로얄동 3~4층 시헤키룸은 헐리웃 저상침대, 객실 내 전자레인지, 빨래건조대, 비데, 복도 공용 유모차까지 만 5세 만족도가 확연히 다릅니다.",
+        "pool": "워터파크와 부드러운 모래 전용 비치는 괌 압도적 1위이며, 특히 1시간마다 교대하며 휴대폰을 일절 보지 않는 안전요원 덕분에 부모 안심도가 최상입니다. 단 인공 수족관 스노클링은 신장 120cm 이상 및 수영 가능 조건이라 만 5세는 입장이 어려우며, 유아풀/라군 카약/서커스로 충분합니다.",
+        "dining": "골드패스는 만 5세 무료 혜택이 크지만 음식 퀄리티 기대치는 낮춰야 합니다. 시헤키 스낵쉑(생양파/패티 불만)과 비스트로 키즈 메뉴 평이 낮으며, 스카이라이트(무한 카스 생맥주/와인, 단 3일 동일 메뉴/식기 얼룩 아쉬움)와 홋카이도 라멘(덜 짜게 요청), 외부 제휴 식당(비치인쉬림프) 활용이 핵심입니다.",
+        "kids5": "시헤키 키즈클럽(만 4~12세 무료)은 당일 09시 선착순이라 08:50 전 대기 필수입니다. 일반 체크인/예약 로비는 에어컨이 없어 후덥지근하며(로얄클럽 데스크만 냉방), 화장실 슬리퍼가 없으니(룸슈즈 매우 미끄러움) 개인 욕실 슬리퍼, 세면용품, 샤워 필터를 꼭 챙기고 침대가드 곰팡이 여부를 바로 확인하세요."
       },
-      dusitbeach: {
-        consensus: "투몬 정중앙 ABC마트/상가 실내 직결 입지와 마루바닥 객실, 두짓타니 수영장 무료 공유 혜택을 두짓타니보다 $230~$300 저렴하게 누리는 실속형 선택지입니다. 반면 구 아웃리거 건물 특성상 설비 고장과 하수구 냄새 등 객실 컨디션 복불복이 가장 큰 리스크입니다.",
-        room: "두짓타니와 달리 마루바닥이라 맨발로 다니는 아이에게 좋고 복도에 정수기/전자레인지가 있어 편리합니다. 하지만 침대 삐그덕, 샤워기/조명/블라인드 파손, 카드키 오류, 하수구 냄새 등 노후/관리 편차 후기가 뚜렷합니다.",
-        pool: "입구 앞 얕은 키즈 스플래시 풀과 속도 빠른 슬라이드(착수 수심 깊어 부모 동반 필수), 메인풀 수심 약 121cm로 키 140cm 미만 구명조끼 의무 착용. 팔찌를 차면 두짓타니 수영장도 자유롭게 교차 이용합니다.",
-        dining: "팜카페 조식은 뷰는 좋으나 맛과 가짓수가 평범하다는 평이 많습니다. 대신 조식을 중식으로 변경할 수 있어 아이 낮잠 일정에 유연하며, 걸어 나가면 투몬 중심 맛집과 ABC마트가 바로 연결됩니다.",
-        kids5: "실내 키즈카페가 없고 해변 선베드/파라솔($25)은 유료이며 바닥 돌 때문에 아쿠아슈즈가 필요합니다. 두짓 클럽 라운지는 만 12세 미만 18:00 이후 입장 제한을 꼭 기억하세요."
+      "dusitbeach": {
+        "consensus": "투몬 중심(두짓 플레이스, JP 슈퍼스토어 직결) 최고의 가성비, 마루 바닥, 햇볕 들어 따뜻한 수영장과 두짓타니 풀 무료 공유, 24시간 복도 정수기/전자레인지, 조식 중식 전환까지 실속이 뛰어납니다. 반면 실내 키즈 놀이터와 룸서비스 음식 부재, 노후 화장실/샤워 온수 편차, 좁은 테라스, Play pool 휴장 리스크가 단점입니다.",
+        "room": "카펫이 아닌 마루 바닥이라 물티슈 청소가 편하고 3박 내내 샤워 필터가 깨끗했다는 후기가 많습니다. 다만 리모델링 연식이 쌓여 구식 화장실/오픈형 변기, 샤워 온수 미흡, 최초 배정방 담배 냄새(교체 해결), 7층 등 사선형 테라스가 매우 좁아 수영복 건조가 불편한 점은 복불복 리스크입니다.",
+        "pool": "본관 풀이 두짓타니보다 해가 잘 들어 수온이 따뜻하고 유아 물놀이터(앉아도 안 잠기는 수심)와 슬라이드, 농구대, 유아용 소형 구명조끼가 잘 갖춰져 있습니다. 메인풀 수심은 약 121cm로 만 5세 구명조끼 필수이며, 2026년 7월 부킹닷컴 후기에서 놀이 풀(Play pool) 미운영 사례가 있어 체크인 전 가동 여부를 확인하세요.",
+        "dining": "팜카페 조식은 뷰는 좋으나 메뉴가 평범한 대신 일요일 제외 조식을 중식으로 변경할 수 있어 아이 낮잠/식비 절약에 아주 유용합니다. 단 룸서비스 음식이 전혀 없고 클럽 라운지 칵테일 아워는 저녁 대용으로 부족하므로(만 12세 미만 18시 이후 제한), 바로 연결된 투몬 맛집과 24시간 로비 카페를 활용하세요.",
+        "kids5": "실내 키즈 놀이터가 없으므로 비 오는 날 대안이 부족하며, 해변 선베드/파라솔($25) 유료 및 돌 바닥 대비 아쿠아슈즈가 필요합니다. 전 층 복도 24시간 전자레인지와 무료 정수기/제빙기, P층 세탁실($5), 아기침대 무료(재고 한)가 육아 실용성을 높여줍니다."
       },
-      lotte: {
-        consensus: "한국인 직원 상주와 한식 비중 높은 라세느 조식, 얕고 투명한 프라이빗 비치, 그리고 오늘(12/21) 마감되는 타임세일 기준 타워윙 클럽룸($479)의 압도적 가성비가 강점입니다. 단 아일랜드윙 노후화, 소형 키즈풀 수질/미끄럼틀 노후, 요일별 BBQ 디너, 2일 1회 청소가 명확한 주의점입니다.",
-        room: "타워윙(마루바닥, 신관, 수영장 직결)과 아일랜드윙(구관, 화장실 노후화 뚜렷, 수영장 동선 긺)의 체감 격차가 큽니다. 특히 타워윙 3층 브레드이발소 풀사이드 클럽룸은 3층 라운지와 같은 층이라 유아 동선이 최상입니다.",
-        pool: "타워윙 2층 인피니티풀(튜브 반입 금지 구간 있음)과 소형 키즈풀이 있으나 키즈존은 물 순환이 약해 벌레/이물질 지적과 미끄럼틀 노후 후기가 있습니다. 대신 오솔길로 연결된 프라이빗 비치는 얕고 투명해 아이 모래놀이와 스노클링 평이 좋습니다.",
-        dining: "라세느 조식은 김치/미역국/제육볶음 등 한식과 유아 식기가 잘 되어 있습니다. 반면 라세느 디너는 금/토만 일반 뷔페, 화/목/일은 바베큐 뷔페로 운영되며 퀄리티 불만 후기가 있습니다. 야간 문라이즈 주류 이벤트는 만 21세 이상 전용입니다.",
-        kids5: "Go Green 정책으로 2일 1회 청소 기본. 아일랜드윙과 타워윙 가격 차이가 약 $39뿐이므로 반드시 타워윙 이상을 고르세요. 라세느 조식은 만 5세부터 어린이 요금($18.7)이 부과됩니다."
+      "lotte": {
+        "consensus": "24시간 상주 한국인 직원의 응급/소통 대응, 타워윙 마루 바닥, 김치찌개/미역국 등 한식 비중 80% 라세느 조식, 오늘(12/21) 마감 타임세일 클럽룸($479) 가성비가 강점입니다. 반면 아일랜드윙 노후화/동선 불편, Go Green 2일 1회 청소 및 바닥 청소 미흡, 인피니티풀 안전요원 부재, 주차장 협소가 반복 지적됩니다.",
+        "room": "타워윙(리모델링 신관, 마루 바닥, 꿉꿉함 적고 수영장 직결)과 아일랜드윙(구관, 수영장까지 계단 동선 불편, 일부 바퀴벌레/노후 화장실) 격차가 큽니다. 타워윙은 $39 차이뿐이므로 반드시 타워윙 이상(특히 3층 브레드이발소 풀사이드 클럽)을 고르되 일부 객실 마루 들뜸과 2일 1회 청소(팁을 둬도 바닥 머리카락 미흡)를 감안하세요.",
+        "pool": "타워윙 2층 인피니티풀은 튜브 반입 불가이며 인명 구조 요원이 상주하지 않아 보호자 밀착 주시가 필수입니다. 소형 키즈풀은 수심이 매우 얕아 만 5~6세에겐 금방 시시할 수 있으며, 20:30~22:00은 만 21세+ 성인 전용 문라이즈 스플래쉬입니다. 해변은 산호/조개껍질이 많아 아쿠아슈즈가 필수입니다.",
+        "dining": "라세느 조식은 한식이 약 80%(김치 3종, 김치찌개, 미역국, 불고기, 제육)로 한국 가족에게 편하지만 과일 가짓수가 아쉽고 만 5세부터 어린이 요금($18.7)이 부과됩니다. 라세느 디너(화/목/일 BBQ) 불만이 많고, 클럽 라운지 해피아워(17~19시, 보쌈/볶음밥/스파게티)는 성인 만족 대비 아이 입맛 호불호가 갈립니다.",
+        "kids5": "아일랜드윙 5층 무료 키즈 잉글리쉬(10~12시, 사전 예약)는 만 5세부터 참여 가능해 만족도가 높으며, 센트럴윙 6층 드림하이 실내 놀이터(수요일 휴무)는 유료입니다. 타워윙 6/9/12/17층 복도 끝에 전자레인지가 있고, 주차장 만차 시 길 건너 공터 주차 및 유아 동반 시내 도보 불가(차량 필요)를 참고하세요."
       }
     };
 
@@ -2494,9 +3680,18 @@
       renderSelector();
       const h = HOTELS.find(x => x.id === state.selectedHotel) || HOTELS[0];
       const syn = REVIEW_SYNTHESIS[h.id];
+      const qCounts = {
+        "전체": h.quotes.length,
+        "장점": h.quotes.filter(q => q.tag === "장점").length,
+        "단점/주의": h.quotes.filter(q => q.tag === "단점/주의").length,
+        "만 5세 팁": h.quotes.filter(q => q.tag === "만 5세 팁").length,
+        "부킹닷컴": h.quotes.filter(q => q.url.includes("booking.com")).length
+      };
       const filteredQuotes = state.quoteFilter === "전체"
         ? h.quotes
-        : h.quotes.filter(q => q.tag === state.quoteFilter);
+        : (state.quoteFilter === "부킹닷컴"
+            ? h.quotes.filter(q => q.url.includes("booking.com"))
+            : h.quotes.filter(q => q.tag === state.quoteFilter));
 
       const container = document.getElementById("detail-content");
       container.innerHTML = `
@@ -2622,7 +3817,7 @@
             <div class="panel" id="sec-summary" style="scroll-margin-top:128px">
               <div class="panel-head">
                 <h3 class="panel-title">전체 후기 정밀 서머리</h3>
-                <span class="panel-sub">네이버 블로그 및 부킹닷컴 분석</span>
+                <span class="panel-sub tabular">${esc(h.reviewSample || "네이버 블로그 및 부킹닷컴 분석")}</span>
               </div>
 
               <p class="consensus-text">${esc(syn.consensus)}</p>
@@ -2677,8 +3872,8 @@
               </div>
 
               <div class="chip-row" role="group" aria-label="인용구 필터">
-                ${["전체", "장점", "단점/주의", "만 5세 팁"].map(tag => `
-                  <button class="chip ${state.quoteFilter === tag ? "active" : ""}" type="button" data-qfilter="${tag}">${tag}</button>
+                ${["전체", "장점", "단점/주의", "만 5세 팁", ...(qCounts["부킹닷컴"] > 0 ? ["부킹닷컴"] : [])].map(tag => `
+                  <button class="chip ${state.quoteFilter === tag ? "active" : ""}" type="button" data-qfilter="${tag}">${tag} (${qCounts[tag]})</button>
                 `).join("")}
               </div>
 
@@ -2704,8 +3899,11 @@
 
       container.querySelectorAll("[data-qfilter]").forEach(btn => {
         btn.addEventListener("click", () => {
+          const prevY = window.scrollY;
           state.quoteFilter = btn.dataset.qfilter;
           renderDetail();
+          const maxY = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+          window.scrollTo({ top: Math.min(prevY, maxY), behavior: "instant" });
         });
       });
 
@@ -2746,6 +3944,10 @@
 
       const a = HOTELS.find(h => h.id === state.simFront) || HOTELS[0];
       const b = HOTELS.find(h => h.id === state.simBack) || HOTELS[1];
+      const fl = document.getElementById("sim-front-label");
+      const bl = document.getElementById("sim-back-label");
+      if (fl) fl.textContent = `${shortHotelName(a)} (OVR ${a.ovr} / ${fmtUsd(a.bestPriceA)}~)`;
+      if (bl) bl.textContent = `${shortHotelName(b)} (OVR ${b.ovr} / ${fmtUsd(b.bestPriceB)}~)`;
       document.getElementById("sim-front-sub").textContent = `추천: ${a.recLabel} (${fmtUsd(a.recPriceA)})`;
       document.getElementById("sim-back-sub").textContent = `추천: ${b.recLabel} (${fmtUsd(b.recPriceB)})`;
     }
@@ -2853,10 +4055,13 @@
 
     function syncDetailContextBar() {
       const sel = document.getElementById("ctx-hotel-select");
+      const curH = HOTELS.find(h => h.id === state.selectedHotel) || HOTELS[0];
       if (sel) {
         sel.innerHTML = HOTELS.map(h => `<option value="${h.id}">${esc(h.name)} (OVR ${h.ovr})</option>`).join("");
         sel.value = state.selectedHotel;
       }
+      const lbl = document.getElementById("ctx-hotel-label");
+      if (lbl) lbl.textContent = `${curH.name} (OVR ${curH.ovr})`;
       const desk = document.getElementById("ctx-desktop-hotels");
       if (desk) {
         desk.innerHTML = HOTELS.map(h => `
@@ -2921,6 +4126,8 @@
 
     function syncSimContextBar(offMinTotal) {
       const shortOpts = HOTELS.map(h => `<option value="${h.id}">${esc(shortHotelName(h))} ${h.ovr}</option>`).join("");
+      const a = HOTELS.find(h => h.id === state.simFront) || HOTELS[0];
+      const b = HOTELS.find(h => h.id === state.simBack) || HOTELS[1];
       const sf = document.getElementById("ctx-sim-front");
       const sb = document.getElementById("ctx-sim-back");
       if (sf) {
@@ -2931,12 +4138,24 @@
         sb.innerHTML = shortOpts;
         sb.value = state.simBack;
       }
+      const sfl = document.getElementById("ctx-sim-front-label");
+      const sbl = document.getElementById("ctx-sim-back-label");
+      if (sfl) sfl.textContent = `${shortHotelName(a)} ${a.ovr}`;
+      if (sbl) sbl.textContent = `${shortHotelName(b)} ${b.ovr}`;
 
       const sp = document.getElementById("ctx-sim-preset");
+      const spl = document.getElementById("ctx-sim-preset-label");
+      const matchIdx = PRESETS.findIndex(p => p.front === state.simFront && p.back === state.simBack);
       if (sp) {
-        const matchIdx = PRESETS.findIndex(p => p.front === state.simFront && p.back === state.simBack);
         sp.innerHTML = `<option value="">추천 조합</option>` + PRESETS.map((p, idx) => `<option value="${idx}">${esc(p.label)}</option>`).join("");
         sp.value = matchIdx >= 0 ? String(matchIdx) : "";
+      }
+      if (spl) {
+        if (window.innerWidth >= 768) {
+          spl.textContent = matchIdx >= 0 ? PRESETS[matchIdx].label : "추천 조합 선택";
+        } else {
+          spl.textContent = "추천";
+        }
       }
 
       const tot = document.getElementById("ctx-sim-total");
@@ -3004,6 +4223,7 @@
     window.addEventListener("scroll", updateContextBarVisibility, { passive: true });
     window.addEventListener("resize", () => {
       syncTopbarHeight();
+      syncSimContextBar();
       updateContextBarVisibility();
     });
 
