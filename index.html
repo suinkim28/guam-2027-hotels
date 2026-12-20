@@ -72,10 +72,10 @@
     .topbar-inner {
       max-width: 1120px;
       margin: 0 auto;
-      padding: 12px 16px 0;
+      padding: 9px 16px 0;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 4px;
     }
 
     .brand-row {
@@ -87,14 +87,14 @@
 
     .brand-title {
       margin: 0;
-      font-size: 1rem;
+      font-size: 0.98rem;
       font-weight: 700;
       letter-spacing: -0.025em;
       color: var(--ink);
     }
 
     .trip-meta {
-      font-size: 0.78rem;
+      font-size: 0.77rem;
       color: var(--ink-3);
       white-space: nowrap;
     }
@@ -106,9 +106,9 @@
     }
 
     .nav-tab {
-      min-height: 40px;
-      padding: 8px 2px 10px;
-      font-size: 0.88rem;
+      min-height: 36px;
+      padding: 6px 2px 8px;
+      font-size: 0.87rem;
       font-weight: 500;
       color: var(--ink-3);
       border-bottom: 2px solid transparent;
@@ -130,12 +130,222 @@
         align-items: center;
         justify-content: space-between;
         padding: 0 24px;
-        min-height: 56px;
+        min-height: 54px;
       }
       .brand-row { gap: 16px; }
-      .brand-title { font-size: 1.05rem; }
+      .brand-title { font-size: 1.04rem; }
       .nav-tabs { gap: 24px; align-self: stretch; }
-      .nav-tab { display: inline-flex; align-items: center; padding: 0 2px; }
+      .nav-tab { display: inline-flex; align-items: center; padding: 0 2px; min-height: 54px; }
+    }
+
+    /* Scroll-Persistent Context Switcher Bar (Zero CLS fixed overlay below topbar) */
+    .context-bar {
+      position: fixed;
+      top: var(--topbar-h, 72px);
+      left: 0;
+      right: 0;
+      z-index: 48;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+      opacity: 0;
+      transform: translateY(-6px);
+      pointer-events: none;
+      transition: opacity 0.16s ease, transform 0.16s ease;
+    }
+
+    .context-bar.visible {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    .context-bar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 7px 16px;
+    }
+
+    @media (min-width: 768px) {
+      .context-bar-inner { padding: 7px 24px; }
+    }
+
+    .ctx-mobile-hotel {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      width: 100%;
+    }
+
+    .ctx-desktop-hotels {
+      display: none;
+      align-items: center;
+      gap: 6px;
+    }
+
+    @media (min-width: 960px) {
+      .ctx-mobile-hotel { display: none; }
+      .ctx-desktop-hotels { display: flex; }
+    }
+
+    .ctx-pill {
+      min-width: 0;
+      flex: 1;
+      height: 32px;
+      padding: 0 9px;
+      border-radius: 7px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 5px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--ink-2);
+      transition: border-color 0.14s, background 0.14s, color 0.14s;
+    }
+
+    .ctx-pill:hover { border-color: var(--ink); color: var(--ink); }
+
+    .ctx-pill.active {
+      background: var(--ink);
+      color: #ffffff;
+      border-color: var(--ink);
+    }
+
+    .ctx-pill .hb-ovr { font-size: 0.72rem; }
+    .ctx-pill.active .hb-ovr { color: rgba(255, 255, 255, 0.76); }
+
+    .ctx-icon-btn {
+      flex-shrink: 0;
+      width: 32px;
+      height: 32px;
+      border-radius: 7px;
+      border: 1px solid var(--line-strong);
+      background: var(--surface);
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: border-color 0.14s, background 0.14s;
+    }
+
+    .ctx-icon-btn:hover { border-color: var(--ink); background: var(--bg-subtle); }
+
+    .ctx-icon-btn svg { width: 14px; height: 14px; display: block; }
+
+    .ctx-select {
+      flex: 1;
+      min-width: 0;
+      height: 32px;
+      padding: 0 26px 0 10px;
+      border: 1px solid var(--line-strong);
+      border-radius: 7px;
+      background-color: var(--surface);
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2352525b' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 8px center;
+      color: var(--ink);
+      font: inherit;
+      font-size: 0.81rem;
+      font-weight: 600;
+      line-height: 1.2;
+      appearance: none;
+      -webkit-appearance: none;
+      text-overflow: ellipsis;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+
+    .ctx-select:focus { outline: none; border-color: var(--ink); }
+
+    .ctx-sim-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .ctx-sim-slot {
+      flex: 1;
+      min-width: 0;
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .ctx-sim-slot .slot-dot {
+      position: absolute;
+      left: 9px;
+      width: 6px;
+      height: 6px;
+      border-radius: 2px;
+      pointer-events: none;
+    }
+
+    .ctx-sim-slot .ctx-select {
+      width: 100%;
+      padding-left: 20px;
+      padding-right: 22px;
+      font-size: 0.78rem;
+    }
+
+    .ctx-preset-wrap {
+      position: relative;
+      flex: 0 0 64px;
+      height: 32px;
+    }
+
+    .ctx-preset-btn-lbl {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      width: 100%;
+      height: 100%;
+      border: 1px solid var(--line-strong);
+      border-radius: 7px;
+      background: var(--bg-subtle);
+      color: var(--ink);
+      font-size: 0.76rem;
+      font-weight: 600;
+      pointer-events: none;
+    }
+
+    .ctx-preset-btn-lbl svg { width: 11px; height: 11px; }
+
+    .ctx-preset-select {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      cursor: pointer;
+    }
+
+    .ctx-sim-total {
+      display: none;
+      flex-shrink: 0;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--accent);
+      padding-left: 6px;
+      white-space: nowrap;
+    }
+
+    @media (min-width: 768px) {
+      .ctx-sim-slot .ctx-select { font-size: 0.82rem; padding-left: 22px; padding-right: 26px; }
+      .ctx-preset-wrap { flex: 0 0 216px; }
+      .ctx-preset-btn-lbl { display: none; }
+      .ctx-preset-select {
+        position: static;
+        opacity: 1;
+        padding: 0 26px 0 10px;
+        font-size: 0.8rem;
+        background-color: var(--bg-subtle);
+      }
+      .ctx-sim-total { display: inline-block; }
     }
 
     /* Container */
@@ -158,6 +368,7 @@
       padding-bottom: 14px;
       margin-bottom: 16px;
       border-bottom: 1px solid var(--line);
+      word-break: keep-all;
     }
 
     .trip-line strong { color: var(--ink); font-weight: 600; }
@@ -181,6 +392,7 @@
       font-size: 0.84rem;
       line-height: 1.45;
       user-select: none;
+      word-break: keep-all;
     }
     .promo-drawer summary::-webkit-details-marker { display: none; }
 
@@ -276,6 +488,7 @@
       font-size: 0.82rem;
       color: var(--ink-3);
       margin-top: 3px;
+      word-break: keep-all;
     }
 
     /* Crisp Chips */
@@ -492,6 +705,7 @@
       font-size: 0.77rem;
       color: var(--ink-2);
       line-height: 1.4;
+      word-break: keep-all;
     }
 
     .btn-solid {
@@ -626,18 +840,27 @@
     .jump-bar {
       display: flex;
       flex-wrap: wrap;
-      gap: 14px;
-      padding-bottom: 12px;
+      gap: 6px;
+      padding-bottom: 14px;
       margin-bottom: 18px;
       border-bottom: 1px solid var(--line);
-      font-size: 0.8rem;
     }
 
     .jump-bar a {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      min-height: 32px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--bg-subtle);
       color: var(--ink-2);
+      font-size: 0.78rem;
       font-weight: 600;
+      transition: border-color 0.14s, color 0.14s, background 0.14s;
     }
-    .jump-bar a:hover { color: var(--ink); }
+    .jump-bar a:hover { border-color: var(--ink); color: var(--ink); background: var(--surface); text-decoration: none; }
 
     /* Detail Layout */
     .detail-layout {
@@ -656,7 +879,7 @@
       }
       .stat-panel-sticky {
         position: sticky;
-        top: 72px;
+        top: 114px;
       }
     }
 
@@ -705,6 +928,7 @@
     .panel-sub {
       font-size: 0.78rem;
       color: var(--ink-3);
+      word-break: keep-all;
     }
 
     /* Player Stat Header */
@@ -829,6 +1053,7 @@
       color: var(--ink-3);
       margin-top: 4px;
       line-height: 1.45;
+      word-break: keep-all;
     }
 
     .subscore-line {
@@ -886,12 +1111,13 @@
     }
 
     .rate-col-val.accent { color: var(--accent); }
+    .rate-col-val.muted { color: var(--ink-3); font-weight: 500; }
 
     .price-sub {
       display: block;
       font-size: 0.74rem;
       color: var(--ink-3);
-      margin-top: 1px;
+      margin-top: 2px;
     }
 
     .rate-note {
@@ -899,6 +1125,7 @@
       font-size: 0.77rem;
       color: var(--ink-2);
       line-height: 1.45;
+      word-break: keep-all;
     }
 
     .table-scroll {
@@ -942,6 +1169,11 @@
     .price-highlight {
       color: var(--accent);
       font-weight: 700;
+    }
+
+    .price-muted {
+      color: var(--ink-3);
+      font-weight: 500;
     }
 
     .sub-block {
@@ -1104,15 +1336,22 @@
     .sim-select {
       width: 100%;
       height: 40px;
-      padding: 0 10px;
+      padding: 0 32px 0 12px;
       border: 1px solid var(--line-strong);
       border-radius: 8px;
-      background: var(--surface);
+      background-color: var(--surface);
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='13' height='13' viewBox='0 0 24 24' fill='none' stroke='%2352525b' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 11px center;
       color: var(--ink);
       font: inherit;
       font-size: 0.85rem;
       font-weight: 600;
+      line-height: 1.2;
+      appearance: none;
+      -webkit-appearance: none;
     }
+    .sim-select:focus { outline: none; border-color: var(--ink); }
 
     .sim-picker-sub {
       margin-top: 7px;
@@ -1224,11 +1463,12 @@
       font-size: 0.75rem;
       color: var(--ink-3);
       line-height: 1.55;
+      word-break: keep-all;
     }
   </style>
 </head>
 <body>
-  <header class="topbar">
+  <header class="topbar" id="topbar">
     <div class="topbar-inner">
       <div class="brand-row">
         <h1 class="brand-title">괌 2027 호텔 비교</h1>
@@ -1241,6 +1481,47 @@
       </nav>
     </div>
   </header>
+
+  <!-- Scroll-persistent hotel switcher (Tab 2) -->
+  <div class="context-bar" id="ctx-detail" aria-label="스크롤 중 호텔 전환" aria-hidden="true">
+    <div class="context-bar-inner">
+      <div class="ctx-mobile-hotel">
+        <button class="ctx-icon-btn" id="ctx-prev-hotel" type="button" aria-label="이전 호텔">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+        </button>
+        <select class="ctx-select tabular" id="ctx-hotel-select" aria-label="호텔 전환"></select>
+        <button class="ctx-icon-btn" id="ctx-next-hotel" type="button" aria-label="다음 호텔">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+        </button>
+        <button class="ctx-icon-btn" id="ctx-detail-top" type="button" aria-label="맨 위로">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>
+        </button>
+      </div>
+      <div class="ctx-desktop-hotels" id="ctx-desktop-hotels" role="tablist" aria-label="호텔 빠른 전환"></div>
+    </div>
+  </div>
+
+  <!-- Scroll-persistent 2+2 combination switcher (Tab 3) -->
+  <div class="context-bar" id="ctx-sim" aria-label="스크롤 중 조합 전환" aria-hidden="true">
+    <div class="context-bar-inner ctx-sim-row">
+      <div class="ctx-sim-slot">
+        <span class="slot-dot" style="background:var(--accent)" aria-hidden="true"></span>
+        <select class="ctx-select tabular" id="ctx-sim-front" aria-label="앞 2박 호텔 선택"></select>
+      </div>
+      <button class="ctx-icon-btn" id="ctx-sim-swap" type="button" aria-label="앞 2박과 뒤 2박 바꾸기" title="앞/뒤 순서 바꾸기">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
+      </button>
+      <div class="ctx-sim-slot">
+        <span class="slot-dot" style="background:var(--accent-b)" aria-hidden="true"></span>
+        <select class="ctx-select tabular" id="ctx-sim-back" aria-label="뒤 2박 호텔 선택"></select>
+      </div>
+      <div class="ctx-preset-wrap">
+        <span class="ctx-preset-btn-lbl" aria-hidden="true">추천<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>
+        <select class="ctx-select ctx-preset-select" id="ctx-sim-preset" aria-label="추천 조합 선택"></select>
+      </div>
+      <span class="ctx-sim-total tabular" id="ctx-sim-total"></span>
+    </div>
+  </div>
 
   <main class="container">
     <div class="trip-line tabular">
@@ -1976,7 +2257,8 @@
       { label: "한적 워터파크: 호시노 + 츠바키", front: "hoshino", back: "tsubaki" },
       { label: "신축 쾌적: 크라운 + 두짓타니", front: "crowne", back: "dusitthani" },
       { label: "하이엔드: 두짓타니 + 츠바키", front: "dusitthani", back: "tsubaki" },
-      { label: "가성비: 두짓비치 + 츠바키", front: "dusitbeach", back: "tsubaki" }
+      { label: "가성비: 두짓비치 + 츠바키", front: "dusitbeach", back: "tsubaki" },
+      { label: "관심 조합 3: 롯데 + 하얏트", front: "lotte", back: "hyatt" }
     ];
 
     let state = {
@@ -2086,6 +2368,31 @@
         sec.classList.toggle("active", sec.id === "view-" + v);
       });
       window.scrollTo({ top: 0, behavior: "smooth" });
+      updateContextBarVisibility();
+    }
+
+    function isPriceValue(str) {
+      return /\$/.test(String(str || ""));
+    }
+
+    function renderRateCell(valA, valB, isOfficial) {
+      const same = String(valA).trim() === String(valB).trim();
+      const pricedA = isPriceValue(valA);
+      const cls = isOfficial ? (pricedA ? "accent" : "muted") : (pricedA ? "" : "muted");
+      if (same) {
+        return `<div class="rate-col-val ${cls}">${esc(valA)}</div><span class="price-sub">${pricedA ? "앞/뒤 동일" : "양 기간 미노출"}</span>`;
+      }
+      return `<div class="rate-col-val ${cls}">앞: ${esc(valA)}</div><span class="price-sub">뒤: ${esc(valB)}</span>`;
+    }
+
+    function renderTableRateCell(valA, valB, isOfficial) {
+      const same = String(valA).trim() === String(valB).trim();
+      const pricedA = isPriceValue(valA);
+      const cls = isOfficial ? (pricedA ? "price-highlight" : "price-muted") : (pricedA ? "" : "price-muted");
+      if (same) {
+        return `<span class="${cls}">${esc(valA)}</span><span class="price-sub">${pricedA ? "앞/뒤 동일" : "양 기간 미노출"}</span>`;
+      }
+      return `<span class="${cls}">앞: ${esc(valA)}</span><span class="price-sub">뒤: ${esc(valB)}</span>`;
     }
 
     function renderOverview() {
@@ -2194,9 +2501,9 @@
       const container = document.getElementById("detail-content");
       container.innerHTML = `
         <div class="jump-bar" aria-label="섹션 바로가기">
-          <a href="#sec-prices">가격 비교</a>
-          <a href="#sec-summary">전체 후기 서머리</a>
-          <a href="#sec-quotes">원문 인용 (${h.quotes.length})</a>
+          <a href="#sec-prices">가격 비교 ↓</a>
+          <a href="#sec-summary">전체 후기 서머리 ↓</a>
+          <a href="#sec-quotes">원문 인용 (${h.quotes.length}) ↓</a>
         </div>
 
         <div class="detail-layout">
@@ -2251,7 +2558,7 @@
           </div>
 
           <div>
-            <div class="panel" id="sec-prices" style="scroll-margin-top:90px">
+            <div class="panel" id="sec-prices" style="scroll-margin-top:128px">
               <div class="panel-head">
                 <h3 class="panel-title">1/13~15 및 1/15~17 가격 비교 (2박 세금 포함)</h3>
                 <span class="panel-sub">${esc(h.promoTag)}</span>
@@ -2263,14 +2570,12 @@
                     <div class="rate-room">${esc(r.room)}</div>
                     <div class="rate-split">
                       <div>
-                        <div class="rate-col-lbl">부킹닷컴 (앞 / 뒤)</div>
-                        <div class="rate-col-val">${esc(r.bookingA)}</div>
-                        <span class="price-sub">뒤: ${esc(r.bookingB)}</span>
+                        <div class="rate-col-lbl">부킹닷컴</div>
+                        ${renderRateCell(r.bookingA, r.bookingB, false)}
                       </div>
                       <div>
-                        <div class="rate-col-lbl">공홈 최적 (앞 / 뒤)</div>
-                        <div class="rate-col-val accent">${esc(r.officialA)}</div>
-                        <span class="price-sub">뒤: ${esc(r.officialB)}</span>
+                        <div class="rate-col-lbl">공홈 최적</div>
+                        ${renderRateCell(r.officialA, r.officialB, true)}
                       </div>
                     </div>
                     <div class="rate-note">${esc(r.note)}</div>
@@ -2292,8 +2597,8 @@
                     ${h.priceRows.map(r => `
                       <tr>
                         <td><strong>${esc(r.room)}</strong></td>
-                        <td>${esc(r.bookingA)}<span class="price-sub">뒤: ${esc(r.bookingB)}</span></td>
-                        <td><span class="price-highlight">${esc(r.officialA)}</span><span class="price-sub">뒤: ${esc(r.officialB)}</span></td>
+                        <td>${renderTableRateCell(r.bookingA, r.bookingB, false)}</td>
+                        <td>${renderTableRateCell(r.officialA, r.officialB, true)}</td>
                         <td>${esc(r.note)}</td>
                       </tr>
                     `).join("")}
@@ -2314,7 +2619,7 @@
               </div>
             </div>
 
-            <div class="panel" id="sec-summary" style="scroll-margin-top:90px">
+            <div class="panel" id="sec-summary" style="scroll-margin-top:128px">
               <div class="panel-head">
                 <h3 class="panel-title">전체 후기 정밀 서머리</h3>
                 <span class="panel-sub">네이버 블로그 및 부킹닷컴 분석</span>
@@ -2365,7 +2670,7 @@
               </div>
             </div>
 
-            <div class="panel" id="sec-quotes" style="scroll-margin-top:90px">
+            <div class="panel" id="sec-quotes" style="scroll-margin-top:128px">
               <div class="panel-head">
                 <h3 class="panel-title">실제 투숙객 원문 인용 (${h.quotes.length}건)</h3>
                 <span class="panel-sub">원문 발췌 및 출처 링크</span>
@@ -2412,6 +2717,8 @@
           switchView("simulator");
         });
       });
+
+      syncDetailContextBar();
     }
 
     function renderSimControls() {
@@ -2528,7 +2835,177 @@
           </div>
         </div>
       `;
+      syncSimContextBar(offMinTotal);
     }
+
+    function syncTopbarHeight() {
+      const tb = document.getElementById("topbar");
+      if (tb) {
+        document.documentElement.style.setProperty("--topbar-h", tb.offsetHeight + "px");
+      }
+    }
+
+    function getStickyOffset() {
+      const tb = document.getElementById("topbar");
+      const base = tb ? tb.offsetHeight : 72;
+      return base + 48;
+    }
+
+    function syncDetailContextBar() {
+      const sel = document.getElementById("ctx-hotel-select");
+      if (sel) {
+        sel.innerHTML = HOTELS.map(h => `<option value="${h.id}">${esc(h.name)} (OVR ${h.ovr})</option>`).join("");
+        sel.value = state.selectedHotel;
+      }
+      const desk = document.getElementById("ctx-desktop-hotels");
+      if (desk) {
+        desk.innerHTML = HOTELS.map(h => `
+          <button class="ctx-pill ${h.id === state.selectedHotel ? "active" : ""}" type="button" role="tab" aria-selected="${h.id === state.selectedHotel}" data-ctx-pick="${h.id}">
+            <span class="hb-left">
+              ${h.focus ? `<span class="hb-dot" title="관심 후보"></span>` : ""}
+              <span class="hb-name">${esc(shortHotelName(h))}</span>
+            </span>
+            <span class="hb-ovr tabular">${h.ovr}</span>
+          </button>
+        `).join("") + `
+          <button class="ctx-icon-btn" type="button" data-ctx-top="1" aria-label="맨 위로" title="맨 위로">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>
+          </button>
+        `;
+        desk.querySelectorAll("[data-ctx-pick]").forEach(btn => {
+          btn.addEventListener("click", () => switchHotelFromSticky(btn.dataset.ctxPick));
+        });
+        const topBtn = desk.querySelector("[data-ctx-top]");
+        if (topBtn) {
+          topBtn.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+        }
+      }
+    }
+
+    function switchHotelFromSticky(hotelId) {
+      if (hotelId === state.selectedHotel) return;
+      const stickyH = getStickyOffset();
+      const sections = ["sec-quotes", "sec-summary", "sec-prices"];
+      let activeSec = null;
+      for (const id of sections) {
+        const el = document.getElementById(id);
+        if (el && el.getBoundingClientRect().top <= stickyH + 40) {
+          activeSec = id;
+          break;
+        }
+      }
+      const prevY = window.scrollY;
+      state.selectedHotel = hotelId;
+      state.quoteFilter = "전체";
+      renderDetail();
+
+      if (activeSec) {
+        const target = document.getElementById(activeSec);
+        if (target) {
+          const y = target.getBoundingClientRect().top + window.scrollY - stickyH - 12;
+          window.scrollTo({ top: Math.max(0, y), behavior: "instant" });
+          updateContextBarVisibility();
+          return;
+        }
+      }
+      const maxY = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+      window.scrollTo({ top: Math.min(prevY, maxY), behavior: "instant" });
+      updateContextBarVisibility();
+    }
+
+    function stepHotelFromSticky(delta) {
+      const idx = HOTELS.findIndex(h => h.id === state.selectedHotel);
+      const next = HOTELS[(idx + delta + HOTELS.length) % HOTELS.length];
+      switchHotelFromSticky(next.id);
+    }
+
+    function syncSimContextBar(offMinTotal) {
+      const shortOpts = HOTELS.map(h => `<option value="${h.id}">${esc(shortHotelName(h))} ${h.ovr}</option>`).join("");
+      const sf = document.getElementById("ctx-sim-front");
+      const sb = document.getElementById("ctx-sim-back");
+      if (sf) {
+        sf.innerHTML = shortOpts;
+        sf.value = state.simFront;
+      }
+      if (sb) {
+        sb.innerHTML = shortOpts;
+        sb.value = state.simBack;
+      }
+
+      const sp = document.getElementById("ctx-sim-preset");
+      if (sp) {
+        const matchIdx = PRESETS.findIndex(p => p.front === state.simFront && p.back === state.simBack);
+        sp.innerHTML = `<option value="">추천 조합</option>` + PRESETS.map((p, idx) => `<option value="${idx}">${esc(p.label)}</option>`).join("");
+        sp.value = matchIdx >= 0 ? String(matchIdx) : "";
+      }
+
+      const tot = document.getElementById("ctx-sim-total");
+      if (tot && typeof offMinTotal === "number") {
+        tot.textContent = "최저 " + fmtUsd(offMinTotal);
+      }
+    }
+
+    function updateContextBarVisibility() {
+      const ctxDetail = document.getElementById("ctx-detail");
+      const ctxSim = document.getElementById("ctx-sim");
+      const tb = document.getElementById("topbar");
+      const topH = tb ? tb.offsetHeight : 72;
+
+      let showDetail = false;
+      let showSim = false;
+
+      if (state.view === "detail") {
+        const sel = document.getElementById("hotel-selector");
+        if (sel && sel.getBoundingClientRect().bottom < topH - 4) {
+          showDetail = true;
+        }
+      } else if (state.view === "simulator") {
+        const ctrl = document.querySelector(".sim-controls");
+        if (ctrl && ctrl.getBoundingClientRect().bottom < topH - 4) {
+          showSim = true;
+        }
+      }
+
+      ctxDetail.classList.toggle("visible", showDetail);
+      ctxDetail.setAttribute("aria-hidden", String(!showDetail));
+      ctxSim.classList.toggle("visible", showSim);
+      ctxSim.setAttribute("aria-hidden", String(!showSim));
+    }
+
+    document.getElementById("ctx-prev-hotel").addEventListener("click", () => stepHotelFromSticky(-1));
+    document.getElementById("ctx-next-hotel").addEventListener("click", () => stepHotelFromSticky(1));
+    document.getElementById("ctx-hotel-select").addEventListener("change", e => switchHotelFromSticky(e.target.value));
+    document.getElementById("ctx-detail-top").addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+
+    document.getElementById("ctx-sim-front").addEventListener("change", e => {
+      state.simFront = e.target.value;
+      renderSimulator();
+    });
+    document.getElementById("ctx-sim-back").addEventListener("change", e => {
+      state.simBack = e.target.value;
+      renderSimulator();
+    });
+    document.getElementById("ctx-sim-swap").addEventListener("click", () => {
+      const tmp = state.simFront;
+      state.simFront = state.simBack;
+      state.simBack = tmp;
+      renderSimulator();
+    });
+    document.getElementById("ctx-sim-preset").addEventListener("change", e => {
+      if (e.target.value === "") return;
+      const p = PRESETS[Number(e.target.value)];
+      if (p) {
+        state.simFront = p.front;
+        state.simBack = p.back;
+        renderSimulator();
+      }
+    });
+
+    window.addEventListener("scroll", updateContextBarVisibility, { passive: true });
+    window.addEventListener("resize", () => {
+      syncTopbarHeight();
+      updateContextBarVisibility();
+    });
 
     document.querySelectorAll(".nav-tab").forEach(btn => {
       btn.addEventListener("click", () => switchView(btn.dataset.view));
@@ -2557,9 +3034,11 @@
       promoDrawer.setAttribute("open", "");
     }
 
+    syncTopbarHeight();
     renderOverview();
     renderDetail();
     renderSimulator();
+    updateContextBarVisibility();
   </script>
 </body>
 </html>
