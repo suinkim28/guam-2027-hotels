@@ -878,7 +878,9 @@
       -webkit-overflow-scrolling: touch;
       scrollbar-width: none;
     }
-    .preset-bar::-webkit-scrollbar { display: none; }
+    @media (min-width: 768px) {
+      .preset-bar { flex-wrap: wrap; overflow-x: visible; }
+    }
 
     .sim-controls {
       display: grid;
@@ -1739,7 +1741,7 @@
     }
 
     function makeRadarSVG(primaryStats, secondaryStats) {
-      const size = 300;
+      const size = 340;
       const cx = size / 2;
       const cy = size / 2;
       const r = 98;
